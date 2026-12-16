@@ -1,0 +1,1903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rings Collection | ITALASI Fine Jewellery</title>
+    <meta name="description" content="Explore the ITALASI rings collection, featuring elegant solitaire rings, diamond rings, statement rings and timeless designs.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- GSAP ANIMATION -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+
+    /* =====================================
+       01. GLOBAL STYLES
+    ===================================== */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        color: #292929;
+        background: #fff;
+        overflow-x: hidden;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    :root {
+        --gold: #b69a65;
+        --dark: #252525;
+        --cream: #f6f4ef;
+        --light: #faf9f6;
+        --grey: #858585;
+        --serif: 'Cormorant Garamond', serif;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        font: inherit;
+        cursor: pointer;
+    }
+
+
+    /* =====================================
+       02. HEADER
+       SAME STYLE AS ITALASI HOMEPAGE
+    ===================================== */
+
+    .main-header {
+        height: 76px;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(255,255,255,.97);
+        border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+
+    .header-inner {
+        height: 100%;
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+        border: none;
+        background: transparent;
+        font-size: 21px;
+        color: #292929;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1003;
+    }
+
+    .brand-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: var(--serif);
+        font-size: 31px;
+        font-weight: 500;
+        letter-spacing: 5px;
+    }
+
+    .header-icons {
+        display: flex;
+        align-items: center;
+        gap: 23px;
+    }
+
+    .header-icons button {
+        border: none;
+        background: transparent;
+        color: #333;
+        font-size: 17px;
+        position: relative;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -9px;
+        right: -9px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: white;
+        font-size: 9px;
+        display: grid;
+        place-items: center;
+    }
+
+
+    /* =====================================
+       03. VERTICAL SLIDE-OUT MENU
+    ===================================== */
+
+    .nav-overlay {
+        position: fixed;
+        inset: 76px 0 0;
+        background: rgba(0,0,0,.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: .35s;
+        z-index: 1001;
+    }
+
+    .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        width: 340px;
+        max-width: 88%;
+        height: calc(100vh - 76px);
+        background: #fff;
+        padding: 36px 38px;
+        overflow-y: auto;
+        z-index: 1002;
+
+        transform: translateX(-105%);
+        transition: transform .45s cubic-bezier(.77,0,.18,1);
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-menu-top {
+        margin-bottom: 30px;
+    }
+
+    .nav-menu-top p {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-transform: uppercase;
+    }
+
+    .nav-menu a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 17px 0;
+        border-bottom: 1px solid #eee;
+        font-family: var(--serif);
+        font-size: 22px;
+        transition: .3s;
+    }
+
+    .nav-menu a i {
+        font-size: 11px;
+        color: #aaa;
+        transition: .3s;
+    }
+
+    .nav-menu a:hover {
+        color: var(--gold);
+        padding-left: 8px;
+    }
+
+    .nav-menu a:hover i {
+        color: var(--gold);
+    }
+
+    .nav-menu-bottom {
+        margin-top: auto;
+        padding-top: 35px;
+    }
+
+    .nav-menu-bottom p {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #999;
+        line-height: 2;
+    }
+
+
+    /* =====================================
+       04. COLLECTION INTRODUCTION
+    ===================================== */
+
+    .collection-intro {
+        text-align: center;
+        padding: 65px 20px 48px;
+        background: #fff;
+        overflow: hidden;
+    }
+
+    .breadcrumb {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 24px;
+        color: #999;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .breadcrumb a:hover {
+        color: var(--gold);
+    }
+
+    .breadcrumb i {
+        font-size: 8px;
+    }
+
+    .intro-eyebrow {
+        color: var(--gold);
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .collection-intro h1 {
+        font-family: var(--serif);
+        font-size: clamp(45px, 6vw, 68px);
+        font-weight: 400;
+        line-height: 1;
+        color: #292929;
+        margin-bottom: 16px;
+    }
+
+    .intro-description {
+        max-width: 510px;
+        margin: 0 auto;
+        color: #888;
+        font-size: 11px;
+        line-height: 2;
+        font-weight: 300;
+    }
+
+    .intro-divider {
+        width: 42px;
+        height: 1px;
+        background: var(--gold);
+        margin: 25px auto 0;
+    }
+
+
+    /* =====================================
+       05. COLLECTION HIGHLIGHT STRIP
+    ===================================== */
+
+    .collection-strip {
+        background: #f7f5f0;
+        border-top: 1px solid #eeeae3;
+        border-bottom: 1px solid #eeeae3;
+        padding: 16px 6%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+
+    .strip-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #6d665b;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .strip-item i {
+        color: var(--gold);
+        font-size: 12px;
+    }
+
+
+    /* =====================================
+       06. FILTER AND PRODUCT SECTION
+    ===================================== */
+
+    .rings-section {
+        padding: 55px 6% 100px;
+        background: #fff;
+    }
+
+    .collection-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+        padding-bottom: 19px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .result-count {
+        color: #888;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .result-count span {
+        color: #292929;
+        font-weight: 500;
+    }
+
+    .sort-select {
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: 'DM Sans', sans-serif;
+        color: #555;
+        font-size: 10px;
+        cursor: pointer;
+    }
+
+    .filter-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 38px;
+    }
+
+    .filter-button {
+        padding: 10px 21px;
+        background: transparent;
+        border: 1px solid #e4e0d8;
+        color: #777;
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        transition: .3s;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+        background: #292929;
+        border-color: #292929;
+        color: white;
+    }
+
+
+    /* =====================================
+       07. PRODUCT GRID
+    ===================================== */
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 42px 20px;
+    }
+
+    .product-card {
+        min-width: 0;
+        position: relative;
+        animation: productAppear .65s ease both;
+    }
+
+    @keyframes productAppear {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .product-image {
+        position: relative;
+        aspect-ratio: .83 / 1;
+        overflow: hidden;
+        background: #f4f1eb;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.075);
+    }
+
+    .product-tag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        background: rgba(255,255,255,.94);
+        padding: 7px 10px;
+        color: #6b6255;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+    }
+
+    .wishlist-button {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255,255,255,.94);
+        color: #555;
+        transition: .3s;
+    }
+
+    .wishlist-button:hover,
+    .wishlist-button.active {
+        color: #b77c78;
+    }
+
+    .product-info {
+        padding: 17px 2px 0;
+    }
+
+    .product-category {
+        color: var(--gold);
+        font-size: 8px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .product-info h3 {
+        font-family: var(--serif);
+        font-size: 21px;
+        font-weight: 500;
+        color: #292929;
+        margin-bottom: 7px;
+    }
+
+    .product-description {
+        color: #999;
+        font-size: 10px;
+        line-height: 1.7;
+        margin-bottom: 13px;
+    }
+
+    .product-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #555;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #c8c0b3;
+        transition: .3s;
+    }
+
+    .product-link i {
+        font-size: 9px;
+        transition: transform .3s;
+    }
+
+    .product-link:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+    }
+
+    .product-link:hover i {
+        transform: translateX(4px);
+    }
+
+    .product-card.hidden {
+        display: none;
+    }
+
+
+    /* =====================================
+       08. EDITORIAL FEATURE
+    ===================================== */
+
+    .ring-editorial {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 440px;
+        background: #f5f2ec;
+        margin: 0 6% 100px;
+        overflow: hidden;
+    }
+
+    .editorial-image {
+        min-height: 440px;
+        overflow: hidden;
+    }
+
+    .editorial-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s ease;
+    }
+
+    .ring-editorial:hover .editorial-image img {
+        transform: scale(1.04);
+    }
+
+    .editorial-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 55px 12%;
+    }
+
+    .editorial-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+    .editorial-content h2 {
+        font-family: var(--serif);
+        font-size: clamp(35px, 4vw, 52px);
+        line-height: 1.05;
+        font-weight: 400;
+        margin-bottom: 20px;
+    }
+
+    .editorial-content p {
+        font-size: 11px;
+        line-height: 2;
+        color: #858078;
+        max-width: 380px;
+        margin-bottom: 25px;
+    }
+
+    .editorial-link {
+        display: inline-block;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--gold);
+        color: #5d5549;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+
+    /* =====================================
+       09. CRAFTSMANSHIP MESSAGE
+    ===================================== */
+
+    .craftsmanship-note {
+        text-align: center;
+        padding: 0 7% 100px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .craftsmanship-note .intro-eyebrow {
+        margin-bottom: 15px;
+    }
+
+    .craftsmanship-note h2 {
+        font-family: var(--serif);
+        font-size: clamp(34px, 4vw, 47px);
+        font-weight: 400;
+        line-height: 1.1;
+        margin-bottom: 18px;
+    }
+
+    .craftsmanship-note p {
+        font-size: 11px;
+        color: #888;
+        line-height: 2.1;
+        max-width: 590px;
+        margin: auto;
+    }
+
+
+    /* =====================================
+       10. FOOTER
+    ===================================== */
+
+    .main-footer {
+        background: #252525;
+        color: white;
+        padding: 70px 7% 25px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 45px;
+        padding-bottom: 50px;
+    }
+
+    .footer-logo {
+        font-family: var(--serif);
+        font-size: 35px;
+        font-weight: 400;
+        letter-spacing: 4px;
+        margin-bottom: 18px;
+    }
+
+    .footer-about {
+        max-width: 290px;
+        font-size: 11px;
+        line-height: 2;
+        color: #aaa;
+    }
+
+    .footer-column h3 {
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 500;
+        margin-bottom: 24px;
+    }
+
+    .footer-column a {
+        display: block;
+        color: #aaa;
+        font-size: 11px;
+        margin-bottom: 15px;
+        transition: .3s;
+    }
+
+    .footer-column a:hover {
+        color: var(--gold);
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #444;
+        padding-top: 23px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #999;
+        font-size: 10px;
+    }
+
+
+    /* =====================================
+       11. SCROLL ANIMATION
+    ===================================== */
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+    /* =====================================
+       12. RESPONSIVE DESIGN
+    ===================================== */
+
+    @media (max-width: 1024px) {
+
+        .product-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 35px 18px;
+        }
+
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 767px) {
+
+        .main-header {
+            height: 65px;
+        }
+
+        .header-inner {
+            padding: 0 4%;
+        }
+
+        .brand-logo {
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        .header-icons {
+            gap: 13px;
+        }
+
+        .header-icons button {
+            font-size: 15px;
+        }
+
+        .nav-menu {
+            top: 65px;
+            height: calc(100vh - 65px);
+            padding: 28px;
+        }
+
+        .nav-overlay {
+            top: 65px;
+        }
+
+        .collection-intro {
+            padding: 50px 20px 38px;
+        }
+
+        .collection-intro h1 {
+            font-size: 48px;
+        }
+
+        .intro-description {
+            font-size: 10px;
+        }
+
+        .collection-strip {
+            gap: 15px 22px;
+            padding: 15px 5%;
+        }
+
+        .strip-item {
+            font-size: 8px;
+        }
+
+        .rings-section {
+            padding: 40px 5% 65px;
+        }
+
+        .collection-toolbar {
+            margin-bottom: 22px;
+        }
+
+        .filter-list {
+            justify-content: flex-start;
+            gap: 8px;
+            margin-bottom: 27px;
+        }
+
+        .filter-button {
+            padding: 9px 13px;
+            font-size: 8px;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px 13px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+        }
+
+        .product-description {
+            font-size: 9px;
+        }
+
+        .product-tag {
+            top: 9px;
+            left: 8px;
+            font-size: 7px;
+            padding: 6px 7px;
+        }
+
+        .wishlist-button {
+            width: 30px;
+            height: 30px;
+            top: 8px;
+            right: 8px;
+            font-size: 12px;
+        }
+
+        .ring-editorial {
+            grid-template-columns: 1fr;
+            margin: 0 5% 70px;
+        }
+
+        .editorial-image {
+            min-height: 300px;
+            height: 300px;
+        }
+
+        .editorial-content {
+            padding: 40px 8%;
+        }
+
+        .craftsmanship-note {
+            padding: 0 7% 70px;
+        }
+
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px 20px;
+        }
+
+        .footer-grid > div:first-child {
+            grid-column: span 2;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 380px) {
+
+        .brand-logo {
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        .header-icons {
+            gap: 10px;
+        }
+
+        .header-icons button {
+            font-size: 13px;
+        }
+
+        .menu-toggle {
+            width: 30px;
+        }
+
+        .collection-intro h1 {
+            font-size: 42px;
+        }
+
+        .product-grid {
+            gap: 25px 10px;
+        }
+    }
+
+
+    /* =====================================
+       13. REDUCED MOTION
+    ===================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="index.html" class="brand-logo">
+            ITALASI
+        </a>
+
+        <div class="header-icons">
+
+            <button aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <button aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     NAVIGATION OVERLAY
+===================================== -->
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+
+<!-- =====================================
+     VERTICAL SLIDE-OUT MENU
+===================================== -->
+
+<nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+
+    <div class="nav-menu-top">
+        <p>Discover Italasi</p>
+    </div>
+
+    <a href="index.html">
+        Home
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="collection.html">
+        Collections
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="rings.html">
+        Rings
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="necklaces.html">
+        Necklaces
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="earrings.html">
+        Earrings
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="bracelets.html">
+        Bracelets
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="our-story.html">
+        Our Story
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="craftsmanship.html">
+        Craftsmanship
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <div class="nav-menu-bottom">
+        <p>THE ART OF FINE JEWELLERY</p>
+    </div>
+
+</nav>
+
+
+<!-- =====================================
+     COLLECTION INTRODUCTION
+===================================== -->
+
+<section class="collection-intro">
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Rings</span>
+    </div>
+
+    <p class="intro-eyebrow">
+        The ITALASI Collection
+    </p>
+
+    <h1>Rings Collection</h1>
+
+    <p class="intro-description">
+        Discover the beauty of timeless elegance.
+        Explore thoughtfully designed rings that celebrate
+        individuality, meaningful moments and personal style.
+    </p>
+
+    <div class="intro-divider"></div>
+
+</section>
+
+
+<!-- =====================================
+     COLLECTION HIGHLIGHTS
+===================================== -->
+
+<section class="collection-strip">
+
+    <div class="strip-item">
+        <i class="fa-regular fa-gem"></i>
+        <span>Timeless Designs</span>
+    </div>
+
+    <div class="strip-item">
+        <i class="fa-solid fa-star"></i>
+        <span>Elegant Details</span>
+    </div>
+
+    <div class="strip-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Made to Celebrate</span>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     RINGS PRODUCT COLLECTION
+===================================== -->
+
+<section class="rings-section" id="ringsCollection">
+
+    <div class="collection-toolbar">
+
+        <p class="result-count">
+            Showing <span id="productCount">8</span> designs
+        </p>
+
+        <select class="sort-select" id="sortProducts"
+                aria-label="Sort products">
+
+            <option value="featured">Sort: Featured</option>
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- PRODUCT FILTERS -->
+
+    <div class="filter-list">
+
+        <button class="filter-button active" data-filter="all">
+            All Rings
+        </button>
+
+        <button class="filter-button" data-filter="solitaire">
+            Solitaire
+        </button>
+
+        <button class="filter-button" data-filter="diamond">
+            Diamond
+        </button>
+
+        <button class="filter-button" data-filter="statement">
+            Statement
+        </button>
+
+        <button class="filter-button" data-filter="everyday">
+            Everyday
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    <div class="product-grid" id="productGrid">
+
+
+        <!-- PRODUCT 01 -->
+
+        <article class="product-card reveal" data-category="solitaire">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&auto=format&fit=crop&q=85"
+                    alt="Elegant solitaire ring"
+                    loading="lazy">
+
+                <span class="product-tag">Bestseller</span>
+
+                <button class="wishlist-button" aria-label="Add solitaire ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Solitaire Collection</p>
+
+                <h3>Celesta</h3>
+
+                <p class="product-description">
+                    A timeless expression of understated elegance.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 02 -->
+
+        <article class="product-card reveal" data-category="diamond">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700&auto=format&fit=crop&q=85"
+                    alt="Diamond fine jewellery ring"
+                    loading="lazy">
+
+                <span class="product-tag">Signature</span>
+
+                <button class="wishlist-button" aria-label="Add diamond ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Diamond Collection</p>
+
+                <h3>Pink Aura</h3>
+
+                <p class="product-description">
+                    Delicate brilliance with a refined finish.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 03 -->
+
+        <article class="product-card reveal" data-category="statement">
+
+            <div class="product-image">
+
+                <img
+                    src="https://media.istockphoto.com/id/2198819526/photo/diamond-ring-in-gift-box.webp?a=1&b=1&s=612x612&w=0&k=20&c=a0fMPUNKhZh7c2_EleIWkSrTukgOETHMdwfMIbD1QWs="
+                    alt="Statement jewellery design"
+                    loading="lazy">
+
+                <span class="product-tag">New Design</span>
+
+                <button class="wishlist-button" aria-label="Add statement ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Statement Collection</p>
+
+                <h3>Étoile</h3>
+
+                <p class="product-description">
+                    A distinctive design made to stand out.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 04 -->
+
+        <article class="product-card reveal" data-category="everyday">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1713950920412-97799efdf870?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Minimal everyday jewellery"
+                    loading="lazy">
+
+                <button class="wishlist-button" aria-label="Add everyday ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Everyday Collection</p>
+
+                <h3>Essence</h3>
+
+                <p class="product-description">
+                    Effortless elegance for every occasion.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 05 -->
+
+        <article class="product-card reveal" data-category="diamond">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Elegant diamond ring design"
+                    loading="lazy">
+
+                <button class="wishlist-button" aria-label="Add diamond ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Diamond Collection</p>
+
+                <h3>Sere Diamond Ring</h3>
+
+                <p class="product-description">
+                    Inspired by delicate forms and light.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 06 -->
+
+        <article class="product-card reveal" data-category="solitaire">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1613945407943-59cd755fd69e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Classic solitaire ring design"
+                    loading="lazy">
+
+                <button class="wishlist-button" aria-label="Add solitaire ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Solitaire Collection</p>
+
+                <h3> Eternal</h3>
+
+                <p class="product-description">
+                    A classic silhouette with lasting appeal.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 07 -->
+
+        <article class="product-card reveal" data-category="statement">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1589674781759-c21c37956a44?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Contemporary statement ring"
+                    loading="lazy">
+
+                <span class="product-tag">Featured</span>
+
+                <button class="wishlist-button" aria-label="Add statement ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Statement Collection</p>
+
+                <h3>Sculpted</h3>
+
+                <p class="product-description">
+                    Contemporary design with artistic character.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 08 -->
+
+        <article class="product-card reveal" data-category="everyday">
+
+            <div class="product-image">
+
+                <img
+                    src="https://media.istockphoto.com/id/157185375/photo/three-diamonds-set-in-a-white-gold-ring-isolated-on-white.webp?a=1&b=1&s=612x612&w=0&k=20&c=z8xXmvtT52BwgUB2HVXYFJe-shWAtDQST-REcb80RZE="
+                    alt="Minimal elegant ring"
+                    loading="lazy">
+
+                <button class="wishlist-button" aria-label="Add everyday ring to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Everyday Collection</p>
+
+                <h3>Grace</h3>
+
+                <p class="product-description">
+                    Simple, graceful and effortlessly versatile.
+                </p>
+
+                <a href="product.html" class="product-link">
+                    Discover Design
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     EDITORIAL FEATURE
+===================================== -->
+
+<section class="ring-editorial reveal">
+
+    <div class="editorial-image">
+
+        <img
+            src="https://media.istockphoto.com/id/503135837/photo/diamond-jewelry-holding.webp?a=1&b=1&s=612x612&w=0&k=20&c=2v8h4D1Q7loCcxoPOzmp5tU3-JPX3uYwy0v7RDqxa_Q="
+            alt="Fine jewellery editorial"
+            loading="lazy">
+
+    </div>
+
+    <div class="editorial-content">
+
+        <p class="editorial-eyebrow">
+            Beyond the Ordinary
+        </p>
+
+        <h2>
+            A Little Detail.
+            <br>
+            A Lasting Impression.
+        </h2>
+
+        <p>
+            Jewellery is more than an accessory.
+            It is a reflection of your personality,
+            a reminder of treasured moments and
+            a timeless expression of who you are.
+        </p>
+
+        <a href="collection.html" class="editorial-link">
+            Explore All Collections
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CRAFTSMANSHIP MESSAGE
+===================================== -->
+
+<section class="craftsmanship-note reveal">
+
+    <p class="intro-eyebrow">
+        The ITALASI Philosophy
+    </p>
+
+    <h2>
+        Designed to Be
+        <br>
+        Treasured Forever.
+    </h2>
+
+    <p>
+        Every design tells a story. Discover jewellery
+        that celebrates thoughtful design, refined details
+        and the beauty of timeless elegance.
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="footer-logo">
+                ITALASI
+            </div>
+
+            <p class="footer-about">
+                Discover the art of fine jewellery through
+                thoughtfully designed pieces that celebrate
+                individuality, elegance and timeless beauty.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>COLLECTIONS</h3>
+
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="collection.html">All Collections</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>EXPLORE</h3>
+
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="collection.html">Discover More</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>CONTACT</h3>
+
+            <a href="mailto:info@italasi.com">Email Us</a>
+            <a href="index.html#newsletter">Newsletter</a>
+            <a href="index.html#contact">Customer Assistance</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> Italasi.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with Elegance & Care.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   01. CURRENT YEAR
+===================================== */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   02. VERTICAL HAMBURGER MENU
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navOverlay = document.getElementById("navOverlay");
+
+function openMenu() {
+
+    navMenu.classList.add("active");
+    navOverlay.classList.add("active");
+
+    document.body.classList.add("menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+    menuToggle.innerHTML =
+        '<i class="fa-solid fa-xmark"></i>';
+
+}
+
+function closeMenu() {
+
+    navMenu.classList.remove("active");
+    navOverlay.classList.remove("active");
+
+    document.body.classList.remove("menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+    menuToggle.innerHTML =
+        '<i class="fa-solid fa-bars"></i>';
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = navMenu.classList.contains("active");
+
+    if (isOpen) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+
+});
+
+navOverlay.addEventListener("click", closeMenu);
+
+navMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+
+/* =====================================
+   03. PRODUCT FILTERS
+===================================== */
+
+const filterButtons =
+    document.querySelectorAll(".filter-button");
+
+const productCards =
+    document.querySelectorAll(".product-card");
+
+const productCount =
+    document.getElementById("productCount");
+
+let currentFilter = "all";
+
+function updateProducts() {
+
+    let visibleCount = 0;
+
+    productCards.forEach(card => {
+
+        const category = card.dataset.category;
+
+        const matches =
+            currentFilter === "all" ||
+            category === currentFilter;
+
+        card.classList.toggle("hidden", !matches);
+
+        if (matches) {
+            visibleCount++;
+        }
+
+    });
+
+    productCount.textContent = visibleCount;
+
+}
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        currentFilter = this.dataset.filter;
+
+        updateProducts();
+
+    });
+
+});
+
+
+/* =====================================
+   04. PRODUCT SORTING
+===================================== */
+
+const sortProducts =
+    document.getElementById("sortProducts");
+
+const productGrid =
+    document.getElementById("productGrid");
+
+sortProducts.addEventListener("change", function() {
+
+    const cards = Array.from(
+        productGrid.querySelectorAll(".product-card")
+    );
+
+    if (this.value === "az") {
+
+        cards.sort((a, b) =>
+            a.querySelector("h3").textContent.localeCompare(
+                b.querySelector("h3").textContent
+            )
+        );
+
+    }
+
+    else if (this.value === "za") {
+
+        cards.sort((a, b) =>
+            b.querySelector("h3").textContent.localeCompare(
+                a.querySelector("h3").textContent
+            )
+        );
+
+    }
+
+    else {
+
+        cards.sort((a, b) =>
+            Number(a.dataset.originalOrder) -
+            Number(b.dataset.originalOrder)
+        );
+
+    }
+
+    cards.forEach(card => {
+        productGrid.appendChild(card);
+    });
+
+});
+
+productCards.forEach((card, index) => {
+    card.dataset.originalOrder = index;
+});
+
+
+/* =====================================
+   05. WISHLIST INTERACTION
+===================================== */
+
+document.querySelectorAll(".wishlist-button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        this.classList.toggle("active");
+
+        const icon = this.querySelector("i");
+
+        if (this.classList.contains("active")) {
+
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+
+        } else {
+
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+
+        }
+
+    });
+
+});
+
+
+/* =====================================
+   06. SCROLL REVEAL
+===================================== */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+/* =====================================
+   07. INTRODUCTION ANIMATION
+===================================== */
+
+if (
+    window.gsap &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+
+    gsap.from(".collection-intro .breadcrumb", {
+        opacity: 0,
+        y: 10,
+        duration: 0.7,
+        ease: "power2.out"
+    });
+
+    gsap.from(".intro-eyebrow, .collection-intro h1, .intro-description, .intro-divider", {
+        opacity: 0,
+        y: 20,
+        duration: 1,
+        stagger: 0.15,
+        delay: 0.15,
+        ease: "power2.out"
+    });
+
+}
+
+</script>
+
+</body>
+</html>

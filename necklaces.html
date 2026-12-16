@@ -1,0 +1,1891 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Necklaces | ITALASI Fine Jewellery</title>
+<meta name="description" content="Explore the ITALASI necklace collection, from delicate pendants to elegant statement necklaces.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =====================================
+   01. GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #ad9160;
+    --dark: #292929;
+    --ivory: #f8f6f1;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    color: var(--dark);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   02. ITALASI HEADER
+===================================== */
+
+.main-header {
+    height: 76px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.header-inner {
+    height: 100%;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    color: var(--dark);
+    display: grid;
+    place-items: center;
+}
+
+.brand-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 31px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.header-icons button {
+    border: none;
+    background: transparent;
+    font-size: 17px;
+    color: var(--dark);
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+}
+
+
+/* =====================================
+   03. SLIDE-OUT MENU
+===================================== */
+
+.nav-overlay {
+    position: fixed;
+    inset: 76px 0 0;
+    background: rgba(0,0,0,.4);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+}
+
+.nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 340px;
+    max-width: 88%;
+    height: calc(100vh - 76px);
+    padding: 35px 38px;
+    background: #fff;
+    z-index: 1002;
+    transform: translateX(-105%);
+    transition: transform .45s cubic-bezier(.77,0,.18,1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.nav-menu.active {
+    transform: translateX(0);
+}
+
+.nav-menu-top {
+    margin-bottom: 28px;
+}
+
+.nav-menu-top p {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.nav-menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-family: var(--serif);
+    font-size: 22px;
+    transition: .3s;
+}
+
+.nav-menu a i {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.nav-menu a:hover {
+    color: var(--gold);
+    padding-left: 7px;
+}
+
+.nav-menu-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   04. PRODUCT-FIRST INTRODUCTION
+===================================== */
+
+.collection-section {
+    padding: 37px 6% 85px;
+    background: #fff;
+}
+
+.collection-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eae7e1;
+}
+
+.collection-kicker {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.collection-top h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 400;
+    line-height: .95;
+}
+
+.collection-top h1 em {
+    color: var(--gold);
+    font-weight: 300;
+}
+
+.collection-description {
+    max-width: 280px;
+    font-size: 11px;
+    line-height: 1.9;
+    color: #89847c;
+    text-align: right;
+    padding-bottom: 3px;
+}
+
+.collection-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.collection-count {
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.collection-count span {
+    color: var(--dark);
+}
+
+.sort-select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 10px;
+    color: #666;
+    padding: 8px;
+}
+
+
+/* Necklace-specific category navigation */
+
+.necklace-tabs {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    overflow-x: auto;
+    padding: 0 0 15px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid #eeeeee;
+    scrollbar-width: none;
+}
+
+.necklace-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.necklace-tab {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 7px 0;
+    position: relative;
+    transition: .3s;
+}
+
+.necklace-tab::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: .3s;
+}
+
+.necklace-tab.active,
+.necklace-tab:hover {
+    color: var(--dark);
+}
+
+.necklace-tab.active::after {
+    width: 100%;
+}
+
+
+/* =====================================
+   05. PRODUCT GRID
+===================================== */
+
+.necklace-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 38px 20px;
+}
+
+.necklace-card {
+    min-width: 0;
+    animation: productReveal .65s ease both;
+}
+
+.necklace-image {
+    position: relative;
+    aspect-ratio: .82 / 1;
+    background: #f3f0e9;
+    overflow: hidden;
+}
+
+.necklace-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.necklace-card:hover .necklace-image img {
+    transform: scale(1.055);
+}
+
+.product-label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 7px 10px;
+    background: rgba(255,255,255,.94);
+    color: #8c7650;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.heart-button {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    color: #555;
+    display: grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.heart-button.active {
+    color: #ad6f70;
+}
+
+.product-details {
+    padding: 14px 2px 0;
+}
+
+.product-type {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.product-details h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.product-details p {
+    color: #999;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 11px;
+}
+
+.discover-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #c9bda9;
+    padding-bottom: 5px;
+    transition: .3s;
+}
+
+.discover-link:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.discover-link i {
+    transition: transform .3s;
+}
+
+.discover-link:hover i {
+    transform: translateX(4px);
+}
+
+.necklace-card.hidden {
+    display: none;
+}
+
+@keyframes productReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   06. EDITORIAL STYLING SECTION
+===================================== */
+
+.styling-section {
+    background: #eeeae2;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    min-height: 490px;
+    overflow: hidden;
+}
+
+.styling-image {
+    min-height: 490px;
+    overflow: hidden;
+}
+
+.styling-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.styling-section:hover .styling-image img {
+    transform: scale(1.025);
+}
+
+.styling-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 65px 12%;
+}
+
+.small-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.styling-copy h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4.5vw, 61px);
+    line-height: .98;
+    font-weight: 300;
+    margin-bottom: 23px;
+}
+
+.styling-copy h2 em {
+    color: var(--gold);
+}
+
+.styling-copy p {
+    font-size: 11px;
+    color: #77736d;
+    line-height: 2.1;
+    max-width: 340px;
+    margin-bottom: 27px;
+}
+
+.text-link {
+    align-self: flex-start;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+
+/* =====================================
+   07. NECKLACE LENGTH GUIDE
+===================================== */
+
+.length-section {
+    padding: 85px 7% 95px;
+    background: #fff;
+}
+
+.length-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.length-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4vw, 53px);
+    font-weight: 400;
+}
+
+.length-heading p {
+    max-width: 470px;
+    margin: 13px auto 0;
+    font-size: 11px;
+    line-height: 1.9;
+    color: #89847c;
+}
+
+.length-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.length-card {
+    text-align: center;
+    padding: 24px 15px 28px;
+    background: #f8f7f3;
+    transition: transform .35s ease, background .35s ease;
+}
+
+.length-card:hover {
+    transform: translateY(-7px);
+    background: #f0ece4;
+}
+
+.length-number {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #d6c6a9;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.length-card h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.length-card p {
+    color: #89847c;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   08. OCCASION GALLERY
+===================================== */
+
+.occasion-section {
+    padding: 75px 6% 90px;
+    background: var(--ivory);
+}
+
+.occasion-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.occasion-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(37px, 4vw, 51px);
+    font-weight: 400;
+}
+
+.occasion-heading p {
+    max-width: 240px;
+    color: #89847c;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.occasion-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr .85fr;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.occasion-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    background: #e8e2d7;
+}
+
+.occasion-card:first-child {
+    min-height: 420px;
+}
+
+.occasion-card img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.occasion-card:hover img {
+    transform: scale(1.05);
+}
+
+.occasion-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.58),
+        transparent 65%
+    );
+}
+
+.occasion-copy {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 23px;
+    color: #fff;
+}
+
+.occasion-copy p {
+    color: #e1c99f;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.occasion-copy h3 {
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 400;
+}
+
+
+/* =====================================
+   09. BRAND MESSAGE
+===================================== */
+
+.brand-note {
+    padding: 80px 20px;
+    text-align: center;
+    background: #fff;
+}
+
+.brand-note .small-label {
+    margin-bottom: 15px;
+}
+
+.brand-note h2 {
+    font-family: var(--serif);
+    font-size: clamp(37px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+
+.brand-note h2 em {
+    color: var(--gold);
+}
+
+.brand-note p {
+    max-width: 490px;
+    margin: auto;
+    font-size: 11px;
+    line-height: 2;
+    color: #888;
+}
+
+.brand-note .gold-rule {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+.main-footer {
+    background: #252525;
+    color: white;
+    padding: 65px 7% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: var(--serif);
+    font-size: 35px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.footer-about {
+    max-width: 290px;
+    color: #aaa;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer-column h3 {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.footer-column a {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #999;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   11. ANIMATIONS
+===================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   12. RESPONSIVE
+===================================== */
+
+@media(max-width: 1024px) {
+
+    .necklace-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .styling-copy {
+        padding: 50px 9%;
+    }
+
+}
+
+@media(max-width: 767px) {
+
+    .main-header {
+        height: 65px;
+    }
+
+    .header-inner {
+        padding: 0 4%;
+    }
+
+    .brand-logo {
+        font-size: 23px;
+        letter-spacing: 3px;
+    }
+
+    .header-icons {
+        gap: 13px;
+    }
+
+    .header-icons button {
+        font-size: 15px;
+    }
+
+    .nav-menu {
+        top: 65px;
+        height: calc(100vh - 65px);
+        padding: 28px;
+    }
+
+    .nav-overlay {
+        top: 65px;
+    }
+
+    .collection-section {
+        padding: 28px 5% 60px;
+    }
+
+    .collection-top {
+        display: block;
+        margin-bottom: 22px;
+    }
+
+    .collection-top h1 {
+        font-size: 47px;
+    }
+
+    .collection-description {
+        text-align: left;
+        margin-top: 15px;
+        max-width: 360px;
+    }
+
+    .necklace-tabs {
+        gap: 18px;
+    }
+
+    .necklace-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 29px 13px;
+    }
+
+    .product-details h3 {
+        font-size: 20px;
+    }
+
+    .styling-section {
+        grid-template-columns: 1fr;
+    }
+
+    .styling-image {
+        min-height: 350px;
+        height: 350px;
+    }
+
+    .styling-copy {
+        padding: 48px 8%;
+    }
+
+    .length-section {
+        padding: 60px 5%;
+    }
+
+    .length-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .occasion-section {
+        padding: 55px 5% 65px;
+    }
+
+    .occasion-heading {
+        display: block;
+    }
+
+    .occasion-heading p {
+        margin-top: 12px;
+    }
+
+    .occasion-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .occasion-card,
+    .occasion-card:first-child {
+        min-height: 290px;
+    }
+
+    .occasion-card:first-child {
+        grid-column: span 2;
+        min-height: 360px;
+    }
+
+    .brand-note {
+        padding: 65px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: span 2;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    .brand-logo {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .header-icons {
+        gap: 10px;
+    }
+
+    .collection-top h1 {
+        font-size: 40px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="index.html" class="brand-logo">
+            ITALASI
+        </a>
+
+        <div class="header-icons">
+
+            <button aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <button aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     SLIDE OUT NAVIGATION
+===================================== -->
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav class="nav-menu" id="navMenu">
+
+    <div class="nav-menu-top">
+        <p>Discover Italasi</p>
+    </div>
+
+    <a href="index.html">Home <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="collection.html">Collections <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="rings.html">Rings <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="necklaces.html">Necklaces <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="earrings.html">Earrings <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="bracelets.html">Bracelets <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="our-story.html">Our Story <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="craftsmanship.html">Craftsmanship <i class="fa-solid fa-arrow-right"></i></a>
+
+    <div class="nav-menu-bottom">
+        THE ART OF FINE JEWELLERY
+    </div>
+
+</nav>
+
+
+<!-- =====================================
+     PRODUCTS FIRST
+===================================== -->
+
+<main>
+
+<section class="collection-section" id="necklaceProducts">
+
+    <div class="collection-top reveal">
+
+        <div>
+
+            <p class="collection-kicker">
+                THE ART OF ADORNMENT
+            </p>
+
+            <h1>
+                Necklaces <em>& Chains</em>
+            </h1>
+
+        </div>
+
+        <p class="collection-description">
+            A delicate expression of elegance.
+            Discover necklaces designed to become
+            part of your most cherished moments.
+        </p>
+
+    </div>
+
+
+    <div class="collection-controls">
+
+        <p class="collection-count">
+            <span id="productCount">8</span> DESIGNS
+        </p>
+
+        <select class="sort-select" id="sortProducts" aria-label="Sort necklaces">
+            <option value="featured">Sort: Featured</option>
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+        </select>
+
+    </div>
+
+
+    <div class="necklace-tabs">
+
+        <button class="necklace-tab active" data-filter="all">All Designs</button>
+        <button class="necklace-tab" data-filter="pendant">Pendants</button>
+        <button class="necklace-tab" data-filter="diamond">Diamond</button>
+        <button class="necklace-tab" data-filter="layered">Layered Chains</button>
+        <button class="necklace-tab" data-filter="statement">Statement</button>
+
+    </div>
+
+
+    <div class="necklace-grid" id="necklaceGrid">
+
+
+        <article class="necklace-card reveal" data-category="pendant">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Gold pendant necklace" loading="lazy">
+
+                <span class="product-label">Bestseller</span>
+
+                <button class="heart-button" aria-label="Add The Lumière to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">PENDANT COLLECTION</p>
+                <h3>The Lumière</h3>
+                <p>Delicate details. Lasting elegance.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="diamond">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Elegant diamond necklace" loading="lazy">
+
+                <span class="product-label">Signature</span>
+
+                <button class="heart-button" aria-label="Add The Celestia to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">DIAMOND COLLECTION</p>
+                <h3> Celestia</h3>
+                <p>A graceful touch of brilliance.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="statement">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1716078226076-d6252a9627e2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Statement necklace jewellery" loading="lazy">
+
+                <span class="product-label">New Design</span>
+
+                <button class="heart-button" aria-label="Add The Éclat to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">STATEMENT COLLECTION</p>
+                <h3>The Éclat</h3>
+                <p>Distinctive beauty with character.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="layered">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1780566759965-bac4359fd976?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Layered gold necklaces" loading="lazy">
+
+                <button class="heart-button" aria-label="Add The Serene to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">LAYERED COLLECTION</p>
+                <h3>The Serene</h3>
+                <p>Effortless layers. Modern expression.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="pendant">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1786052337650-9e1c0dd01f5e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Elegant pendant jewellery" loading="lazy">
+
+                <button class="heart-button" aria-label="Add The Aurelle to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">PENDANT COLLECTION</p>
+                <h3>The Aurelle</h3>
+                <p>Understated beauty in every detail.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="diamond">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1743264385411-57c883bdc0ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Fine necklace jewellery" loading="lazy">
+
+                <button class="heart-button" aria-label="Add The Radiance to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">DIAMOND COLLECTION</p>
+                <h3>Radiance</h3>
+                <p>A luminous accent for every occasion.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="statement">
+
+            <div class="necklace-image">
+
+                <img src="https://plus.unsplash.com/premium_photo-1740020241546-1fedd053207b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Statement fine jewellery" loading="lazy">
+
+                <button class="heart-button" aria-label="Add The Opulence to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">STATEMENT COLLECTION</p>
+                <h3>The Opulence</h3>
+                <p>Made for moments worth remembering.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+        <article class="necklace-card reveal" data-category="layered">
+
+            <div class="necklace-image">
+
+                <img src="https://images.unsplash.com/photo-1708390307563-080a5bc126bf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                     alt="Elegant necklace styling" loading="lazy">
+
+                <button class="heart-button" aria-label="Add The Elara to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-details">
+                <p class="product-type">LAYERED COLLECTION</p>
+                <h3>The Elara</h3>
+                <p>Modern elegance with a delicate finish.</p>
+                <a href="product.html" class="discover-link">Discover Design <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     EDITORIAL: THE ART OF LAYERING
+===================================== -->
+
+<section class="styling-section reveal">
+
+    <div class="styling-image">
+
+        <img src="https://plus.unsplash.com/premium_photo-1740020266751-138ca2429cca?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+             alt="Layered necklace editorial styling" loading="lazy">
+
+    </div>
+
+    <div class="styling-copy">
+
+        <p class="small-label">A STUDY IN STYLE</p>
+
+        <h2>
+            The Art of
+            <br>
+            <em>Layering</em>
+        </h2>
+
+        <p>
+            One necklace makes a statement.
+            Multiple layers tell a story.
+            Explore the art of combining delicate
+            chains, meaningful pendants and
+            different lengths.
+        </p>
+
+        <a href="#necklaceProducts" class="text-link">
+            Find Your Combination
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     NECKLACE LENGTH GUIDE
+===================================== -->
+
+<section class="length-section">
+
+    <div class="length-heading reveal">
+
+        <p class="small-label">THE DETAILS MATTER</p>
+
+        <h2>Find Your Perfect Length</h2>
+
+        <p>
+            Every neckline tells a different story.
+            Explore necklace lengths and discover
+            the style that feels right for you.
+        </p>
+
+    </div>
+
+
+    <div class="length-grid">
+
+        <article class="length-card reveal">
+
+            <div class="length-number">16"</div>
+
+            <h3>Choker</h3>
+
+            <p>
+                A close-fitting silhouette
+                with contemporary elegance.
+            </p>
+
+        </article>
+
+
+        <article class="length-card reveal">
+
+            <div class="length-number">18"</div>
+
+            <h3>Princess</h3>
+
+            <p>
+                A timeless everyday length
+                for delicate pendants.
+            </p>
+
+        </article>
+
+
+        <article class="length-card reveal">
+
+            <div class="length-number">20"</div>
+
+            <h3>Matinee</h3>
+
+            <p>
+                A graceful length that
+                adds subtle presence.
+            </p>
+
+        </article>
+
+
+        <article class="length-card reveal">
+
+            <div class="length-number">24"</div>
+
+            <h3>Opera</h3>
+
+            <p>
+                A longer silhouette
+                for expressive styling.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     OCCASION-BASED COLLECTION
+===================================== -->
+
+<section class="occasion-section">
+
+    <div class="occasion-heading reveal">
+
+        <div>
+            <p class="small-label">JEWELLERY FOR EVERY MOMENT</p>
+            <h2>Made for Your Moments</h2>
+        </div>
+
+        <p>
+            From everyday elegance to celebrations,
+            discover a necklace for every chapter.
+        </p>
+
+    </div>
+
+
+    <div class="occasion-grid">
+
+        <article class="occasion-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1000&auto=format&fit=crop&q=85"
+                 alt="Everyday necklace styling" loading="lazy">
+
+            <div class="occasion-copy">
+                <p>EVERYDAY ELEGANCE</p>
+                <h3>Everyday</h3>
+            </div>
+
+        </article>
+
+
+        <article class="occasion-card reveal">
+
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&auto=format&fit=crop&q=85"
+                 alt="Elegant occasion jewellery" loading="lazy">
+
+            <div class="occasion-copy">
+                <p>TIMELESS BEAUTY</p>
+                <h3>Evening</h3>
+            </div>
+
+        </article>
+
+
+        <article class="occasion-card reveal">
+
+            <img src="https://plus.unsplash.com/premium_photo-1675107359685-f268487a3a46?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                 alt="Statement necklace for celebrations" loading="lazy">
+
+            <div class="occasion-copy">
+                <p>UNFORGETTABLE MOMENTS</p>
+                <h3>Celebrations</h3>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     BRAND CLOSING
+===================================== -->
+
+<section class="brand-note reveal">
+
+    <p class="small-label">THE ITALASI SIGNATURE</p>
+
+    <h2>
+        A Little Detail.
+        <br>
+        <em>A Lasting Impression.</em>
+    </h2>
+
+    <p>
+        Jewellery is more than an accessory.
+        It is an expression of individuality,
+        memories and personal style.
+    </p>
+
+    <div class="gold-rule"></div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="main-footer">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="footer-logo">ITALASI</div>
+
+            <p class="footer-about">
+                Discover the art of fine jewellery through
+                thoughtfully designed pieces that celebrate
+                individuality, elegance and timeless beauty.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>COLLECTIONS</h3>
+
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+            <a href="collection.html">All Collections</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>EXPLORE</h3>
+
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>CONTACT</h3>
+
+            <a href="mailto:info@italasi.com">Email Us</a>
+            <a href="index.html#newsletter">Newsletter</a>
+            <a href="index.html#contact">Customer Assistance</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> ITALASI.
+            All Rights Reserved.
+        </p>
+
+        <p>Designed with Elegance & Care.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* CURRENT YEAR */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   SLIDE-OUT NAVIGATION
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navOverlay = document.getElementById("navOverlay");
+
+function openMenu() {
+
+    navMenu.classList.add("active");
+    navOverlay.classList.add("active");
+    document.body.classList.add("menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+    menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+}
+
+function closeMenu() {
+
+    navMenu.classList.remove("active");
+    navOverlay.classList.remove("active");
+    document.body.classList.remove("menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+    if (navMenu.classList.contains("active")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+
+});
+
+navOverlay.addEventListener("click", closeMenu);
+
+navMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+
+/* =====================================
+   NECKLACE FILTERS
+===================================== */
+
+const filterButtons =
+    document.querySelectorAll(".necklace-tab");
+
+const necklaceCards =
+    document.querySelectorAll(".necklace-card");
+
+const productCount =
+    document.getElementById("productCount");
+
+const necklaceGrid =
+    document.getElementById("necklaceGrid");
+
+let activeFilter = "all";
+
+function filterProducts() {
+
+    let visibleCount = 0;
+
+    necklaceCards.forEach(card => {
+
+        const matches =
+            activeFilter === "all" ||
+            card.dataset.category === activeFilter;
+
+        card.classList.toggle("hidden", !matches);
+
+        if (matches) visibleCount++;
+
+    });
+
+    productCount.textContent = visibleCount;
+
+}
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        this.classList.add("active");
+
+        activeFilter = this.dataset.filter;
+
+        filterProducts();
+
+    });
+
+});
+
+
+/* =====================================
+   SORT PRODUCTS
+===================================== */
+
+const sortProducts =
+    document.getElementById("sortProducts");
+
+necklaceCards.forEach((card, index) => {
+    card.dataset.originalOrder = index;
+});
+
+sortProducts.addEventListener("change", function() {
+
+    const cards = Array.from(
+        necklaceGrid.querySelectorAll(".necklace-card")
+    );
+
+    if (this.value === "az") {
+
+        cards.sort((a, b) =>
+            a.querySelector("h3").textContent.localeCompare(
+                b.querySelector("h3").textContent
+            )
+        );
+
+    } else if (this.value === "za") {
+
+        cards.sort((a, b) =>
+            b.querySelector("h3").textContent.localeCompare(
+                a.querySelector("h3").textContent
+            )
+        );
+
+    } else {
+
+        cards.sort((a, b) =>
+            Number(a.dataset.originalOrder) -
+            Number(b.dataset.originalOrder)
+        );
+
+    }
+
+    cards.forEach(card => necklaceGrid.appendChild(card));
+
+});
+
+
+/* =====================================
+   WISHLIST HEARTS
+===================================== */
+
+document.querySelectorAll(".heart-button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        this.classList.toggle("active");
+
+        const icon = this.querySelector("i");
+
+        if (this.classList.contains("active")) {
+
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+
+        } else {
+
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+
+        }
+
+    });
+
+});
+
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+</script>
+
+</body>
+</html>

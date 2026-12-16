@@ -1,0 +1,1681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Earrings | ITALASI Fine Jewellery</title>
+    <meta name="description" content="Explore elegant earrings at ITALASI. Discover diamond studs, hoops, drop earrings and statement designs.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #b69a65;
+            --dark: #292929;
+            --muted: #77736d;
+            --ivory: #f8f6f1;
+            --light: #eeebe4;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        /* =========================
+           SAME NAVBAR AS RINGS.HTML
+        ========================== */
+
+        .main-header {
+            height: 76px;
+            width: 100%;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #f0eee9;
+        }
+
+        .header-inner {
+            height: 100%;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .menu-toggle {
+            border: none;
+            background: transparent;
+            color: #292929;
+            font-size: 20px;
+            width: 35px;
+            text-align: left;
+            transition: color 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            color: var(--gold);
+        }
+
+        .brand-logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            color: #292929;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .header-icons button {
+            background: none;
+            border: none;
+            font-size: 17px;
+            color: #292929;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .header-icons button:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -9px;
+            font-size: 9px;
+            background: var(--gold);
+            color: white;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Vertical slide-out navigation */
+
+        .nav-overlay {
+            position: fixed;
+            inset: 76px 0 0;
+            background: rgba(0, 0, 0, 0.30);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.35s ease;
+            z-index: 998;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 76px;
+            left: 0;
+            width: 340px;
+            max-width: 88%;
+            height: calc(100vh - 76px);
+            background: #fff;
+            padding: 42px 35px;
+            transform: translateX(-105%);
+            transition: transform 0.4s cubic-bezier(.77, 0, .18, 1);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .nav-menu.active {
+            transform: translateX(0);
+        }
+
+        .nav-menu-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 0;
+            border-bottom: 1px solid #eeeae2;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #302f2c;
+            transition: padding-left 0.3s ease, color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            padding-left: 9px;
+            color: var(--gold);
+        }
+
+        .nav-menu a.active-link {
+            color: var(--gold);
+        }
+
+        /* =========================
+           PAGE INTRO
+        ========================== */
+
+        .page-intro {
+            padding: 48px 5% 28px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-intro h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 54px);
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .page-intro p {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           EARRING PRODUCTS FIRST
+        ========================== */
+
+        .earring-products {
+            padding: 25px 5% 90px;
+        }
+
+        .product-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-list {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .filter-btn::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 1px;
+            left: 0;
+            bottom: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--dark);
+        }
+
+        .filter-btn.active::after,
+        .filter-btn:hover::after {
+            width: 100%;
+        }
+
+        .product-count {
+            font-size: 10px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 42px 22px;
+        }
+
+        .product-card {
+            min-width: 0;
+            animation: productEnter 0.7s ease both;
+        }
+
+        @keyframes productEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            background: #f5f3ef;
+            aspect-ratio: 0.82 / 1;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.07);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255,255,255,0.9);
+            padding: 7px 10px;
+            font-size: 8px;
+            letter-spacing: 1.3px;
+            color: #6d6251;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover,
+        .wishlist-btn.liked {
+            color: #b16a67;
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding-top: 15px;
+        }
+
+        .product-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .product-info p {
+            color: #8a8781;
+            font-size: 10px;
+            letter-spacing: 0.6px;
+            margin-bottom: 9px;
+        }
+
+        .product-price {
+            font-size: 12px;
+            color: #3d3b37;
+        }
+
+        .quick-view {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #76674c;
+            border-bottom: 1px solid #c8b58f;
+            padding-bottom: 4px;
+        }
+
+        .product-card.hide {
+            display: none;
+        }
+
+        /* =========================
+           SECTION 2: EARRING STYLES
+        ========================== */
+
+        .style-section {
+            padding: 85px 5%;
+            background: var(--ivory);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 4vw, 46px);
+            font-weight: 500;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .style-card {
+            position: relative;
+            overflow: hidden;
+            background: #eae5dc;
+        }
+
+        .style-card img {
+            aspect-ratio: 0.82 / 1;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .style-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .style-card::after {
+            content: "";
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.48));
+        }
+
+        .style-card-content {
+            position: absolute;
+            bottom: 22px;
+            left: 20px;
+            z-index: 2;
+            color: white;
+        }
+
+        .style-card-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 500;
+        }
+
+        .style-card-content span {
+            display: inline-block;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-top: 7px;
+            border-bottom: 1px solid rgba(255,255,255,0.7);
+            padding-bottom: 4px;
+        }
+
+        /* =========================
+           SECTION 3: EAR STACK EDIT
+        ========================== */
+
+        .ear-stack {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            gap: 9%;
+            align-items: center;
+            background: #fff;
+        }
+
+        .stack-image-wrap {
+            position: relative;
+            max-width: 540px;
+        }
+
+        .stack-image-wrap img {
+            width: 100%;
+            aspect-ratio: 0.88 / 1;
+            object-fit: cover;
+        }
+
+        .stack-image-wrap::before {
+            content: "";
+            position: absolute;
+            width: 75%;
+            height: 75%;
+            border: 1px solid #c7b58f;
+            top: -16px;
+            left: -16px;
+            z-index: -1;
+        }
+
+        .stack-content .eyebrow {
+            margin-bottom: 16px;
+        }
+
+        .stack-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 4.5vw, 55px);
+            font-weight: 500;
+            line-height: 1.08;
+            margin-bottom: 22px;
+        }
+
+        .stack-content > p {
+            font-size: 12px;
+            line-height: 2;
+            color: #77736d;
+            max-width: 410px;
+        }
+
+        .stack-points {
+            margin-top: 30px;
+            border-top: 1px solid #e9e5dc;
+        }
+
+        .stack-point {
+            padding: 17px 0;
+            border-bottom: 1px solid #e9e5dc;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .stack-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: var(--gold);
+        }
+
+        .stack-point div:last-child {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .stack-point strong {
+            display: block;
+            font-weight: 500;
+            color: #383630;
+        }
+
+        .stack-point span {
+            color: #89857e;
+        }
+
+        /* =========================
+           SECTION 4: EARRING GUIDE
+        ========================== */
+
+        .earring-guide {
+            background: #f5f1e9;
+            padding: 85px 7%;
+        }
+
+        .guide-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 7%;
+            align-items: center;
+        }
+
+        .guide-copy h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 48px);
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 17px;
+        }
+
+        .guide-copy p {
+            color: #77736d;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 360px;
+        }
+
+        .guide-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .guide-item {
+            background: #fff;
+            padding: 23px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .guide-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+        }
+
+        .guide-icon {
+            color: var(--gold);
+            font-size: 23px;
+            width: 35px;
+            text-align: center;
+        }
+
+        .guide-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .guide-item p {
+            color: #8b877f;
+            font-size: 9px;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================
+           SECTION 5: OCCASION EDIT
+        ========================== */
+
+        .occasion-section {
+            padding: 90px 5%;
+            background: #fff;
+        }
+
+        .occasion-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr 0.85fr;
+            gap: 18px;
+        }
+
+        .occasion-card {
+            position: relative;
+            overflow: hidden;
+            background: #eee9e0;
+        }
+
+        .occasion-card img {
+            height: 440px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .occasion-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .occasion-card:first-child img {
+            height: 500px;
+        }
+
+        .occasion-text {
+            padding: 17px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .occasion-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .occasion-text span {
+            font-size: 9px;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           CLOSING BRAND SECTION
+        ========================== */
+
+        .brand-note {
+            background: #292824;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .brand-note .eyebrow {
+            color: #c5ad7c;
+        }
+
+        .brand-note h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 400;
+            margin-bottom: 13px;
+        }
+
+        .brand-note p {
+            color: #c4c0b7;
+            font-size: 11px;
+            line-height: 1.9;
+            max-width: 480px;
+            margin: auto;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #f8f6f1;
+            padding: 45px 5% 25px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 35px;
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 10px;
+            color: #77736d;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e6e1d8;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: #99938a;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================
+           CREATIVE ANIMATIONS
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gentle swinging earring-inspired motion */
+
+        .swing {
+            transform-origin: 50% 0%;
+            animation: earringSwing 4s ease-in-out infinite;
+        }
+
+        .swing:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .swing:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes earringSwing {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(2deg);
+            }
+            50% {
+                transform: rotate(-2deg);
+            }
+            75% {
+                transform: rotate(1deg);
+            }
+        }
+
+        .gold-line {
+            width: 45px;
+            height: 1px;
+            background: var(--gold);
+            margin: 18px auto 0;
+            animation: lineExpand 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes lineExpand {
+            from { width: 25px; }
+            to { width: 65px; }
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .style-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ear-stack {
+                padding: 80px 6%;
+                gap: 6%;
+            }
+
+            .occasion-card img,
+            .occasion-card:first-child img {
+                height: 390px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .main-header {
+                height: 65px;
+            }
+
+            .header-inner {
+                padding: 0 5%;
+            }
+
+            .brand-logo {
+                font-size: 25px;
+                letter-spacing: 4px;
+            }
+
+            .header-icons {
+                gap: 15px;
+            }
+
+            .header-icons button {
+                font-size: 15px;
+            }
+
+            .nav-overlay {
+                top: 65px;
+            }
+
+            .nav-menu {
+                top: 65px;
+                height: calc(100vh - 65px);
+                padding: 30px 25px;
+            }
+
+            .page-intro {
+                padding: 38px 5% 22px;
+            }
+
+            .earring-products {
+                padding: 20px 5% 65px;
+            }
+
+            .product-toolbar {
+                align-items: flex-start;
+            }
+
+            .filter-list {
+                gap: 15px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 12px;
+            }
+
+            .product-info h3 {
+                font-size: 19px;
+            }
+
+            .style-section {
+                padding: 65px 5%;
+            }
+
+            .style-grid {
+                gap: 12px;
+            }
+
+            .style-card-content {
+                left: 13px;
+                bottom: 15px;
+            }
+
+            .style-card-content h3 {
+                font-size: 21px;
+            }
+
+            .ear-stack {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding: 70px 7%;
+            }
+
+            .stack-image-wrap {
+                max-width: 100%;
+                margin-left: 10px;
+            }
+
+            .guide-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .earring-guide {
+                padding: 65px 6%;
+            }
+
+            .guide-items {
+                gap: 10px;
+            }
+
+            .guide-item {
+                padding: 18px 12px;
+                gap: 9px;
+            }
+
+            .guide-item h3 {
+                font-size: 18px;
+            }
+
+            .occasion-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .occasion-card:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .occasion-card img,
+            .occasion-card:first-child img {
+                height: 300px;
+            }
+
+            .occasion-card:first-child img {
+                height: 390px;
+            }
+
+            .occasion-section {
+                padding: 65px 5%;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header-icons {
+                gap: 11px;
+            }
+
+            .header-icons button {
+                font-size: 14px;
+            }
+
+            .brand-logo {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+
+            .filter-list {
+                gap: 12px;
+            }
+
+            .filter-btn {
+                font-size: 9px;
+            }
+
+            .style-card-content h3 {
+                font-size: 18px;
+            }
+
+            .guide-items {
+                grid-template-columns: 1fr;
+            }
+
+            .occasion-card img,
+            .occasion-card:first-child img {
+                height: 260px;
+            }
+
+            .occasion-card:first-child img {
+                height: 330px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SAME HEADER AS RINGS.HTML -->
+
+    <header class="main-header">
+        <div class="header-inner">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="index.html" class="brand-logo">ITALASI</a>
+
+            <div class="header-icons">
+                <button aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button aria-label="Shopping bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+        <p class="nav-menu-label">EXPLORE ITALASI</p>
+
+        <a href="index.html">HOME</a>
+        <a href="collection.html">COLLECTION</a>
+        <a href="rings.html">RINGS</a>
+        <a href="necklaces.html">NECKLACES</a>
+        <a href="earrings.html" class="active-link">EARRINGS</a>
+        <a href="bracelets.html">BRACELETS</a>
+        <a href="our-story.html">OUR STORY</a>
+        <a href="craftsmanship.html">CRAFTSMANSHIP</a>
+    </nav>
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="page-intro">
+        <div class="eyebrow">THE ITALASI EARRING COLLECTION</div>
+        <h1>Made to Be Noticed</h1>
+        <p>Beautiful details that frame every moment.</p>
+        <div class="gold-line"></div>
+    </section>
+
+
+    <!-- PRODUCTS FIRST -->
+
+    <section class="earring-products">
+
+        <div class="product-toolbar reveal">
+
+            <div class="filter-list">
+                <button class="filter-btn active" data-filter="all">All Designs</button>
+                <button class="filter-btn" data-filter="studs">Studs</button>
+                <button class="filter-btn" data-filter="hoops">Hoops</button>
+                <button class="filter-btn" data-filter="drops">Drop Earrings</button>
+                <button class="filter-btn" data-filter="statement">Statement</button>
+            </div>
+
+            <span class="product-count">8 DESIGNS</span>
+
+        </div>
+
+
+        <div class="product-grid">
+
+            <!-- PRODUCT 1 -->
+
+            <article class="product-card reveal" data-category="studs">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1787520309842-6a8e4b7cdd7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Elegant diamond stud earrings">
+                    <span class="product-tag">BESTSELLER</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Celeste Diamond Studs</h3>
+                    <p>TIMELESS EVERYDAY ELEGANCE</p>
+                    <div class="product-price">₹ 18,500</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 2 -->
+
+            <article class="product-card reveal" data-category="hoops">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&auto=format&fit=crop&q=85" alt="Gold hoop earrings">
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Aurelia Gold Hoops</h3>
+                    <p>MODERN CLASSIC COLLECTION</p>
+                    <div class="product-price">₹ 22,800</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 3 -->
+
+            <article class="product-card reveal" data-category="drops">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700&auto=format&fit=crop&q=85" alt="Elegant drop earrings">
+                    <span class="product-tag">NEW ARRIVAL</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Serene Pearl Drops</h3>
+                    <p>SOFT AND SOPHISTICATED</p>
+                    <div class="product-price">₹ 26,400</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 4 -->
+
+            <article class="product-card reveal" data-category="statement">
+                <div class="product-image">
+                    <img src="https://media.istockphoto.com/id/1275859113/photo/beautiful-golden-pair-of-earrings-on-white-background-luxury-female-jewelry-indian.jpg?s=612x612&w=0&k=20&c=rnYjKMveyz1EwsPceIMTYPzKxwg-_UzZnxJ-CWbDk2A=" alt="Statement jewellery earrings">
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Amara Statement Earrings</h3>
+                    <p>DESIGNED TO STAND OUT</p>
+                    <div class="product-price">₹ 32,500</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 5 -->
+
+            <article class="product-card reveal" data-category="studs">
+                <div class="product-image">
+                    <img src="https://media.istockphoto.com/id/1633304660/photo/light-blue-topaz-and-white-diamond-earrings.jpg?s=612x612&w=0&k=20&c=oEZLfX2r0txYgK34PYvGHJVO6odPAGKhFshhHShU7No=">
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Elara Mini Studs</h3>
+                    <p>MINIMAL EVERYDAY LUXURY</p>
+                    <div class="product-price">₹ 14,900</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 6 -->
+
+            <article class="product-card reveal" data-category="hoops">
+                <div class="product-image">
+                    <img src="https://media.istockphoto.com/id/186867284/photo/semi-precious-pink-kunzite-with-zircon-earrings.jpg?s=612x612&w=0&k=20&c=MSWYqtu8ai6GJ_ydX7d2VyCycanri5gUWNUgRDy4vGI=" alt="Contemporary hoop earrings">
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Isla Sculpted Hoops</h3>
+                    <p>EFFORTLESS MODERN STYLE</p>
+                    <div class="product-price">₹ 19,600</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 7 -->
+
+            <article class="product-card reveal" data-category="drops">
+                <div class="product-image">
+                    <img src="https://media.istockphoto.com/id/641511248/photo/beautiful-earrings-over-white-background.jpg?s=612x612&w=0&k=20&c=s2STsF2g5x8cL1g6Oz0Xo4JCN9eu0rYGitCisHl8d6s=" alt="Long elegant drop earrings">
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Lyra Evening Drops</h3>
+                    <p>GRACE IN EVERY MOVEMENT</p>
+                    <div class="product-price">₹ 28,900</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+
+            <!-- PRODUCT 8 -->
+
+            <article class="product-card reveal" data-category="statement">
+                <div class="product-image">
+                    <img src="https://media.istockphoto.com/id/2245717596/photo/a-hand-holding-a-pair-of-ornate-traditional-blue-and-purple-jhumka-earrings-with-sparkling.jpg?s=612x612&w=0&k=20&c=75W8dhWTQayYSlsm9hNR8wMtdmKjMCfkm4cFMwhaCHc=" alt="Luxury statement earrings">
+                    <span class="product-tag">LIMITED EDITION</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Vanya Floral Earrings</h3>
+                    <p>INSPIRED BY NATURE</p>
+                    <div class="product-price">₹ 35,200</div>
+                    <a href="product.html" class="quick-view">VIEW DETAILS</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 2: EXPLORE BY STYLE -->
+
+    <section class="style-section">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">FIND YOUR SIGNATURE</div>
+            <h2>Four Ways to Shine</h2>
+            <p>From understated details to unforgettable statements.</p>
+        </div>
+
+        <div class="style-grid">
+
+            <a href="#products" class="style-card reveal">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&auto=format&fit=crop&q=85" alt="Diamond stud earrings">
+                <div class="style-card-content">
+                    <h3>Studs</h3>
+                    <span>DISCOVER THE EDIT</span>
+                </div>
+            </a>
+
+            <a href="#products" class="style-card reveal">
+                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&auto=format&fit=crop&q=85" alt="Gold hoop earrings">
+                <div class="style-card-content">
+                    <h3>Hoops</h3>
+                    <span>DISCOVER THE EDIT</span>
+                </div>
+            </a>
+
+            <a href="#products" class="style-card reveal">
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700&auto=format&fit=crop&q=85" alt="Drop earrings">
+                <div class="style-card-content">
+                    <h3>Drops</h3>
+                    <span>DISCOVER THE EDIT</span>
+                </div>
+            </a>
+
+            <a href="#products" class="style-card reveal">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&auto=format&fit=crop&q=85" alt="Statement earrings">
+                <div class="style-card-content">
+                    <h3>Statement</h3>
+                    <span>DISCOVER THE EDIT</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 3: THE ART OF EAR STACKING -->
+
+    <section class="ear-stack">
+
+        <div class="stack-image-wrap reveal">
+            <img class="swing" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=900&auto=format&fit=crop&q=85" alt="Close-up of elegant earrings and ear styling">
+        </div>
+
+        <div class="stack-content reveal">
+            <div class="eyebrow">A LITTLE MORE PERSONAL</div>
+
+            <h2>The Art of<br>Ear Stacking</h2>
+
+            <p>
+                Make every detail your own. Pair delicate studs with
+                sculptural hoops and refined accents to create a look
+                that feels entirely yours.
+            </p>
+
+            <div class="stack-points">
+
+                <div class="stack-point">
+                    <div class="stack-number">01</div>
+                    <div>
+                        <strong>Start with a signature</strong>
+                        <span>Choose one favourite pair as your foundation.</span>
+                    </div>
+                </div>
+
+                <div class="stack-point">
+                    <div class="stack-number">02</div>
+                    <div>
+                        <strong>Mix shapes and sizes</strong>
+                        <span>Balance delicate details with bold silhouettes.</span>
+                    </div>
+                </div>
+
+                <div class="stack-point">
+                    <div class="stack-number">03</div>
+                    <div>
+                        <strong>Make it your own</strong>
+                        <span>Express your personality through every combination.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 4: FIND YOUR EARRING STYLE -->
+
+    <section class="earring-guide">
+
+        <div class="guide-layout">
+
+            <div class="guide-copy reveal">
+                <div class="eyebrow">THE STYLE NOTES</div>
+                <h2>Find the Pair That Feels Like You</h2>
+                <p>
+                    Every face, every mood and every moment has its own
+                    perfect finishing touch. Explore silhouettes that
+                    complement your personal style.
+                </p>
+            </div>
+
+            <div class="guide-items">
+
+                <div class="guide-item reveal">
+                    <div class="guide-icon">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <div>
+                        <h3>Minimal</h3>
+                        <p>SUBTLE EVERYDAY DETAILS</p>
+                    </div>
+                </div>
+
+                <div class="guide-item reveal">
+                    <div class="guide-icon">
+                        <i class="fa-solid fa-circle-notch"></i>
+                    </div>
+                    <div>
+                        <h3>Modern</h3>
+                        <p>SCULPTURAL SILHOUETTES</p>
+                    </div>
+                </div>
+
+                <div class="guide-item reveal">
+                    <div class="guide-icon">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <div>
+                        <h3>Classic</h3>
+                        <p>TIMELESS ELEGANCE</p>
+                    </div>
+                </div>
+
+                <div class="guide-item reveal">
+                    <div class="guide-icon">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div>
+                        <h3>Bold</h3>
+                        <p>MAKE A STATEMENT</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 5: OCCASION EDIT -->
+
+    <section class="occasion-section">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">MADE FOR YOUR MOMENTS</div>
+            <h2>An Earring for Every Occasion</h2>
+            <p>Little details that make every occasion memorable.</p>
+        </div>
+
+        <div class="occasion-grid">
+
+            <div class="occasion-card reveal">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=900&auto=format&fit=crop&q=85" alt="Everyday elegant jewellery">
+                <div class="occasion-text">
+                    <h3>Everyday Grace</h3>
+                    <span>01 / DAILY EDIT</span>
+                </div>
+            </div>
+
+            <div class="occasion-card reveal">
+                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700&auto=format&fit=crop&q=85" alt="Evening jewellery styling">
+                <div class="occasion-text">
+                    <h3>Evening Allure</h3>
+                    <span>02 / EVENING EDIT</span>
+                </div>
+            </div>
+
+            <div class="occasion-card reveal">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700&auto=format&fit=crop&q=85" alt="Celebration jewellery">
+                <div class="occasion-text">
+                    <h3>Celebration</h3>
+                    <span>03 / OCCASION EDIT</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BRAND CLOSING -->
+
+    <section class="brand-note reveal">
+        <div class="eyebrow">ITALASI FINE JEWELLERY</div>
+        <h2>Every Detail Tells a Story.</h2>
+        <p>
+            Discover jewellery that celebrates individuality,
+            timeless design and the beauty of life's little moments.
+        </p>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div class="footer-brand">ITALASI</div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="collection.html">Collections</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="craftsmanship.html">Craftsmanship</a>
+                <a href="#">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="currentYear"></span> ITALASI. ALL RIGHTS RESERVED.</span>
+            <span>CRAFTED WITH ELEGANCE.</span>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* NAVIGATION MENU */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+        const navOverlay = document.getElementById("navOverlay");
+        const menuIcon = menuToggle.querySelector("i");
+
+        function openMenu() {
+            navMenu.classList.add("active");
+            navOverlay.classList.add("active");
+            document.body.classList.add("menu-open");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+            menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+            menuIcon.classList.remove("fa-bars");
+            menuIcon.classList.add("fa-xmark");
+        }
+
+        function closeMenu() {
+            navMenu.classList.remove("active");
+            navOverlay.classList.remove("active");
+            document.body.classList.remove("menu-open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            menuIcon.classList.remove("fa-xmark");
+            menuIcon.classList.add("fa-bars");
+        }
+
+        menuToggle.addEventListener("click", () => {
+            if (navMenu.classList.contains("active")) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        navOverlay.addEventListener("click", closeMenu);
+
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+
+        /* PRODUCT FILTERS */
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const productCards = document.querySelectorAll(".product-card");
+        const productCount = document.querySelector(".product-count");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+                let visibleCount = 0;
+
+                productCards.forEach(card => {
+
+                    const category = card.dataset.category;
+
+                    if (filter === "all" || category === filter) {
+                        card.classList.remove("hide");
+                        visibleCount++;
+                    } else {
+                        card.classList.add("hide");
+                    }
+
+                });
+
+                productCount.textContent = visibleCount + " DESIGNS";
+
+            });
+
+        });
+
+
+        /* WISHLIST HEART ANIMATION */
+
+        document.querySelectorAll(".wishlist-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                button.classList.toggle("liked");
+
+                const icon = button.querySelector("i");
+
+                if (button.classList.contains("liked")) {
+                    icon.classList.remove("fa-regular");
+                    icon.classList.add("fa-solid");
+                } else {
+                    icon.classList.remove("fa-solid");
+                    icon.classList.add("fa-regular");
+                }
+
+            });
+
+        });
+
+
+        /* SCROLL REVEAL ANIMATION */
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+
+        /* FOOTER YEAR */
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>

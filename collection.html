@@ -730,33 +730,41 @@
 
     <!-- HEADER -->
 <header class="main-header">
+
     <div class="header-inner">
 
         <button class="menu-toggle" id="menuToggle"
                 aria-label="Open navigation menu"
-                aria-expanded="false">
+                aria-expanded="false"
+                aria-controls="navMenu">
+
             <i class="fa-solid fa-bars"></i>
+
         </button>
 
-        <a href="index.html" class="logo">ITALASI</a>
+        <a href="index.html" class="brand-logo">
+            ITALASI
+        </a>
 
         <div class="header-icons">
-            <a href="account.html" aria-label="Account">
-                <i class="fa-regular fa-user"></i>
-            </a>
+
+            <button aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <button aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </button>
+
         </div>
 
-        <nav class="nav-menu" id="navMenu">
-            <a href="index.html">HOME</a>
-            <a href="collection.html" class="active">COLLECTION</a>
-            <a href="rings.html">RINGS</a>
-            <a href="necklaces.html">NECKLACES</a>
-            <a href="earrings.html">EARRINGS</a>
-            <a href="bracelets.html">BRACELETS</a>
-            <a href="about.html">OUR STORY</a>
-        </nav>
-
     </div>
+
 </header>
 
 
