@@ -1,0 +1,1422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | ITALASI Fine Jewellery</title>
+<meta name="description" content="Connect with ITALASI. We would love to hear from you. Get in touch with our jewellery team.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+:root {
+    --ivory: #f8f6f1;
+    --cream: #eee9df;
+    --gold: #b69a65;
+    --dark: #292723;
+    --muted: #77736b;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: var(--sans);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+::selection {
+    background: var(--gold);
+    color: white;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.main-header {
+    height: 78px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(248,246,241,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(182,154,101,.2);
+}
+
+.header-inner {
+    max-width: 1500px;
+    height: 100%;
+    margin: auto;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-toggle {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    z-index: 1002;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 1px;
+    background: var(--dark);
+    transition: .35s;
+}
+
+.menu-toggle:hover span:first-child {
+    width: 17px;
+}
+
+.menu-toggle:hover span:last-child {
+    width: 21px;
+}
+
+.brand-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 33px;
+    font-weight: 600;
+    letter-spacing: 6px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 22px;
+}
+
+.header-icons a {
+    font-size: 16px;
+    transition: .3s;
+}
+
+.header-icons a:hover {
+    color: var(--gold);
+}
+
+/* =================================
+   SLIDE OUT MENU
+================================= */
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.42);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+    z-index: 1001;
+}
+
+.nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    left: -390px;
+    width: min(365px, 88%);
+    height: 100vh;
+    background: var(--ivory);
+    z-index: 1003;
+    padding: 30px 38px;
+    overflow-y: auto;
+    transition: left .45s cubic-bezier(.77,0,.18,1);
+}
+
+.nav-menu.active {
+    left: 0;
+}
+
+.nav-close {
+    display: block;
+    margin-left: auto;
+    border: none;
+    background: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.nav-brand {
+    font-family: var(--serif);
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin: 25px 0 8px;
+}
+
+.nav-caption {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    border-bottom: 1px solid rgba(182,154,101,.2);
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.current {
+    color: var(--gold);
+    padding-left: 7px;
+}
+
+.nav-links i {
+    font-size: 10px;
+}
+
+.nav-bottom {
+    margin-top: 30px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* =================================
+   CONTACT HERO
+================================= */
+
+.contact-hero {
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+.hero-content {
+    padding: 85px 10% 75px 14%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    animation: fadeUp 1s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-family: var(--serif);
+    font-size: clamp(54px, 6vw, 83px);
+    font-weight: 400;
+    line-height: .94;
+    margin-top: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-content > p {
+    max-width: 350px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+    margin-top: 23px;
+}
+
+.hero-signature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+.hero-signature::before {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-image {
+    min-height: 480px;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    animation: imageReveal 1.2s ease both;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.045);
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(255,255,255,.55);
+    pointer-events: none;
+}
+
+.hero-image-caption {
+    position: absolute;
+    right: 35px;
+    bottom: 35px;
+    color: white;
+    font-size: 8px;
+    letter-spacing: 3px;
+    z-index: 2;
+    text-shadow: 0 1px 6px rgba(0,0,0,.4);
+}
+
+/* =================================
+   GOLD DIVIDER
+================================= */
+
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 23px 0;
+}
+
+.gold-divider span {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.gold-divider i {
+    color: var(--gold);
+    font-size: 10px;
+    animation: sparkle 3s infinite;
+}
+
+/* =================================
+   CONTACT INTRO
+================================= */
+
+.contact-intro {
+    text-align: center;
+    padding: 45px 20px 50px;
+}
+
+.contact-intro h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4.5vw, 55px);
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+.contact-intro h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.contact-intro p {
+    max-width: 440px;
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* =================================
+   CONTACT INFORMATION + FORM
+================================= */
+
+.contact-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px 7% 85px;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 65px;
+    align-items: start;
+}
+
+/* LEFT PANEL */
+
+.contact-info {
+    padding: 35px 0;
+}
+
+.contact-info h3 {
+    font-family: var(--serif);
+    font-size: 37px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.contact-info > p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 320px;
+    margin-bottom: 38px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .7s ease;
+}
+
+.info-item.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.info-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(182,154,101,.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: .4s;
+}
+
+.info-item:hover .info-icon {
+    background: var(--gold);
+    color: white;
+    transform: rotate(12deg);
+}
+
+.info-text h4 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.info-text p,
+.info-text a {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.info-text a:hover {
+    color: var(--gold);
+}
+
+.contact-note {
+    margin-top: 42px;
+    padding: 22px;
+    background: #eee9df;
+    border-left: 2px solid var(--gold);
+}
+
+.contact-note p {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.4;
+    color: #625b50;
+}
+
+/* =================================
+   CONTACT FORM
+================================= */
+
+.form-wrapper {
+    background: #fffdfa;
+    padding: 42px 40px;
+    border: 1px solid rgba(182,154,101,.2);
+    box-shadow: 0 15px 45px rgba(65,53,34,.045);
+    position: relative;
+    overflow: hidden;
+    animation: formReveal 1s .2s both;
+}
+
+.form-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading .eyebrow {
+    font-size: 8px;
+}
+
+.form-heading h3 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    line-height: 1.7;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: var(--dark);
+    margin-bottom: 9px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d9d2c6;
+    padding: 12px 2px;
+    outline: none;
+    font-size: 11px;
+    color: var(--dark);
+    transition: border-color .3s, padding .3s;
+    border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+    padding-left: 7px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa49a;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    background: var(--dark);
+    color: white;
+    border: 1px solid var(--dark);
+    padding: 16px 25px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.submit-button i {
+    transition: transform .3s;
+}
+
+.submit-button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.submit-button:hover i {
+    transform: translateX(5px);
+}
+
+.form-message {
+    display: none;
+    margin-top: 20px;
+    padding: 14px;
+    background: #f1eee6;
+    border-left: 2px solid var(--gold);
+    color: var(--dark);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.form-message.show {
+    display: block;
+}
+
+/* =================================
+   CLOSING BANNER
+================================= */
+
+.closing-banner {
+    background: #eae4d9;
+    text-align: center;
+    padding: 65px 20px;
+    overflow: hidden;
+}
+
+.closing-banner h2 {
+    font-family: var(--serif);
+    font-size: clamp(37px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.closing-banner h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.closing-banner p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 14px;
+    letter-spacing: .5px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.main-footer {
+    background: #292723;
+    color: #f7f3eb;
+    padding: 48px 7% 20px;
+}
+
+.footer-grid {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-logo {
+    font-family: var(--serif);
+    font-size: 34px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.footer-about p {
+    font-size: 10px;
+    color: #c0bcb3;
+    line-height: 1.9;
+    max-width: 245px;
+}
+
+.footer-column h4 {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+    font-weight: 500;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 10px;
+    color: #d0ccc4;
+    margin-bottom: 11px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    max-width: 1350px;
+    margin: 32px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.14);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #aaa69e;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 0 100%);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes formReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+        opacity: .7;
+    }
+    50% {
+        transform: rotate(90deg) scale(1.4);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media(max-width: 850px) {
+
+    .contact-section {
+        gap: 35px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero-content {
+        padding-left: 9%;
+        padding-right: 7%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .main-header {
+        height: 70px;
+    }
+
+    .header-inner {
+        padding: 0 5%;
+    }
+
+    .brand-logo {
+        font-size: 27px;
+        letter-spacing: 4px;
+    }
+
+    .header-icons {
+        gap: 14px;
+    }
+
+    .contact-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 55px 7% 45px;
+    }
+
+    .hero-content h1 {
+        font-size: 58px;
+    }
+
+    .hero-image {
+        min-height: 280px;
+    }
+
+    .contact-intro {
+        padding: 38px 20px;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 10px 6% 55px;
+    }
+
+    .contact-info {
+        padding: 15px 0;
+    }
+
+    .contact-info > p {
+        margin-bottom: 28px;
+    }
+
+    .form-wrapper {
+        padding: 30px 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .closing-banner {
+        padding: 48px 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 18px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <a href="index.html" class="brand-logo">ITALASI</a>
+
+        <div class="header-icons">
+
+            <a href="collections.html" aria-label="Collections">
+                <i class="fa-regular fa-gem"></i>
+            </a>
+
+            <a href="contact.html" aria-label="Contact">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =================================
+     SLIDE OUT MENU
+================================= -->
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav class="nav-menu" id="navMenu">
+
+    <button class="nav-close" id="navClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="nav-brand">ITALASI</div>
+    <div class="nav-caption">THE ART OF FINE JEWELLERY</div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="collections.html">Collections <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="rings.html">Rings <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="necklaces.html">Necklaces <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="earrings.html">Earrings <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="bracelets.html">Bracelets <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="shop-by-occasion.html">Shop by Occasion <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="offer.html">Exclusive Offers <i class="fa-solid fa-arrow-right"></i></a></li>
+
+        <li><a href="contact.html" class="current">Contact Us <i class="fa-solid fa-arrow-right"></i></a></li>
+
+    </ul>
+
+    <div class="nav-bottom">CRAFTED TO BE REMEMBERED</div>
+
+</nav>
+
+<!-- =================================
+     HERO SECTION
+================================= -->
+
+<section class="contact-hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">WE ARE HERE FOR YOU</div>
+
+        <h1>Let's Start<br><span>A Conversation.</span></h1>
+
+        <p>
+            Every beautiful creation begins with a conversation.
+            Whether you have a question, need assistance or simply
+            wish to connect, we would love to hear from you.
+        </p>
+
+        <div class="hero-signature">
+            Your story matters to us.
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Elegant fine jewellery"
+        >
+
+        <div class="hero-image-caption">
+            THE ITALASI EXPERIENCE
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     DECORATIVE DIVIDER
+================================= -->
+
+<div class="gold-divider">
+    <span></span>
+    <i class="fa-regular fa-gem"></i>
+    <span></span>
+</div>
+
+<!-- =================================
+     CONTACT INTRODUCTION
+================================= -->
+
+<section class="contact-intro">
+
+    <div class="eyebrow">A PERSONAL TOUCH</div>
+
+    <h2>We Would Love to <span>Hear From You.</span></h2>
+
+    <p>
+        Your thoughts, questions and experiences are important to us.
+        Reach out and let us make your ITALASI experience even more special.
+    </p>
+
+</section>
+
+<!-- =================================
+     CONTACT DETAILS + FORM
+================================= -->
+
+<section class="contact-section">
+
+    <!-- LEFT SIDE -->
+
+    <div class="contact-info">
+
+        <div class="eyebrow">GET IN TOUCH</div>
+
+        <h3>How Can We Help?</h3>
+
+        <p>
+            Connect with our team for product enquiries,
+            order assistance or anything you would like to know
+            about the world of ITALASI.
+        </p>
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                <i class="fa-regular fa-envelope"></i>
+            </div>
+
+            <div class="info-text">
+                <h4>Email Us</h4>
+                <p>Italasi@gmail.com.</p>
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+
+            <div class="info-text">
+                <h4>Call Us</h4>
+                <p>+9105050467.</p>
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+            <div class="info-text">
+                <h4>Customer Support</h4>
+                <p>For enquiries and assistance, send us a message using the form.</p>
+            </div>
+
+        </div>
+
+        <div class="contact-note">
+
+            <p>
+                "Beautiful jewellery deserves
+                a beautiful experience."
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+
+    <div class="form-wrapper">
+
+        <div class="form-heading">
+
+            <div class="eyebrow">SEND US A MESSAGE</div>
+
+            <h3>Write to Us.</h3>
+
+            <p>
+                Fill in the details below and share your enquiry with us.
+            </p>
+
+        </div>
+
+        <form id="contactForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="name">Your Name *</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email Address *</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="subject">Enquiry Type *</label>
+
+                    <select id="subject" name="subject" required>
+
+                        <option value="">Choose an enquiry</option>
+                        <option value="Product Enquiry">Product Enquiry</option>
+                        <option value="Order Assistance">Order Assistance</option>
+                        <option value="Custom Jewellery">Custom Jewellery</option>
+                        <option value="General Enquiry">General Enquiry</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="message">Your Message *</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Tell us how we can help you..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+
+                SEND MESSAGE
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+            <div class="form-message" id="formMessage" role="status">
+                Thank you for reaching out to ITALASI.
+                This is a front-end demonstration form.
+                Connect a form service or backend to receive messages.
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- =================================
+     CLOSING BANNER
+================================= -->
+
+<section class="closing-banner">
+
+    <div class="eyebrow">THE ITALASI PROMISE</div>
+
+    <h2>
+        More Than Jewellery.<br>
+        <span>A Connection That Lasts.</span>
+    </h2>
+
+    <p>
+        Thank you for being a part of the ITALASI journey.
+    </p>
+
+</section>
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer class="main-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <div class="footer-logo">ITALASI</div>
+
+            <p>
+                Jewellery that celebrates individuality,
+                timeless beauty and the moments that matter.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collections</a>
+            <a href="ShopbyOccassion.html">Shop by Occasion</a>
+            <a href="Offer.html">Exclusive Offers</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h4>COLLECTIONS</h4>
+
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h4>CONNECT</h4>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="index.html">Our Story</a>
+            <a href="collections.html">Discover ITALASI</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>© 2026 ITALASI. ALL RIGHTS RESERVED.</span>
+
+        <span>CRAFTED WITH ELEGANCE.</span>
+
+    </div>
+
+</footer>
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+/* SLIDE OUT NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navOverlay = document.getElementById("navOverlay");
+const navClose = document.getElementById("navClose");
+
+function openMenu() {
+
+    navMenu.classList.add("active");
+    navOverlay.classList.add("active");
+
+    menuToggle.setAttribute("aria-expanded", "true");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closeMenu() {
+
+    navMenu.classList.remove("active");
+    navOverlay.classList.remove("active");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    document.body.style.overflow = "";
+
+}
+
+menuToggle.addEventListener("click", openMenu);
+navClose.addEventListener("click", closeMenu);
+navOverlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+/* CONTACT FORM DEMONSTRATION */
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+    }
+
+    formMessage.classList.add("show");
+
+    contactForm.reset();
+
+    formMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+/* SCROLL REVEAL */
+
+const infoItems = document.querySelectorAll(".info-item");
+
+const observer = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("revealed");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+infoItems.forEach(item => {
+    observer.observe(item);
+});
+
+</script>
+
+</body>
+</html>

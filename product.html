@@ -4,645 +4,593 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Product Details | ITALASI</title>
-<meta name="description" content="Discover fine jewellery by ITALASI.">
+<title>Product Details | ITALASI Fine Jewellery</title>
+<meta name="description" content="Discover timeless ITALASI fine jewellery.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root {
-    --gold: #b69a65;
-    --dark: #29251f;
-    --muted: #77736d;
-    --cream: #f8f6f1;
-    --line: #e9e5dd;
+    --gold:#b69a65;
+    --dark:#292824;
+    --ivory:#f8f7f3;
+    --cream:#eee9df;
+    --muted:#858078;
+    --serif:'Cormorant Garamond',serif;
+    --sans:'DM Sans',sans-serif;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--dark);
-    background: #fff;
+    font-family:var(--sans);
+    color:var(--dark);
+    background:var(--ivory);
+    overflow-x:hidden;
 }
 
-body.menu-open {
-    overflow: hidden;
+a { text-decoration:none; color:inherit; }
+button { font:inherit; cursor:pointer; }
+
+.header {
+    height:76px;
+    background:#fff;
+    border-bottom:1px solid #eee8df;
+    position:sticky;
+    top:0;
+    z-index:20;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.header-inner {
+    height:100%;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
-button {
-    font: inherit;
-    cursor: pointer;
+.brand {
+    font-family:var(--serif);
+    font-size:32px;
+    letter-spacing:5px;
+    font-weight:600;
 }
 
-/* ANNOUNCEMENT */
-
-.announcement {
-    background: #29251f;
-    color: #fff;
-    text-align: center;
-    padding: 9px 15px;
-    font-size: 10px;
-    letter-spacing: 2px;
+.header-link {
+    border:0;
+    background:none;
+    color:var(--dark);
+    font-size:18px;
+    position:relative;
 }
 
-/* HEADER */
-
-.site-header {
-    height: 82px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    align-items: center;
-    padding: 0 5%;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.cart-count {
+    position:absolute;
+    top:-9px;
+    right:-11px;
+    background:var(--gold);
+    color:#fff;
+    border-radius:50%;
+    font-size:9px;
+    min-width:17px;
+    height:17px;
+    display:grid;
+    place-items:center;
 }
-
-.header-left,
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.header-right {
-    justify-content: flex-end;
-}
-
-.menu-toggle {
-    border: none;
-    background: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px 0;
-}
-
-.menu-toggle span {
-    width: 25px;
-    height: 1px;
-    background: var(--dark);
-    transition: .3s;
-}
-
-.menu-toggle:hover span:first-child {
-    width: 18px;
-}
-
-.brand-logo {
-    text-align: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 34px;
-    letter-spacing: 7px;
-    font-weight: 500;
-}
-
-.header-icon {
-    background: none;
-    border: none;
-    font-size: 19px;
-    color: var(--dark);
-    position: relative;
-}
-
-.bag-count {
-    position: absolute;
-    top: -8px;
-    right: -9px;
-    background: var(--gold);
-    color: white;
-    font-size: 9px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-}
-
-/* SLIDE OUT MENU */
-
-.menu-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.35);
-    z-index: 199;
-    opacity: 0;
-    visibility: hidden;
-    transition: .35s;
-}
-
-.side-menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 360px;
-    max-width: 88%;
-    height: 100vh;
-    background: #fbfaf7;
-    z-index: 200;
-    padding: 35px 38px;
-    transform: translateX(-100%);
-    transition: transform .45s ease;
-    overflow-y: auto;
-}
-
-body.menu-open .menu-overlay {
-    opacity: 1;
-    visibility: visible;
-}
-
-body.menu-open .side-menu {
-    transform: translateX(0);
-}
-
-.menu-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 55px;
-}
-
-.menu-logo {
-    font-family: 'Cormorant Garamond', serif;
-    letter-spacing: 5px;
-    font-size: 25px;
-}
-
-.menu-close {
-    border: none;
-    background: none;
-    font-size: 27px;
-}
-
-.menu-label {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
-}
-
-.menu-links {
-    display: flex;
-    flex-direction: column;
-}
-
-.menu-links a {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    transition: .3s;
-}
-
-.menu-links a:hover {
-    color: var(--gold);
-    padding-left: 9px;
-}
-
-.menu-bottom {
-    margin-top: 40px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1px;
-    line-height: 2;
-}
-
-/* BREADCRUMB */
 
 .breadcrumb {
-    padding: 23px 6%;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--muted);
+    padding:24px 7%;
+    font-size:10px;
+    letter-spacing:1px;
+    color:var(--muted);
 }
 
-.breadcrumb span {
-    padding: 0 9px;
-    color: #b7b0a4;
+.breadcrumb a:hover { color:var(--gold); }
+
+.product-layout {
+    max-width:1250px;
+    margin:10px auto 90px;
+    padding:0 6%;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:75px;
+    align-items:start;
 }
-
-/* PRODUCT SECTION */
-
-.product-section {
-    display: grid;
-    grid-template-columns: 1.12fr .88fr;
-    gap: 7%;
-    padding: 10px 7% 90px;
-    max-width: 1500px;
-    margin: auto;
-}
-
-/* GALLERY */
 
 .gallery {
-    display: grid;
-    grid-template-columns: 85px 1fr;
-    gap: 15px;
-    align-items: start;
-}
-
-.thumbnail-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.thumbnail {
-    width: 85px;
-    aspect-ratio: 1;
-    border: 1px solid transparent;
-    background: var(--cream);
-    padding: 3px;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-.thumbnail.active {
-    border-color: var(--gold);
-}
-
-.thumbnail img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    position:sticky;
+    top:105px;
 }
 
 .main-image {
-    position: relative;
-    background: #f7f5f0;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
+    position:relative;
+    height:570px;
+    background:#f0ede6;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 .main-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .8s ease, opacity .3s ease;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:transform .25s ease;
+    transform-origin:center;
+    cursor:zoom-in;
 }
 
-.main-image:hover img {
-    transform: scale(1.035);
+.zoom-controls {
+    position:absolute;
+    bottom:18px;
+    right:18px;
+    display:flex;
+    gap:7px;
 }
 
-.image-placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-    display: grid;
-    place-items: center;
-    background: #f5f1e9;
-    color: #a99a7c;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    letter-spacing: 4px;
+.zoom-controls button {
+    width:38px;
+    height:38px;
+    border:1px solid #ded8cd;
+    background:rgba(255,255,255,.94);
+    color:var(--dark);
+    transition:.3s;
 }
 
-/* PRODUCT INFORMATION */
+.zoom-controls button:hover {
+    background:var(--dark);
+    color:#fff;
+}
+
+.zoom-note {
+    position:absolute;
+    bottom:25px;
+    left:20px;
+    font-size:9px;
+    color:#777;
+    letter-spacing:1px;
+}
 
 .product-info {
-    padding: 30px 0;
-    animation: fadeUp .8s ease both;
+    padding-top:28px;
 }
 
-.product-category {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 17px;
+.eyebrow {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:18px;
 }
 
-.product-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 4vw, 54px);
-    font-weight: 400;
-    line-height: 1.08;
-    margin-bottom: 17px;
+.product-info h1 {
+    font-family:var(--serif);
+    font-size:clamp(42px,5vw,61px);
+    font-weight:400;
+    line-height:1.05;
+    margin-bottom:15px;
 }
 
-.product-price {
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 12px;
+.short-description {
+    font-size:12px;
+    line-height:2;
+    color:var(--muted);
+    max-width:430px;
+    margin-bottom:25px;
 }
 
-.price-note {
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 30px;
+.price-block {
+    padding:22px 0;
+    border-top:1px solid #e4ded3;
+    border-bottom:1px solid #e4ded3;
+    margin-bottom:24px;
 }
 
-.gold-line {
-    width: 45px;
-    height: 1px;
-    background: var(--gold);
-    margin-bottom: 28px;
+.current-price {
+    font-size:22px;
+    font-weight:600;
+    margin-right:12px;
 }
 
-.product-description {
-    font-size: 13px;
-    color: #77736d;
-    line-height: 2;
-    margin-bottom: 30px;
+.old-price {
+    font-size:14px;
+    color:#999;
+    text-decoration:line-through;
+    margin-right:10px;
 }
 
-.detail-heading {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+.discount {
+    display:inline-block;
+    font-size:10px;
+    color:#927748;
+    letter-spacing:1px;
 }
 
-.product-details {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 20px 0;
-    margin-bottom: 28px;
+.saving {
+    font-size:11px;
+    color:#8c7959;
+    margin-top:9px;
 }
 
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    font-size: 12px;
-    padding: 8px 0;
+.detail-label {
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:13px;
 }
-
-.detail-row span:first-child {
-    color: var(--muted);
-}
-
-.detail-row span:last-child {
-    text-align: right;
-}
-
-/* ACTIONS */
 
 .quantity-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 17px;
+    display:flex;
+    align-items:center;
+    gap:0;
+    margin-bottom:25px;
 }
 
-.quantity-control {
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    height: 49px;
+.quantity-row button {
+    width:42px;
+    height:42px;
+    background:transparent;
+    border:1px solid #dcd5ca;
+    font-size:17px;
 }
 
-.quantity-control button {
-    width: 38px;
-    height: 100%;
-    background: none;
-    border: none;
-    font-size: 17px;
+.quantity-row input {
+    width:50px;
+    height:42px;
+    text-align:center;
+    border:1px solid #dcd5ca;
+    border-left:0;
+    border-right:0;
+    background:transparent;
+    color:var(--dark);
 }
 
-.quantity-control span {
-    min-width: 25px;
-    text-align: center;
-    font-size: 12px;
+.add-cart {
+    width:100%;
+    min-height:54px;
+    border:1px solid var(--dark);
+    background:var(--dark);
+    color:#fff;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:.3s;
 }
 
-.add-bag {
-    flex: 1;
-    height: 49px;
-    border: 1px solid var(--dark);
-    background: var(--dark);
-    color: white;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: .3s;
-}
-
-.add-bag:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-}
-
-.wishlist-button {
-    width: 49px;
-    height: 49px;
-    border: 1px solid var(--line);
-    background: white;
-    font-size: 21px;
-    transition: .3s;
-}
-
-.wishlist-button:hover,
-.wishlist-button.active {
-    color: #a34b4b;
-    border-color: #a34b4b;
+.add-cart:hover {
+    background:var(--gold);
+    border-color:var(--gold);
 }
 
 .delivery-note {
-    background: var(--cream);
-    padding: 17px 20px;
-    margin-top: 22px;
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 2;
+    padding:22px 0;
+    margin-top:24px;
+    border-top:1px solid #e4ded3;
+    border-bottom:1px solid #e4ded3;
 }
 
-.delivery-note strong {
-    color: var(--dark);
-    font-weight: 500;
+.delivery-note p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:2;
+    margin:6px 0;
 }
 
-/* EDITORIAL DETAILS */
-
-.editorial {
-    background: #f8f6f1;
-    padding: 85px 8%;
-    text-align: center;
+.delivery-note i {
+    color:var(--gold);
+    width:22px;
 }
 
-.editorial-label {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 17px;
+.product-description {
+    padding:28px 0;
 }
 
-.editorial h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 43px;
-    font-weight: 400;
-    margin-bottom: 18px;
+.product-description h3 {
+    font-family:var(--serif);
+    font-size:28px;
+    font-weight:400;
+    margin-bottom:12px;
 }
 
-.editorial p {
-    max-width: 570px;
-    margin: auto;
-    font-size: 12px;
-    line-height: 2;
-    color: var(--muted);
+.product-description p {
+    font-size:12px;
+    line-height:2;
+    color:var(--muted);
 }
 
-/* YOU MAY ALSO LIKE */
-
-.related {
-    padding: 85px 7%;
-    text-align: center;
+.product-meta {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    padding-top:20px;
+    border-top:1px solid #e4ded3;
 }
 
-.related h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 40px;
-    font-weight: 400;
-    margin-bottom: 15px;
+.meta-item span {
+    display:block;
+    font-size:9px;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:7px;
 }
 
-.related p {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1px;
+.meta-item strong {
+    font-size:12px;
+    font-weight:500;
 }
 
-/* FOOTER */
+.back-link {
+    display:inline-block;
+    margin-top:28px;
+    font-size:10px;
+    letter-spacing:1.5px;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:7px;
+}
 
-footer {
-    background: #29251f;
-    color: #fff;
-    padding: 55px 7% 25px;
-    text-align: center;
+.back-link:hover { color:var(--gold); }
+
+.trust-strip {
+    background:#eee9df;
+    padding:30px 7%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    gap:20px;
+}
+
+.trust-item i {
+    font-size:20px;
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.trust-item h4 {
+    font-size:10px;
+    letter-spacing:1px;
+    font-weight:500;
+    margin-bottom:6px;
+}
+
+.trust-item p {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.footer {
+    background:#252525;
+    color:#fff;
+    padding:35px 6%;
+    text-align:center;
 }
 
 .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    letter-spacing: 7px;
-    margin-bottom: 15px;
+    font-family:var(--serif);
+    font-size:30px;
+    letter-spacing:5px;
+    margin-bottom:10px;
 }
 
-footer p {
-    color: #c7c0b4;
-    font-size: 10px;
-    letter-spacing: 1px;
-    line-height: 2;
+.footer p {
+    color:#aaa;
+    font-size:10px;
+    line-height:2;
 }
 
-.footer-bottom {
-    border-top: 1px solid #4a453c;
-    margin-top: 35px;
-    padding-top: 20px;
-    color: #aaa397;
-    font-size: 9px;
-    letter-spacing: 1px;
+.toast {
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    z-index:100;
+    background:#292824;
+    color:#fff;
+    padding:16px 22px;
+    font-size:11px;
+    box-shadow:0 8px 25px #0002;
+    opacity:0;
+    transform:translateY(15px);
+    pointer-events:none;
+    transition:.3s;
 }
 
-/* ANIMATION */
+.toast.show {
+    opacity:1;
+    transform:translateY(0);
+}
 
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(22px);
+/* CART DRAWER */
+
+.cart-overlay {
+    position:fixed;
+    inset:0;
+    background:#0007;
+    z-index:40;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.cart-overlay.open {
+    opacity:1;
+    visibility:visible;
+}
+
+.cart-drawer {
+    position:fixed;
+    z-index:41;
+    top:0;
+    right:0;
+    width:430px;
+    max-width:92%;
+    height:100vh;
+    background:#fff;
+    padding:25px;
+    transform:translateX(105%);
+    transition:.35s;
+    overflow-y:auto;
+}
+
+.cart-drawer.open { transform:translateX(0); }
+
+.cart-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-bottom:20px;
+    border-bottom:1px solid #eee;
+}
+
+.cart-top h2 {
+    font-family:var(--serif);
+    font-size:30px;
+    font-weight:400;
+}
+
+.close-cart {
+    border:0;
+    background:none;
+    font-size:20px;
+}
+
+.cart-items { padding:10px 0; }
+
+.cart-item {
+    display:grid;
+    grid-template-columns:80px 1fr auto;
+    gap:13px;
+    padding:16px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item img {
+    width:80px;
+    height:90px;
+    object-fit:cover;
+    background:#f3f0e9;
+}
+
+.cart-item h4 {
+    font-family:var(--serif);
+    font-size:19px;
+    font-weight:500;
+    margin-bottom:5px;
+}
+
+.cart-item p {
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.remove-item {
+    border:0;
+    background:none;
+    color:#a36b6b;
+    font-size:10px;
+}
+
+.cart-total {
+    display:flex;
+    justify-content:space-between;
+    padding:22px 0;
+    border-top:1px solid #ddd;
+    font-size:13px;
+}
+
+.empty-cart {
+    padding:40px 5px;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+    line-height:2;
+}
+
+.cart-actions button {
+    width:100%;
+    padding:15px;
+    border:0;
+    background:var(--dark);
+    color:#fff;
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.cart-actions button:hover { background:var(--gold); }
+
+.not-found {
+    max-width:600px;
+    margin:90px auto;
+    padding:30px;
+    text-align:center;
+}
+
+.not-found h1 {
+    font-family:var(--serif);
+    font-size:45px;
+    font-weight:400;
+    margin-bottom:15px;
+}
+
+.not-found p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:2;
+}
+
+.not-found a {
+    display:inline-block;
+    margin-top:25px;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:8px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+@media(max-width:850px) {
+    .product-layout {
+        gap:35px;
+        grid-template-columns:1fr 1fr;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+
+    .main-image { height:470px; }
 }
 
-/* RESPONSIVE */
+@media(max-width:650px) {
+    .header { height:68px; }
+    .brand { font-size:25px; letter-spacing:4px; }
+    .breadcrumb { padding:20px 5%; }
 
-@media(max-width: 850px) {
-    .product-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 10px 5% 65px;
-    }
-
-    .product-info {
-        padding: 15px 0;
+    .product-layout {
+        display:flex;
+        flex-direction:column;
+        gap:25px;
+        margin:0 auto 60px;
+        padding:0 5%;
     }
 
     .gallery {
-        grid-template-columns: 65px 1fr;
+        position:relative;
+        top:auto;
+        width:100%;
     }
 
-    .thumbnail {
-        width: 65px;
-    }
-
-    .product-name {
-        font-size: 43px;
-    }
+    .main-image { height:auto; aspect-ratio:1/1.05; }
+    .product-info { padding-top:5px; width:100%; }
+    .product-info h1 { font-size:45px; }
+    .trust-strip { grid-template-columns:1fr; gap:25px; }
+    .zoom-note { display:none; }
 }
 
-@media(max-width: 500px) {
-    .site-header {
-        height: 70px;
-        padding: 0 5%;
-    }
-
-    .brand-logo {
-        font-size: 25px;
-        letter-spacing: 4px;
-    }
-
-    .header-left,
-    .header-right {
-        gap: 13px;
-    }
-
-    .header-icon {
-        font-size: 17px;
-    }
-
-    .breadcrumb {
-        padding: 18px 5%;
-    }
-
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .thumbnail-list {
-        order: 2;
-        flex-direction: row;
-        overflow-x: auto;
-    }
-
-    .thumbnail {
-        flex: 0 0 65px;
-    }
-
-    .main-image {
-        aspect-ratio: 1 / 1.1;
-    }
-
-    .product-name {
-        font-size: 38px;
-    }
-
-    .editorial {
-        padding: 65px 7%;
-    }
-
-    .editorial h2,
-    .related h2 {
-        font-size: 34px;
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
     }
 }
 </style>
@@ -650,443 +598,901 @@ footer p {
 
 <body>
 
-<div class="announcement">
-    A WORLD OF TIMELESS ELEGANCE — DISCOVER ITALASI
+<header class="header">
+    <div class="header-inner">
+        <a class="header-link" href="javascript:history.back()" aria-label="Go back">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <a href="index.html" class="brand">ITALASI</a>
+
+        <button class="header-link" id="openCart" aria-label="Open shopping bag">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <a href="index.html">HOME</a> &nbsp; / &nbsp;
+    <a href="collection.html">COLLECTIONS</a> &nbsp; / &nbsp;
+    <span id="breadcrumbName">PRODUCT</span>
 </div>
 
-<header class="site-header">
+<main id="productArea"></main>
 
-    <div class="header-left">
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-            <span></span>
-            <span></span>
+<section class="trust-strip">
+    <div class="trust-item">
+        <i class="fa-regular fa-gem"></i>
+        <h4>TIMELESS DESIGN</h4>
+        <p>Thoughtfully selected jewellery</p>
+    </div>
+    <div class="trust-item">
+        <i class="fa-solid fa-box-open"></i>
+        <h4>ELEGANT PACKAGING</h4>
+        <p>Beautifully presented by ITALASI</p>
+    </div>
+    <div class="trust-item">
+        <i class="fa-solid fa-heart"></i>
+        <h4>MADE TO TREASURE</h4>
+        <p>Designed for meaningful moments</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-logo">ITALASI</div>
+    <p>Timeless Beauty. Distinctive You.</p>
+    <p>© 2026 ITALASI. All Rights Reserved.</p>
+</footer>
+
+<div class="toast" id="toast">Added to your bag.</div>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-top">
+        <h2>Your Shopping Bag</h2>
+        <button class="close-cart" id="closeCart" aria-label="Close cart">
+            <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
 
-    <a href="index.html" class="brand-logo">ITALASI</a>
+    <div class="cart-items" id="cartItems"></div>
 
-    <div class="header-right">
-        <a href="wishlist.html" class="header-icon" aria-label="Wishlist">♡</a>
-        <a href="bag.html" class="header-icon" aria-label="Shopping bag">
-            ♧
-            <span class="bag-count" id="bagCount">0</span>
-        </a>
+    <div class="cart-total">
+        <strong>Subtotal</strong>
+        <strong id="cartTotal">₹0</strong>
     </div>
 
-</header>
-
-<div class="menu-overlay" id="menuOverlay"></div>
-
-<aside class="side-menu" id="sideMenu">
-
-    <div class="menu-top">
-        <div class="menu-logo">ITALASI</div>
-        <button class="menu-close" id="menuClose" aria-label="Close menu">×</button>
+    <div class="cart-actions">
+        <button id="continueShopping">Continue Shopping</button>
     </div>
-
-    <div class="menu-label">EXPLORE ITALASI</div>
-
-    <nav class="menu-links">
-        <a href="index.html">Home</a>
-        <a href="collection.html">Collections</a>
-        <a href="rings.html">Rings</a>
-        <a href="necklaces.html">Necklaces</a>
-        <a href="earrings.html">Earrings</a>
-        <a href="bracelets.html">Bracelets</a>
-        <a href="our-story.html">Our Story</a>
-        <a href="craftsmanship.html">Craftsmanship</a>
-    </nav>
-
-    <div class="menu-bottom">
-        DISCOVER THE ART OF FINE JEWELLERY<br>
-        ITALASI — MADE TO BE TREASURED
-    </div>
-
 </aside>
 
-<div class="breadcrumb">
-    <a href="index.html">HOME</a>
-    <span>/</span>
-    <a href="collection.html">COLLECTION</a>
-    <span>/</span>
-    <span id="breadcrumbCategory">PRODUCT</span>
-</div>
-
-<main>
-
-<section class="product-section">
-
-    <!-- PRODUCT IMAGE GALLERY -->
-
-    <div class="gallery">
-
-        <div class="thumbnail-list" id="thumbnailList"></div>
-
-        <div class="main-image" id="mainImage">
-            <div class="image-placeholder">ITALASI</div>
-        </div>
-
-    </div>
-
-    <!-- PRODUCT DETAILS -->
-
-    <div class="product-info">
-
-        <div class="product-category" id="productCategory">
-            ITALASI COLLECTION
-        </div>
-
-        <h1 class="product-name" id="productName">
-            Discover Your Jewellery
-        </h1>
-
-        <div class="product-price" id="productPrice">
-            Price on request
-        </div>
-
-        <p class="price-note">
-            Inclusive of applicable taxes, where specified.
-        </p>
-
-        <div class="gold-line"></div>
-
-        <p class="product-description" id="productDescription">
-            Discover the beauty of timeless jewellery with ITALASI.
-            Each creation is designed to celebrate elegance and individuality.
-        </p>
-
-        <div class="product-details">
-
-            <div class="detail-heading">PRODUCT DETAILS</div>
-
-            <div class="detail-row">
-                <span>Category</span>
-                <span id="detailCategory">Fine Jewellery</span>
-            </div>
-
-            <div class="detail-row">
-                <span>Product</span>
-                <span id="detailName">ITALASI Jewellery</span>
-            </div>
-
-            <div class="detail-row">
-                <span>Collection</span>
-                <span id="detailCollection">Signature Collection</span>
-            </div>
-
-        </div>
-
-        <div class="quantity-row">
-
-            <div class="quantity-control">
-                <button id="decreaseQty" aria-label="Decrease quantity">−</button>
-                <span id="quantity">1</span>
-                <button id="increaseQty" aria-label="Increase quantity">+</button>
-            </div>
-
-            <button class="add-bag" id="addToBag">
-                ADD TO BAG
-            </button>
-
-            <button class="wishlist-button" id="addToWishlist" aria-label="Add to wishlist">
-                ♡
-            </button>
-
-        </div>
-
-        <div class="delivery-note">
-            <strong>Complimentary delivery</strong><br>
-            Delivery information and product availability will be confirmed at checkout.
-        </div>
-
-    </div>
-
-</section>
-
-<section class="editorial">
-
-    <div class="editorial-label">THE ITALASI PROMISE</div>
-
-    <h2>Elegance in Every Detail</h2>
-
-    <p>
-        Jewellery is more than an accessory. It is a reflection of
-        individuality, cherished moments and timeless beauty.
-        Discover the art of fine jewellery with ITALASI.
-    </p>
-
-</section>
-
-<section class="related">
-
-    <h2>Complete Your Look</h2>
-
-    <p>EXPLORE MORE FROM THE ITALASI COLLECTION</p>
-
-</section>
-
-</main>
-
-<footer>
-
-    <div class="footer-logo">ITALASI</div>
-
-    <p>
-        TIMELESS DESIGN. BEAUTIFUL MOMENTS.<br>
-        DISCOVER THE ART OF FINE JEWELLERY.
-    </p>
-
-    <div class="footer-bottom">
-        © 2026 ITALASI. ALL RIGHTS RESERVED.
-    </div>
-
-</footer>
-
 <script>
+/* ------------------------------------------------
+   PRODUCT DATABASE
+   Prices marked SAMPLE are editable estimates.
+------------------------------------------------ */
 
-/* --------------------------------
-   READ PRODUCT DATA FROM THE URL
---------------------------------- */
+const products = {
+
+/* RINGS */
+
+"rings-celesta": {
+    name:"Celesta", category:"Rings", collection:"Solitaire Collection",
+    price:25600, oldPrice:32000, discount:20,
+    image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&auto=format&fit=crop&q=85",
+    description:"A timeless expression of understated elegance.",
+    details:"A graceful solitaire-inspired design created to bring a refined sparkle to your jewellery collection."
+},
+"rings-pink-aura": {
+    name:"Pink Aura", category:"Rings", collection:"Diamond Collection",
+    price:24225, oldPrice:28500, discount:15,
+    image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700&auto=format&fit=crop&q=85",
+    description:"Delicate brilliance with a refined finish.",
+    details:"A delicate design with a soft, luminous character. An elegant choice for special moments."
+},
+"rings-etoile": {
+    name:"Étoile", category:"Rings", collection:"Statement Collection",
+    price:27000, oldPrice:36000, discount:25,
+    image:"https://media.istockphoto.com/id/2198819526/photo/diamond-ring-in-gift-box.webp?a=1&b=1&s=612x612&w=0&k=20&c=a0fMPUNKhZh7c2_EleIWkSrTukgOETHMdwfMIbD1QWs=",
+    description:"A distinctive design made to stand out.",
+    details:"A statement-making silhouette for those who appreciate jewellery with a distinctive personality."
+},
+"rings-essence": {
+    name:"Essence", category:"Rings", collection:"Everyday Collection",
+    price:19800, oldPrice:22000, discount:10,
+    image:"https://images.unsplash.com/photo-1713950920412-97799efdf870?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Effortless elegance for every occasion.",
+    details:"A versatile everyday design with a graceful finish. SAMPLE PRICE — edit before publishing."
+},
+"rings-sere": {
+    name:"Sere Diamond Ring", category:"Rings", collection:"Diamond Collection",
+    price:28500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Inspired by delicate forms and light.",
+    details:"A refined design inspired by delicate shapes and beautiful light. SAMPLE PRICE — edit before publishing."
+},
+"rings-eternal": {
+    name:"Eternal", category:"Rings", collection:"Solitaire Collection",
+    price:34000, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1613945407943-59cd755fd69e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"A classic silhouette with lasting appeal.",
+    details:"A classic jewellery silhouette created to remain beautiful through every season. SAMPLE PRICE — edit before publishing."
+},
+"rings-sculpted": {
+    name:"Sculpted", category:"Rings", collection:"Statement Collection",
+    price:31000, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1589674781759-c21c37956a44?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Contemporary design with artistic character.",
+    details:"A contemporary expression of form and individuality. SAMPLE PRICE — edit before publishing."
+},
+"rings-grace": {
+    name:"Grace", category:"Rings", collection:"Everyday Collection",
+    price:22500, samplePrice:true,
+    image:"https://media.istockphoto.com/id/157185375/photo/three-diamonds-set-in-a-white-gold-ring-isolated-on-white.webp?a=1&b=1&s=612x612&w=0&k=20&c=z8xXmvtT52BwgUB2HVXYFJe-shWAtDQST-REcb80RZE=",
+    description:"Simple, graceful and effortlessly versatile.",
+    details:"A graceful design that complements both everyday looks and special occasions. SAMPLE PRICE — edit before publishing."
+},
+
+/* NECKLACES */
+
+"necklaces-lumiere": {
+    name:"The Lumière", category:"Necklaces", collection:"Pendant Collection",
+    price:19200, oldPrice:24000, discount:20,
+    image:"https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Delicate details. Lasting elegance.",
+    details:"A delicate necklace design that brings a subtle touch of elegance to every look."
+},
+"necklaces-celestia": {
+    name:"Celestia", category:"Necklaces", collection:"Diamond Collection",
+    price:35700, oldPrice:42000, discount:15,
+    image:"https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"A graceful touch of brilliance.",
+    details:"A luminous design with a graceful presence, created to complement memorable occasions."
+},
+"necklaces-eclat": {
+    name:"The Éclat", category:"Necklaces", collection:"Statement Collection",
+    price:28500, oldPrice:38000, discount:25,
+    image:"https://images.unsplash.com/photo-1716078226076-d6252a9627e2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Distinctive beauty with character.",
+    details:"A statement necklace design for moments when you want your jewellery to stand out."
+},
+"necklaces-serene": {
+    name:"The Serene", category:"Necklaces", collection:"Layered Collection",
+    price:27000, oldPrice:30000, discount:10,
+    image:"https://images.unsplash.com/photo-1780566759965-bac4359fd976?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Effortless layers. Modern expression.",
+    details:"An elegant layered look with a modern and effortless character."
+},
+"necklaces-aurelle": {
+    name:"The Aurelle", category:"Necklaces", collection:"Pendant Collection",
+    price:26500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1786052337650-9e1c0dd01f5e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Understated beauty in every detail.",
+    details:"A delicate design with an understated finish. SAMPLE PRICE — edit before publishing."
+},
+"necklaces-radiance": {
+    name:"Radiance", category:"Necklaces", collection:"Diamond Collection",
+    price:32500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1743264385411-57c883bdc0ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"A luminous accent for every occasion.",
+    details:"A luminous jewellery accent designed to bring a little brilliance to every occasion. SAMPLE PRICE — edit before publishing."
+},
+"necklaces-opulence": {
+    name:"The Opulence", category:"Necklaces", collection:"Statement Collection",
+    price:39500, samplePrice:true,
+    image:"https://plus.unsplash.com/premium_photo-1740020241546-1fedd053207b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Made for moments worth remembering.",
+    details:"A distinctive design for celebrations and unforgettable evenings. SAMPLE PRICE — edit before publishing."
+},
+"necklaces-elara": {
+    name:"The Elara", category:"Necklaces", collection:"Layered Collection",
+    price:29500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1708390307563-080a5bc126bf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Modern elegance with a delicate finish.",
+    details:"A modern design with a delicate finish. SAMPLE PRICE — edit before publishing."
+},
+
+/* EARRINGS */
+
+"earrings-celeste": {
+    name:"Celeste Diamond Studs", category:"Earrings", collection:"Studs",
+    price:18500,
+    image:"https://images.unsplash.com/photo-1787520309842-6a8e4b7cdd7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Timeless everyday elegance.",
+    details:"A refined pair of diamond-inspired studs, designed to add a subtle sparkle to everyday styling."
+},
+"earrings-aurelia": {
+    name:"Aurelia Gold Hoops", category:"Earrings", collection:"Hoops",
+    price:22800,
+    image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&auto=format&fit=crop&q=85",
+    description:"Modern classic collection.",
+    details:"A modern interpretation of a timeless hoop, designed for effortless styling."
+},
+"earrings-serene": {
+    name:"Serene Pearl Drops", category:"Earrings", collection:"Drop Earrings",
+    price:26400,
+    image:"https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700&auto=format&fit=crop&q=85",
+    description:"Soft and sophisticated.",
+    details:"Elegant drop earrings with a soft, sophisticated character."
+},
+"earrings-amara": {
+    name:"Amara Statement Earrings", category:"Earrings", collection:"Statement",
+    price:32500,
+    image:"https://media.istockphoto.com/id/1275859113/photo/beautiful-golden-pair-of-earrings-on-white-background-luxury-female-jewelry-indian.jpg?s=612x612&w=0&k=20&c=rnYjKMveyz1EwsPceIMTYPzKxwg-_UzZnxJ-CWbDk2A=",
+    description:"Designed to stand out.",
+    details:"A striking pair of statement earrings for celebrations and special evenings."
+},
+"earrings-elara": {
+    name:"Elara Mini Studs", category:"Earrings", collection:"Studs",
+    price:14900,
+    image:"https://media.istockphoto.com/id/1633304660/photo/light-blue-topaz-and-white-diamond-earrings.jpg?s=612x612&w=0&k=20&c=oEZLfX2r0txYgK34PYvGHJVO6odPAGKhFshhHShU7No=",
+    description:"Minimal everyday luxury.",
+    details:"Minimal studs with a delicate presence, made for easy everyday wear."
+},
+"earrings-isla": {
+    name:"Isla Sculpted Hoops", category:"Earrings", collection:"Hoops",
+    price:19600,
+    image:"https://media.istockphoto.com/id/186867284/photo/semi-precious-pink-kunzite-with-zircon-earrings.jpg?s=612x612&w=0&k=20&c=MSWYqtu8ai6GJ_ydX7d2VyCycanri5gUWNUgRDy4vGI=",
+    description:"Effortless modern style.",
+    details:"Sculpted hoops that bring a modern touch to a classic jewellery favourite."
+},
+"earrings-lyra": {
+    name:"Lyra Evening Drops", category:"Earrings", collection:"Drop Earrings",
+    price:28900,
+    image:"https://media.istockphoto.com/id/641511248/photo/beautiful-earrings-over-white-background.jpg?s=612x612&w=0&k=20&c=s2STsF2g5x8cL1g6Oz0Xo4JCN9eu0rYGitCisHl8d6s=",
+    description:"Grace in every movement.",
+    details:"Elegant evening drops designed to move beautifully with every gesture."
+},
+"earrings-vanya": {
+    name:"Vanya Floral Earrings", category:"Earrings", collection:"Statement",
+    price:35200,
+    image:"https://media.istockphoto.com/id/2245717596/photo/a-hand-holding-a-pair-of-ornate-traditional-blue-and-purple-jhumka-earrings-with-sparkling.jpg?s=612x612&w=0&k=20&c=75W8dhWTQayYSlsm9hNR8wMtdmKjMCfkm4cFMwhaCHc=",
+    description:"Inspired by nature.",
+    details:"A distinctive floral-inspired design for a beautifully expressive look."
+},
+
+/* BRACELETS */
+
+"bracelets-elara": {
+    name:"Elara Chain Bracelet", category:"Bracelets", collection:"Chain Bracelets",
+    price:16800,
+    image:"https://media.istockphoto.com/id/1216732277/photo/gold-chain-in-the-hand-a-valuable-gift-from-your-beloved-on-valentines-day-valuable-jewelry.jpg?s=612x612&w=0&k=20&c=kcnd3jknkOj29YvgNgYUbAu2nwMr2xswNbBoNpXxSo4=",
+    description:"Delicate everyday luxury.",
+    details:"A delicate chain bracelet with a refined finish, designed to complement your everyday style."
+},
+"bracelets-celeste": {
+    name:"Celeste Diamond Line", category:"Bracelets", collection:"Diamond Bracelets",
+    price:38500,
+    image:"https://media.istockphoto.com/id/1369846156/photo/close-up-asian-chinese-teenage-girl-wearing-bracelet-with-jewelry.jpg?s=612x612&w=0&k=20&c=_LCdx3UTrPsEFBPi34q6YOgD5d4_mwMEEMLAFJdmO-8=",
+    description:"Subtle brilliance.",
+    details:"A refined line bracelet with a graceful, luminous appearance."
+},
+"bracelets-aurelia": {
+    name:"Aurelia Gold Bangle", category:"Bracelets", collection:"Bangles",
+    price:24900,
+    image:"https://media.istockphoto.com/id/2301498069/photo/gold-twisted-barbed-wire-bangle-bracelet-3d-render.jpg?s=612x612&w=0&k=20&c=3Vwpw7DCGOplaqW9io9JyVuvUposEWRLuaUKhAuYR0M=",
+    description:"Timeless golden form.",
+    details:"A classic bangle silhouette with a contemporary golden finish."
+},
+"bracelets-amara": {
+    name:"Amara Sculpted Cuff", category:"Bracelets", collection:"Cuff Bracelets",
+    price:29600,
+    image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&auto=format&fit=crop&q=85",
+    description:"Modern statement piece.",
+    details:"A sculptural cuff designed to bring a bold, artistic accent to your look."
+},
+"bracelets-isla": {
+    name:"Isla Fine Chain", category:"Bracelets", collection:"Chain Bracelets",
+    price:13500,
+    image:"https://media.istockphoto.com/id/1282534652/photo/womens-wrist-bracelet-of-golden-chain-isolated.jpg?s=612x612&w=0&k=20&c=XXarggF6KshSeKPXcD0FFE4eKThq1vnBx1cg23v8zfo=",
+    description:"Understated elegance.",
+    details:"A fine chain design for those who appreciate understated elegance."
+},
+"bracelets-lyra": {
+    name:"Lyra Diamond Bracelet", category:"Bracelets", collection:"Diamond Bracelets",
+    price:42800,
+    image:"https://media.istockphoto.com/id/1038025906/photo/silver-or-platinum-diamond-bracelet-or-bangle.jpg?s=612x612&w=0&k=20&c=Vw9JE75Tq1SRoPlVUmiYQDwQaRdDJtQel6N6GfoLWr0=",
+    description:"Designed to dazzle.",
+    details:"A luminous bracelet design created for moments that deserve a little extra brilliance."
+},
+"bracelets-vanya": {
+    name:"Vanya Classic Bangle", category:"Bracelets", collection:"Bangles",
+    price:27400,
+    image:"https://media.istockphoto.com/id/1133521557/photo/fancy-designer-golden-bracelets-bangles-jewelry-closeup-macro-image-for-woman-fashion.jpg?s=612x612&w=0&k=20&c=8Br1WegtcYF4fO2QqBBoIwfU2JK0ij6XV9daFQX_SFo=",
+    description:"An enduring classic.",
+    details:"A timeless bangle design that brings enduring elegance to your collection."
+},
+"bracelets-serene": {
+    name:"Serene Open Cuff", category:"Bracelets", collection:"Cuff Bracelets",
+    price:31200,
+    image:"https://media.istockphoto.com/id/1166692633/photo/modern-golden-and-pearl-bracelet-on-green-background.jpg?s=612x612&w=0&k=20&c=ZAqUtsLlZfaMZa13OcyVvA5zreyrdUPj9xSohYqk43Y=",
+    description:"Artistic simplicity.",
+    details:"An open cuff design that balances artistic simplicity with modern elegance."
+},
+
+/* SHOP BY OCCASION */
+
+"festive-moments": {
+    name:"Moments of Joy", category:"Festive Edit", collection:"Festive Celebrations",
+    price:28500, samplePrice:true,
+    image:"https://media.istockphoto.com/id/1394413645/photo/traditional-indian-woman-holding-puja-thali-with-lotus-flowers-in-for-worship-in-the-temple.jpg?s=612x612&w=0&k=20&c=rjEPsXMmlujuwtfuNJ-3UpIaFKWsn3GolenHl0FWPvg=",
+    description:"A beautiful inspiration for festive celebrations.",
+    details:"A festive edit inspired by joyful gatherings and meaningful traditions. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"festive-celebration": {
+    name:"Celebrate in Style", category:"Festive Edit", collection:"Special Gatherings",
+    price:32000, samplePrice:true,
+    image:"https://media.istockphoto.com/id/1788814674/photo/beautiful-indian-woman-stock-photo.jpg?s=612x612&w=0&k=20&c=nMNGpzA09PQuq6CyK7dlk0sVa4WMrTBZdK-VJ-G1an8=",
+    description:"An elegant inspiration for special gatherings.",
+    details:"A celebration-inspired jewellery selection for memorable occasions. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"festive-tradition": {
+    name:"Tradition & Beauty", category:"Festive Edit", collection:"Timeless Traditions",
+    price:26500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1688382654723-a7366006519b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"A celebration of timeless traditions.",
+    details:"A traditional-inspired jewellery edit for festive moments. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"party-evening-glamour": {
+    name:"Evening Glamour", category:"Party Wear", collection:"The Details",
+    price:29500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMTA3fDA%3D",
+    description:"Glamorous jewellery inspiration for evening celebrations.",
+    details:"An evening edit for celebrations, parties and special occasions. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"party-statement": {
+    name:"Own the Spotlight", category:"Party Wear", collection:"The Statement",
+    price:36500, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1694062045776-f48d9b6de57e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMTA3fDA%3D",
+    description:"A statement look for unforgettable evenings.",
+    details:"A bold party-inspired jewellery selection for a confident look. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"party-unforgettable": {
+    name:"Unforgettable Style", category:"Party Wear", collection:"The Finish",
+    price:33500, samplePrice:true,
+    image:"https://plus.unsplash.com/premium_photo-1740020242524-318435e4be6f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description:"Elegant statement jewellery for special evenings.",
+    details:"A refined party edit created for moments worth remembering. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"gifting-love": {
+    name:"A Gift of Love", category:"Gifting", collection:"For Someone Special",
+    price:25600, samplePrice:true,
+    image:"Italasi Diamond Ring in Velvet Box.png",
+    description:"A thoughtful jewellery gift for someone special.",
+    details:"A jewellery gift presentation for meaningful moments. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"gifting-memories": {
+    name:"Celebrate Memories", category:"Gifting", collection:"For Every Milestone",
+    price:16800, samplePrice:true,
+    image:"Luxurious ITALASI Bracelet Gift Boxes.png",
+    description:"A beautiful gift for every milestone.",
+    details:"A thoughtful bracelet gift presentation for celebrations and milestones. SAMPLE PRICE — replace with the actual jewellery price."
+},
+"gifting-surprise": {
+    name:"A Little Surprise", category:"Gifting", collection:"Just Because",
+    price:18500, samplePrice:true,
+    image:"Luxurious ITALASI Earrings Gift Set.png",
+    description:"A little surprise to make someone smile.",
+    details:"An elegant earring gift presentation for meaningful gestures. SAMPLE PRICE — replace with the actual jewellery price."
+},
+
+/* OFFERS — these IDs match your offer.html links */
+
+"celesta": {
+    name:"Celesta", category:"Rings", collection:"Solitaire Collection",
+    price:25600, oldPrice:32000, discount:20,
+    image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&auto=format&fit=crop&q=85",
+    description:"A timeless expression of understated elegance.",
+    details:"A refined solitaire-inspired ring. Special offer price shown."
+},
+"pink-aura": {
+    name:"Pink Aura", category:"Rings", collection:"Diamond Collection",
+    price:24225, oldPrice:28500, discount:15,
+    image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700&auto=format&fit=crop&q=85",
+    description:"Delicate brilliance with a refined finish.",
+    details:"A delicate design with a refined finish. Special offer price shown."
+},
+"etoile": {
+    name:"Étoile", category:"Rings", collection:"Statement Collection",
+    price:27000, oldPrice:36000, discount:25,
+    image:"https://media.istockphoto.com/id/2198819526/photo/diamond-ring-in-gift-box.webp?a=1&b=1&s=612x612&w=0&k=20&c=a0fMPUNKhZh7c2_EleIWkSrTukgOETHMdwfMIbD1QWs=",
+    description:"A distinctive design made to stand out.",
+    details:"A statement ring design. Special offer price shown."
+},
+"essence": {
+    name:"Essence", category:"Rings", collection:"Everyday Collection",
+    price:19800, oldPrice:22000, discount:10,
+    image:"https://images.unsplash.com/photo-1713950920412-97799efdf870?w=700&auto=format&fit=crop&q=85",
+    description:"Effortless elegance for every occasion.",
+    details:"A versatile everyday ring. Special offer price shown."
+},
+"celeste-diamond-studs": {
+    name:"Celeste Diamond Studs", category:"Earrings", collection:"Studs",
+    price:15725, oldPrice:18500, discount:15,
+    image:"https://images.unsplash.com/photo-1787520309842-6a8e4b7cdd7f?w=700&auto=format&fit=crop&q=85",
+    description:"Timeless everyday elegance.",
+    details:"Refined stud earrings with a delicate sparkle. Special offer price shown."
+},
+"aurelia-gold-hoops": {
+    name:"Aurelia Gold Hoops", category:"Earrings", collection:"Hoops",
+    price:18240, oldPrice:22800, discount:20,
+    image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&auto=format&fit=crop&q=85",
+    description:"Modern classic collection.",
+    details:"Modern classic hoops for effortless styling. Special offer price shown."
+},
+"serene-pearl-drops": {
+    name:"Serene Pearl Drops", category:"Earrings", collection:"Drop Earrings",
+    price:23760, oldPrice:26400, discount:10,
+    image:"https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700&auto=format&fit=crop&q=85",
+    description:"Soft and sophisticated.",
+    details:"Elegant pearl-inspired drops. Special offer price shown."
+},
+"amara-statement-earrings": {
+    name:"Amara Statement Earrings", category:"Earrings", collection:"Statement",
+    price:24375, oldPrice:32500, discount:25,
+    image:"https://media.istockphoto.com/id/1275859113/photo/beautiful-golden-pair-of-earrings-on-white-background-luxury-female-jewelry-indian.jpg?s=612x612&w=0&k=20&c=rnYjKMveyz1EwsPceIMTYPzKxwg-_UzZnxJ-CWbDk2A=",
+    description:"Designed to stand out.",
+    details:"Statement earrings for memorable occasions. Special offer price shown."
+},
+"lumiere": {
+    name:"The Lumière", category:"Necklaces", collection:"Pendant Collection",
+    price:19200, oldPrice:24000, discount:20, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=700&auto=format&fit=crop&q=85",
+    description:"Delicate details. Lasting elegance.",
+    details:"A delicate pendant design. SAMPLE OFFER PRICE — edit before publishing."
+},
+"celestia-necklace": {
+    name:"Celestia", category:"Necklaces", collection:"Diamond Collection",
+    price:35700, oldPrice:42000, discount:15, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=700&auto=format&fit=crop&q=85",
+    description:"A graceful touch of brilliance.",
+    details:"A luminous necklace design. SAMPLE OFFER PRICE — edit before publishing."
+},
+"eclat": {
+    name:"The Éclat", category:"Necklaces", collection:"Statement Collection",
+    price:28500, oldPrice:38000, discount:25, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1716078226076-d6252a9627e2?w=700&auto=format&fit=crop&q=85",
+    description:"Distinctive beauty with character.",
+    details:"A statement necklace design. SAMPLE OFFER PRICE — edit before publishing."
+},
+"serene-necklace": {
+    name:"The Serene", category:"Necklaces", collection:"Layered Collection",
+    price:27000, oldPrice:30000, discount:10, samplePrice:true,
+    image:"https://images.unsplash.com/photo-1780566759965-bac4359fd976?w=700&auto=format&fit=crop&q=85",
+    description:"Effortless layers. Modern expression.",
+    details:"A modern layered necklace design. SAMPLE OFFER PRICE — edit before publishing."
+},
+"elara-chain-bracelet": {
+    name:"Elara Chain Bracelet", category:"Bracelets", collection:"Chain Bracelets",
+    price:14280, oldPrice:16800, discount:15,
+    image:"https://media.istockphoto.com/id/1216732277/photo/gold-chain-in-the-hand-a-valuable-gift-from-your-beloved-on-valentines-day-valuable-jewelry.jpg?s=612x612&w=0&k=20&c=kcnd3jknkOj29YvgNgYUbAu2nwMr2xswNbBoNpXxSo4=",
+    description:"Delicate everyday luxury.",
+    details:"A delicate chain bracelet. Special offer price shown."
+},
+"celeste-diamond-line": {
+    name:"Celeste Diamond Line", category:"Bracelets", collection:"Diamond Bracelets",
+    price:30800, oldPrice:38500, discount:20,
+    image:"https://media.istockphoto.com/id/1369846156/photo/close-up-asian-chinese-teenage-girl-wearing-bracelet-with-jewelry.jpg?s=612x612&w=0&k=20&c=_LCdx3UTrPsEFBPi34q6YOgD5d4_mwMEEMLAFJdmO-8=",
+    description:"Subtle brilliance.",
+    details:"A refined line bracelet. Special offer price shown."
+},
+"aurelia-gold-bangle": {
+    name:"Aurelia Gold Bangle", category:"Bracelets", collection:"Bangles",
+    price:22410, oldPrice:24900, discount:10,
+    image:"https://media.istockphoto.com/id/2301498069/photo/gold-twisted-barbed-wire-bangle-bracelet-3d-render.jpg?s=612x612&w=0&k=20&c=3Vwpw7DCGOplaqW9io9JyVuvUposEWRLuaUKhAuYR0M=",
+    description:"Timeless golden form.",
+    details:"A timeless bangle design. Special offer price shown."
+},
+"amara-sculpted-cuff": {
+    name:"Amara Sculpted Cuff", category:"Bracelets", collection:"Cuff Bracelets",
+    price:22200, oldPrice:29600, discount:25,
+    image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&auto=format&fit=crop&q=85",
+    description:"Modern statement piece.",
+    details:"A sculpted cuff with a modern statement. Special offer price shown."
+}
+};
+
+/* ------------------------------------------------
+   SELECT PRODUCT FROM URL
+------------------------------------------------ */
+
+/* ------------------------------------------------
+   SELECT PRODUCT FROM URL — COMPATIBLE VERSION
+------------------------------------------------ */
 
 const params = new URLSearchParams(window.location.search);
 
-const product = {
-    name: params.get("name") || "Discover Your Jewellery",
-    category: params.get("category") || "Fine Jewellery",
-    price: params.get("price") || "",
-    description: params.get("description") ||
-        "Discover the beauty of timeless jewellery with ITALASI.",
-    images: [
-        ...params.getAll("image"),
-        ...(params.get("images") || "")
-            .split("|")
-            .filter(Boolean)
-    ].filter((image, index, array) => array.indexOf(image) === index)
+// Accept different URL parameter names
+const productId =
+    params.get("id") ||
+    params.get("productId") ||
+    params.get("product") ||
+    params.get("item") ||
+    "";
+
+// Compatibility aliases for older category and offer links
+const productAliases = {
+    "celesta": "rings-celesta",
+    "pink-aura": "rings-pink-aura",
+    "etoile": "rings-etoile",
+    "essence": "rings-essence",
+
+    "lumiere": "necklaces-lumiere",
+    "celestia-necklace": "necklaces-celestia",
+    "eclat": "necklaces-eclat",
+    "serene-necklace": "necklaces-serene",
+
+    "celeste-diamond-studs": "earrings-celeste",
+    "aurelia-gold-hoops": "earrings-aurelia",
+    "serene-pearl-drops": "earrings-serene",
+    "amara-statement-earrings": "earrings-amara",
+
+    "elara-chain-bracelet": "bracelets-elara",
+    "celeste-diamond-line": "bracelets-celeste",
+    "aurelia-gold-bangle": "bracelets-aurelia",
+    "amara-sculpted-cuff": "bracelets-amara"
 };
 
-const formatPrice = (price) => {
-    if (!price) return "Price on request";
+// Resolve the product ID
+const finalProductId = productAliases[productId] || productId;
 
-    const number = Number(price.replace(/[₹,\s]/g, ""));
+// Find the product
+let product = products[finalProductId];
 
-    if (Number.isFinite(number) && number > 0) {
-        return "₹" + number.toLocaleString("en-IN");
-    }
+// Keep the original ID for cart compatibility
+const cartProductId = finalProductId;
 
-    return price;
-};
+const productArea = document.getElementById("productArea");
 
-/* DISPLAY PRODUCT INFORMATION */
+const money = amount =>
+    "₹" + Number(amount).toLocaleString("en-IN");
 
-document.getElementById("productName").textContent = product.name;
-document.getElementById("productCategory").textContent = product.category;
-document.getElementById("productPrice").textContent = formatPrice(product.price);
-document.getElementById("productDescription").textContent = product.description;
+if (!product) {
 
-document.getElementById("breadcrumbCategory").textContent =
-    product.category.toUpperCase();
-
-document.getElementById("detailCategory").textContent = product.category;
-document.getElementById("detailName").textContent = product.name;
-
-document.getElementById("detailCollection").textContent =
-    product.category + " Collection";
-
-/* PRODUCT IMAGE GALLERY */
-
-const mainImage = document.getElementById("mainImage");
-const thumbnailList = document.getElementById("thumbnailList");
-
-function showImage(imageUrl) {
-
-    mainImage.innerHTML = "";
-
-    const img = document.createElement("img");
-    img.src = imageUrl;
-    img.alt = product.name;
-
-    img.onerror = () => {
-        mainImage.innerHTML =
-            '<div class="image-placeholder">ITALASI</div>';
-    };
-
-    mainImage.appendChild(img);
-}
-
-if (product.images.length > 0) {
-
-    showImage(product.images[0]);
-
-    product.images.forEach((image, index) => {
-
-        const button = document.createElement("button");
-        button.className = "thumbnail" + (index === 0 ? " active" : "");
-        button.type = "button";
-        button.setAttribute("aria-label", "View product image " + (index + 1));
-
-        const img = document.createElement("img");
-        img.src = image;
-        img.alt = product.name + " view " + (index + 1);
-
-        button.appendChild(img);
-
-        button.addEventListener("click", () => {
-
-            showImage(image);
-
-            document.querySelectorAll(".thumbnail").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-        });
-
-        thumbnailList.appendChild(button);
-
-    });
+    productArea.innerHTML = `
+        <section class="not-found">
+            <h1>Product Not Found</h1>
+            <p>
+                We couldn't find this design.
+                Please return to the collection and select a product.
+            </p>
+            <a href="collection.html">EXPLORE COLLECTIONS</a>
+        </section>`;
 
 } else {
 
-    mainImage.innerHTML =
-        '<div class="image-placeholder">ITALASI</div>';
+    document.title = product.name + " | ITALASI";
 
+    document.getElementById("breadcrumbName").textContent =
+        product.name.toUpperCase();
+
+    const priceHTML = product.oldPrice
+        ? `
+            <span class="old-price">${money(product.oldPrice)}</span>
+            <span class="current-price">${money(product.price)}</span>
+            <span class="discount">${product.discount}% OFF</span>
+            <p class="saving">
+                You save ${money(product.oldPrice - product.price)}
+            </p>
+          `
+        : `<span class="current-price">${money(product.price)}</span>`;
+
+    productArea.innerHTML = `
+    <section class="product-layout">
+
+        <div class="gallery">
+            <div class="main-image">
+
+                <img id="productImage"
+                     src="${product.image}"
+                     alt="${product.name}">
+
+                <span class="zoom-note">USE + / − TO ZOOM</span>
+
+                <div class="zoom-controls">
+                    <button id="zoomOut" aria-label="Zoom out">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+
+                    <button id="zoomReset" aria-label="Reset zoom">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+
+                    <button id="zoomIn" aria-label="Zoom in">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="product-info">
+
+            <p class="eyebrow">${product.collection}</p>
+
+            <h1>${product.name}</h1>
+
+            <p class="short-description">
+                ${product.description}
+            </p>
+
+            <div class="price-block">
+                ${priceHTML}
+
+                ${product.samplePrice
+                    ? `<p class="saving">
+                        Sample price — confirm before publishing.
+                       </p>`
+                    : ""}
+            </div>
+
+            <p class="detail-label">SELECT QUANTITY</p>
+
+            <div class="quantity-row">
+                <button id="quantityMinus">−</button>
+
+                <input id="quantity"
+                       type="number"
+                       value="1"
+                       min="1"
+                       max="10">
+
+                <button id="quantityPlus">+</button>
+            </div>
+
+            <button class="add-cart" id="addToCart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                &nbsp; ADD TO BAG
+            </button>
+
+            <div class="delivery-note">
+                <p>
+                    <i class="fa-solid fa-box"></i>
+                    Elegant ITALASI packaging
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-gem"></i>
+                    Thoughtfully selected designs
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-heart"></i>
+                    A beautiful choice for every occasion
+                </p>
+            </div>
+
+            <div class="product-description">
+                <h3>About This Design</h3>
+                <p>${product.details}</p>
+            </div>
+
+            <div class="product-meta">
+
+                <div class="meta-item">
+                    <span>Collection</span>
+                    <strong>${product.category}</strong>
+                </div>
+
+                <div class="meta-item">
+                    <span>Design</span>
+                    <strong>${product.collection}</strong>
+                </div>
+
+            </div>
+
+            <a href="javascript:history.back()" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                BACK TO COLLECTION
+            </a>
+
+        </div>
+
+    </section>`;
+
+    /* IMAGE ZOOM */
+
+    let zoom = 1;
+
+    const image = document.getElementById("productImage");
+
+    function updateZoom() {
+        image.style.transform = `scale(${zoom})`;
+        image.style.cursor = zoom > 1 ? "grab" : "zoom-in";
+    }
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+        zoom = Math.min(zoom + 0.25, 3);
+        updateZoom();
+    });
+
+    document.getElementById("zoomOut").addEventListener("click", () => {
+        zoom = Math.max(zoom - 0.25, 1);
+        updateZoom();
+    });
+
+    document.getElementById("zoomReset").addEventListener("click", () => {
+        zoom = 1;
+        updateZoom();
+    });
+
+    image.addEventListener("click", () => {
+        zoom = zoom === 1 ? 1.5 : 1;
+        updateZoom();
+    });
+
+    /* QUANTITY */
+
+    const quantityInput = document.getElementById("quantity");
+
+    document.getElementById("quantityMinus").addEventListener("click", () => {
+        quantityInput.value = Math.max(
+            1,
+            Number(quantityInput.value) - 1
+        );
+    });
+
+    document.getElementById("quantityPlus").addEventListener("click", () => {
+        quantityInput.value = Math.min(
+            10,
+            Number(quantityInput.value) + 1
+        );
+    });
+
+    quantityInput.addEventListener("change", () => {
+        quantityInput.value = Math.max(
+            1,
+            Math.min(10, Number(quantityInput.value) || 1)
+        );
+    });
+
+    /* ADD TO CART */
+
+    document.getElementById("addToCart").addEventListener("click", () => {
+
+        const quantity = Math.max(
+            1,
+            Math.min(10, Number(quantityInput.value) || 1)
+        );
+
+        const cart = getCart();
+
+        const existing = cart.find(
+            item => item.id === cartProductId
+        );
+
+        if (existing) {
+            existing.quantity += quantity;
+        } else {
+            cart.push({
+                id: cartProductId,
+                name: product.name,
+                category: product.category,
+                image: product.image,
+                price: product.price,
+                quantity: quantity
+            });
+        }
+
+        saveCart(cart);
+        updateCartCount();
+        renderCart();
+
+        showToast(product.name + " added to your bag.");
+    });
 }
 
-/* --------------------------------
-   QUANTITY
---------------------------------- */
 
-let quantity = 1;
+/* ------------------------------------------------
+   SHARED CART — localStorage
+------------------------------------------------ */
 
-document.getElementById("increaseQty").addEventListener("click", () => {
-    quantity++;
-    document.getElementById("quantity").textContent = quantity;
-});
-
-document.getElementById("decreaseQty").addEventListener("click", () => {
-    if (quantity > 1) quantity--;
-    document.getElementById("quantity").textContent = quantity;
-});
-
-/* --------------------------------
-   ADD TO BAG
---------------------------------- */
-
-function getStoredArray(key) {
+function getCart() {
     try {
-        const value = JSON.parse(localStorage.getItem(key) || "[]");
-        return Array.isArray(value) ? value : [];
+        return JSON.parse(localStorage.getItem("italasiCart")) || [];
     } catch {
         return [];
     }
 }
 
-function updateBagCount() {
-    const bag = getStoredArray("italasiCart");
-    const count = bag.reduce((total, item) => total + (Number(item.quantity) || 1), 0);
-    document.getElementById("bagCount").textContent = count;
+function saveCart(cart) {
+    localStorage.setItem("italasiCart", JSON.stringify(cart));
 }
 
-document.getElementById("addToBag").addEventListener("click", () => {
+function updateCartCount() {
+    const total = getCart().reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cartCount").textContent = total;
+}
 
-    if (!params.has("name")) {
-        alert("Please open a product from one of the ITALASI category pages.");
+function renderCart() {
+    const cart = getCart();
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (!cart.length) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <i class="fa-solid fa-bag-shopping" style="font-size:28px"></i>
+                <p>Your shopping bag is empty.</p>
+                <p>Discover something beautiful from ITALASI.</p>
+            </div>`;
+        cartTotal.textContent = "₹0";
         return;
     }
 
-    const bag = getStoredArray("italasiCart");
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+                <h4>${item.name}</h4>
+                <p>${money(item.price)} × ${item.quantity}</p>
+                <button class="remove-item" data-remove="${item.id}">
+                    REMOVE
+                </button>
+            </div>
+            <strong>${money(item.price * item.quantity)}</strong>
+        </div>
+    `).join("");
 
-    const existing = bag.find(item =>
-        item.name === product.name &&
-        item.category === product.category
-    );
+    const total = cart.reduce((sum, item) =>
+        sum + item.price * item.quantity, 0);
 
-    if (existing) {
-        existing.quantity = (Number(existing.quantity) || 1) + quantity;
-    } else {
-        bag.push({
-            name: product.name,
-            category: product.category,
-            price: product.price,
-            image: product.images[0] || "",
-            quantity: quantity
+    cartTotal.textContent = money(total);
+
+    document.querySelectorAll("[data-remove]").forEach(button => {
+        button.addEventListener("click", () => {
+            const updated = getCart().filter(item =>
+                item.id !== button.dataset.remove);
+            saveCart(updated);
+            updateCartCount();
+            renderCart();
         });
-    }
-
-    localStorage.setItem("italasiCart", JSON.stringify(bag));
-
-    updateBagCount();
-
-    alert("Added to your ITALASI bag.");
-});
-
-/* --------------------------------
-   WISHLIST
---------------------------------- */
-
-document.getElementById("addToWishlist").addEventListener("click", function() {
-
-    if (!params.has("name")) {
-        alert("Please open a product first.");
-        return;
-    }
-
-    const wishlist = getStoredArray("italasiWishlist");
-
-    const exists = wishlist.some(item =>
-        item.name === product.name &&
-        item.category === product.category
-    );
-
-    if (exists) {
-        this.classList.add("active");
-        alert("This product is already in your wishlist.");
-        return;
-    }
-
-    wishlist.push({
-        name: product.name,
-        category: product.category,
-        price: product.price,
-        image: product.images[0] || ""
     });
-
-    localStorage.setItem("italasiWishlist", JSON.stringify(wishlist));
-
-    this.classList.add("active");
-
-    alert("Added to your wishlist.");
-});
-
-/* --------------------------------
-   SLIDE-OUT NAVIGATION
---------------------------------- */
-
-const menuToggle = document.getElementById("menuToggle");
-const menuClose = document.getElementById("menuClose");
-const menuOverlay = document.getElementById("menuOverlay");
-
-function openMenu() {
-    document.body.classList.add("menu-open");
 }
 
-function closeMenu() {
-    document.body.classList.remove("menu-open");
+/* CART DRAWER */
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+
+function openCart() {
+    renderCart();
+    cartDrawer.classList.add("open");
+    cartOverlay.classList.add("open");
 }
 
-menuToggle.addEventListener("click", openMenu);
-menuClose.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
+function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartOverlay.classList.remove("open");
+}
+
+document.getElementById("openCart").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+document.getElementById("continueShopping").addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") closeCart();
 });
 
-/* INITIALISE */
+/* TOAST MESSAGE */
 
-updateBagCount();
+let toastTimer;
 
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+updateCartCount();
+renderCart();
 </script>
 
 </body>

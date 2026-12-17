@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop by Occasion | ITALASI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --gold: #b69a65;
+    --ivory: #f8f7f3;
+    --cream: #eee9df;
+    --dark: #262522;
+    --muted: #89847b;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* HEADER */
+
+.main-header {
+    height: 76px;
+    width: 100%;
+    background: rgba(255,255,255,0.97);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(182,154,101,0.18);
+}
+
+.header-inner {
+    height: 100%;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.menu-toggle {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+.brand-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 33px;
+    font-weight: 600;
+    letter-spacing: 6px;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.header-icons a {
+    color: var(--dark);
+    font-size: 17px;
+    transition: color 0.3s;
+}
+
+.header-icons a:hover {
+    color: var(--gold);
+}
+
+.cart-count {
+    font-size: 9px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    vertical-align: top;
+}
+
+/* VERTICAL SLIDE-OUT NAVIGATION */
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s ease;
+}
+
+.nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: var(--ivory);
+    z-index: 1200;
+    padding: 35px;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    overflow-y: auto;
+}
+
+.nav-menu.active {
+    transform: translateX(0);
+}
+
+.nav-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ded9cf;
+}
+
+.nav-menu-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+}
+
+.nav-close {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.nav-label {
+    margin: 32px 0 17px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e7e1d8;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+    padding-left: 7px;
+}
+
+/* COMMON STYLES */
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.section-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.image-frame {
+    position: relative;
+    overflow: hidden;
+    display: block;
+}
+
+.image-frame img {
+    height: 100%;
+    transition: transform 0.8s ease;
+}
+
+.image-frame:hover img {
+    transform: scale(1.045);
+}
+
+/* IMAGE HOVER VIEW PRODUCT */
+
+.product-card-link {
+    display: block;
+    cursor: pointer;
+}
+
+.product-card-link .image-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 37, 34, 0.40);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.image-view-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -35%);
+    z-index: 2;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.4s ease;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 8px;
+    pointer-events: none;
+}
+
+.product-card-link:hover .image-frame::after,
+.product-card-link:focus-visible .image-frame::after {
+    opacity: 1;
+}
+
+.product-card-link:hover .image-view-text,
+.product-card-link:focus-visible .image-view-text {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.product-card-link .gallery-caption {
+    padding-top: 15px;
+}
+
+.product-card-link .gallery-caption span:not(.image-view-text) {
+    display: block;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.product-card-link .gallery-caption h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.product-card-link:hover .gallery-caption h3 {
+    color: var(--gold);
+}
+
+/* PAGE INTRO */
+
+.page-intro {
+    padding: 75px 20px 65px;
+    text-align: center;
+}
+
+.page-intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 6vw, 70px);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.page-intro p {
+    max-width: 490px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.intro-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
+/* FESTIVE SECTION */
+
+.festive-section {
+    background: #eee7db;
+    padding: 75px 7% 85px;
+}
+
+.festive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.festive-heading .section-description {
+    max-width: 330px;
+}
+
+.festive-intro {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.festive-intro p {
+    color: #777064;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 520px;
+}
+
+.festive-gallery {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr 0.9fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.festive-gallery-item:nth-child(2) {
+    margin-top: 38px;
+}
+
+.festive-gallery-item:nth-child(3) {
+    margin-top: 75px;
+}
+
+.festive-gallery-item .image-frame {
+    height: 300px;
+}
+
+.festive-gallery-item:first-child .image-frame {
+    height: 370px;
+}
+
+/* PARTY WEAR SECTION */
+
+.party-section {
+    background: #272622;
+    color: white;
+    padding: 90px 7% 100px;
+}
+
+.party-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.party-heading .eyebrow {
+    color: #c8ad7b;
+}
+
+.party-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 6vw, 70px);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 17px;
+}
+
+.party-heading p {
+    max-width: 470px;
+    margin: auto;
+    color: #c1bcb2;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.party-gallery {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.party-gallery-item:nth-child(1),
+.party-gallery-item:nth-child(3) {
+    margin-top: 55px;
+}
+
+.party-gallery-item .image-frame {
+    height: 310px;
+}
+
+.party-gallery-item:nth-child(2) .image-frame {
+    height: 420px;
+}
+
+.party-gallery .gallery-caption h3 {
+    color: #f7f2e9;
+}
+
+.party-gallery .gallery-caption span:not(.image-view-text) {
+    color: #c8ad7b;
+}
+
+.party-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 55px;
+    color: #c8ad7b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+.party-note::before,
+.party-note::after {
+    content: "";
+    width: 45px;
+    height: 1px;
+    background: #81714e;
+}
+
+/* GIFTING SECTION */
+
+.gifting-section {
+    background: #eee2df;
+    padding: 90px 7% 95px;
+}
+
+.gifting-heading {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 45px;
+}
+
+.gifting-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(43px, 5.5vw, 65px);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.gifting-heading p {
+    color: #80736e;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.gifting-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gifting-gallery-item {
+    background: #f7f1ed;
+    padding: 10px 10px 22px;
+    transition: transform 0.4s ease;
+}
+
+.gifting-gallery-item:hover {
+    transform: translateY(-6px);
+}
+
+.gifting-gallery-item .image-frame {
+    height: 300px;
+}
+
+.gifting-gallery-item .gallery-caption {
+    text-align: center;
+    padding: 18px 8px 0;
+}
+
+.gifting-gallery-item .gallery-caption h3 {
+    font-size: 27px;
+}
+
+/* GIFT MESSAGE */
+
+.gift-message {
+    margin-top: 45px;
+    padding: 35px 25px;
+    text-align: center;
+    border-top: 1px solid rgba(150,120,105,0.25);
+    border-bottom: 1px solid rgba(150,120,105,0.25);
+}
+
+.gift-message h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.gift-message p {
+    color: #80736e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CLOSING MESSAGE */
+
+.closing-note {
+    background: #faf9f6;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.closing-note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 55px);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.closing-note p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.main-footer {
+    background: #252525;
+    color: #f5f1e9;
+    padding: 65px 7% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    margin-bottom: 17px;
+}
+
+.footer-about {
+    max-width: 270px;
+    color: #aaa69e;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-column h4 {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+}
+
+.footer-column a {
+    display: block;
+    color: #bcb7ad;
+    font-size: 12px;
+    margin-bottom: 13px;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.social-links {
+    display: flex;
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    color: #c5bfb4;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #44423e;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #969188;
+    font-size: 10px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .festive-gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .festive-gallery-item .image-frame,
+    .festive-gallery-item:first-child .image-frame {
+        height: 260px;
+    }
+
+    .party-gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .party-gallery-item .image-frame,
+    .party-gallery-item:nth-child(2) .image-frame {
+        height: 280px;
+    }
+
+    .gifting-gallery-item .image-frame {
+        height: 240px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .main-header {
+        height: 70px;
+    }
+
+    .header-inner {
+        padding: 0 5%;
+    }
+
+    .brand-logo {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .header-icons {
+        gap: 13px;
+    }
+
+    .header-icons a {
+        font-size: 15px;
+    }
+
+    .page-intro {
+        padding: 60px 20px 50px;
+    }
+
+    .festive-section,
+    .party-section,
+    .gifting-section {
+        padding: 65px 6%;
+    }
+
+    .festive-heading {
+        display: block;
+    }
+
+    .festive-heading .section-description {
+        margin-top: 15px;
+    }
+
+    .festive-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 13px;
+    }
+
+    .festive-gallery-item:nth-child(2),
+    .festive-gallery-item:nth-child(3) {
+        margin-top: 0;
+    }
+
+    .festive-gallery-item:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .festive-gallery-item:first-child .image-frame {
+        height: 310px;
+    }
+
+    .festive-gallery-item .image-frame {
+        height: 210px;
+    }
+
+    .product-card-link .gallery-caption h3 {
+        font-size: 22px;
+    }
+
+    .party-heading {
+        margin-bottom: 35px;
+    }
+
+    .party-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 13px;
+    }
+
+    .party-gallery-item:nth-child(1),
+    .party-gallery-item:nth-child(3) {
+        margin-top: 0;
+    }
+
+    .party-gallery-item:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .party-gallery-item:nth-child(2) .image-frame {
+        height: 300px;
+    }
+
+    .party-gallery-item .image-frame {
+        height: 210px;
+    }
+
+    .party-note {
+        font-size: 21px;
+        gap: 10px;
+    }
+
+    .party-note::before,
+    .party-note::after {
+        width: 20px;
+    }
+
+    .gifting-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .gifting-gallery-item:last-child {
+        grid-column: 1 / -1;
+        width: 70%;
+        justify-self: center;
+    }
+
+    .gifting-gallery-item .image-frame {
+        height: 220px;
+    }
+
+    .gifting-gallery-item:last-child .image-frame {
+        height: 250px;
+    }
+
+    .gift-message h3 {
+        font-size: 29px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .nav-menu {
+        padding: 28px 25px;
+    }
+}
+
+/* MOBILE VIEW PRODUCT LABEL */
+
+@media (hover: none) {
+
+    .product-card-link .image-frame::after {
+        opacity: 0.25;
+    }
+
+    .image-view-text {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+        top: auto;
+        bottom: 15px;
+        left: 50%;
+        padding: 8px 12px;
+        background: rgba(38, 37, 34, 0.70);
+        border-bottom: none;
+    }
+}
+
+@media(max-width: 390px) {
+
+    .header-icons {
+        gap: 10px;
+    }
+
+    .header-icons a {
+        font-size: 14px;
+    }
+
+    .festive-gallery-item .image-frame,
+    .party-gallery-item .image-frame {
+        height: 180px;
+    }
+
+    .gifting-gallery-item .image-frame {
+        height: 190px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="main-header">
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open menu"
+                aria-controls="navMenu"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">ITALASI</a>
+
+        <div class="header-icons">
+            <a href="product.html" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="product.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="product.html" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- VERTICAL NAVIGATION -->
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav class="nav-menu" id="navMenu">
+
+    <div class="nav-menu-top">
+        <span class="nav-menu-logo">ITALASI</span>
+
+        <button class="nav-close" id="navClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Discover ITALASI</p>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collections</a>
+        <a href="rings.html">Rings</a>
+        <a href="necklaces.html">Necklaces</a>
+        <a href="earrings.html">Earrings</a>
+        <a href="bracelets.html">Bracelets</a>
+        <a href="shop-by-occasion.html">Shop by Occasion</a>
+        <a href="product.html">Product Details</a>
+    </div>
+
+</nav>
+
+<!-- PAGE INTRO -->
+
+<section class="page-intro reveal">
+
+    <p class="eyebrow">The ITALASI Experience</p>
+
+    <h1>Shop by Occasion</h1>
+
+    <p>
+        Every occasion has its own beauty.
+        Explore inspiration for festive celebrations,
+        unforgettable evenings and thoughtful moments of giving.
+    </p>
+
+    <div class="intro-divider"></div>
+
+</section>
+
+<!-- FESTIVE SECTION -->
+
+<section class="festive-section" id="festive">
+
+    <div class="festive-heading reveal">
+
+        <div>
+            <p class="eyebrow">01 — Celebrate Together</p>
+            <h2 class="section-title">The Festive Edit</h2>
+        </div>
+
+        <p class="section-description">
+            A season of traditions, togetherness and beautiful memories.
+            Celebrate every special gathering with a touch of elegance.
+        </p>
+
+    </div>
+
+    <div class="festive-intro reveal">
+        <p>
+            From joyful family celebrations to beautiful festive evenings,
+            discover inspiration that brings a little more magic to
+            every occasion.
+        </p>
+    </div>
+
+    <div class="festive-gallery">
+
+        <!-- FESTIVE PRODUCT 1 -->
+
+        <div class="festive-gallery-item reveal">
+            <a href="product.html?id=festive-moments" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://media.istockphoto.com/id/1394413645/photo/traditional-indian-woman-holding-puja-thali-with-lotus-flowers-in-for-worship-in-the-temple.jpg?s=612x612&w=0&k=20&c=rjEPsXMmlujuwtfuNJ-3UpIaFKWsn3GolenHl0FWPvg="
+                        alt="Festive jewellery inspiration"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>Festive Celebrations</span>
+                    <h3>Moments of Joy</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- FESTIVE PRODUCT 2 -->
+
+        <div class="festive-gallery-item reveal">
+            <a href="product.html?id=festive-celebration" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://media.istockphoto.com/id/1788814674/photo/beautiful-indian-woman-stock-photo.jpg?s=612x612&w=0&k=20&c=nMNGpzA09PQuq6CyK7dlk0sVa4WMrTBZdK-VJ-G1an8="
+                        alt="Elegant jewellery details for celebrations"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>Special Gatherings</span>
+                    <h3>Celebrate in Style</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- FESTIVE PRODUCT 3 -->
+
+        <div class="festive-gallery-item reveal">
+            <a href="product.html?id=festive-tradition" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1688382654723-a7366006519b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Beautiful jewellery for festive occasions"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>Timeless Traditions</span>
+                    <h3>Tradition & Beauty</h3>
+                </div>
+
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PARTY WEAR SECTION -->
+
+<section class="party-section" id="party-wear">
+
+    <div class="party-heading reveal">
+
+        <p class="eyebrow">02 — After Dark</p>
+
+        <h2>The Party Wear Edit</h2>
+
+        <p>
+            For evenings filled with laughter, celebration and confidence.
+            Make every entrance a memorable one.
+        </p>
+
+    </div>
+
+    <div class="party-gallery">
+
+        <!-- PARTY PRODUCT 1 -->
+
+        <div class="party-gallery-item reveal">
+            <a href="product.html?id=party-evening-glamour" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Glamorous party jewellery details"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>01 / The Details</span>
+                    <h3>Evening Glamour</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PARTY PRODUCT 2 -->
+
+        <div class="party-gallery-item reveal">
+            <a href="product.html?id=party-statement" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1694062045776-f48d9b6de57e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Luxury jewellery for an evening celebration"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>02 / The Statement</span>
+                    <h3>Own the Spotlight</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PARTY PRODUCT 3 -->
+
+        <div class="party-gallery-item reveal">
+            <a href="product.html?id=party-unforgettable" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="https://plus.unsplash.com/premium_photo-1740020242524-318435e4be6f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Elegant statement jewellery"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>03 / The Finish</span>
+                    <h3>Unforgettable Style</h3>
+                </div>
+
+            </a>
+        </div>
+
+    </div>
+
+    <div class="party-note reveal">
+        Dress Up. Stand Out.
+    </div>
+
+</section>
+
+<!-- GIFTING SECTION -->
+
+<section class="gifting-section" id="gifting">
+
+    <div class="gifting-heading reveal">
+
+        <p class="eyebrow">03 — Made with Meaning</p>
+
+        <h2>The Art of Gifting</h2>
+
+        <p>
+            Some feelings are best expressed through thoughtful gestures.
+            Celebrate the people and moments that mean the most.
+        </p>
+
+    </div>
+
+    <div class="gifting-gallery">
+
+        <!-- GIFTING PRODUCT 1 -->
+
+        <div class="gifting-gallery-item reveal">
+            <a href="product.html?id=gifting-love" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="Italasi Diamond Ring in Velvet Box.png"
+                        alt="Thoughtful jewellery gift inspiration"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>For Someone Special</span>
+                    <h3>A Gift of Love</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- GIFTING PRODUCT 2 -->
+
+        <div class="gifting-gallery-item reveal">
+            <a href="product.html?id=gifting-memories" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="Luxurious ITALASI Bracelet Gift Boxes.png"
+                        alt="Elegant gift inspiration"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>For Every Milestone</span>
+                    <h3>Celebrate Memories</h3>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- GIFTING PRODUCT 3 -->
+
+        <div class="gifting-gallery-item reveal">
+            <a href="product.html?id=gifting-surprise" class="product-card-link">
+
+                <div class="image-frame">
+                    <img
+                        src="Luxurious ITALASI Earrings Gift Set.png"
+                        alt="Beautiful jewellery for a meaningful gift"
+                        loading="lazy"
+                    >
+
+                    <span class="image-view-text">
+                        VIEW PRODUCT <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="gallery-caption">
+                    <span>Just Because</span>
+                    <h3>A Little Surprise</h3>
+                </div>
+
+            </a>
+        </div>
+
+    </div>
+
+    <div class="gift-message reveal">
+
+        <p class="eyebrow">A Thoughtful Gesture</p>
+
+        <h3>Give Something That Lasts Forever.</h3>
+
+        <p>
+            Birthdays, anniversaries or simply a reason to make someone smile.
+            Make every gift a memory to treasure.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CLOSING MESSAGE -->
+
+<section class="closing-note reveal">
+
+    <p class="eyebrow">ITALASI Fine Jewellery</p>
+
+    <h2>Every Moment Deserves to Be Celebrated.</h2>
+
+    <p>
+        Discover beauty in every occasion. Celebrate it your way.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <h2 class="footer-logo">ITALASI</h2>
+
+            <p class="footer-about">
+                Discover timeless elegance and thoughtfully designed
+                jewellery. Every piece celebrates beauty, individuality
+                and meaningful moments.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-column">
+            <h4>Collections</h4>
+
+            <a href="collection.html">Explore Collections</a>
+            <a href="product.html">All Jewellery</a>
+            <a href="#festive">Festive</a>
+            <a href="#party-wear">Party Wear</a>
+            <a href="#gifting">Gifting</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Information</h4>
+
+            <a href="#">About Us</a>
+            <a href="#">Our Story</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Contact</h4>
+
+            <a href="#">Contact Us</a>
+            <a href="#">Customer Support</a>
+            <a href="#">Shipping Information</a>
+            <a href="#">Returns & Exchanges</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 ITALASI. All Rights Reserved.</p>
+        <p>Designed with Elegance.</p>
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// VERTICAL NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navOverlay = document.getElementById("navOverlay");
+const navClose = document.getElementById("navClose");
+
+function openMenu() {
+    navMenu.classList.add("active");
+    navOverlay.classList.add("active");
+
+    menuToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeMenu() {
+    navMenu.classList.remove("active");
+    navOverlay.classList.remove("active");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
+
+menuToggle.addEventListener("click", openMenu);
+navClose.addEventListener("click", closeMenu);
+navOverlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive Offers | ITALASI Fine Jewellery</title>
+<meta name="description" content="Discover exclusive offers on ITALASI fine jewellery. Explore elegant rings, earrings, necklaces and bracelets.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --gold:#b69a65;
+    --dark:#292929;
+    --cream:#f7f5f0;
+    --serif:'Cormorant Garamond',serif;
+    --sans:'DM Sans',sans-serif;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:var(--sans);
+    color:var(--dark);
+    background:#fff;
+    overflow-x:hidden;
+}
+
+body.menu-open { overflow:hidden; }
+
+a { text-decoration:none; color:inherit; }
+button { font:inherit; cursor:pointer; }
+img { display:block; width:100%; }
+
+/* HEADER */
+
+.main-header {
+    height:76px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.97);
+    border-bottom:1px solid #eee;
+}
+
+.header-inner {
+    height:100%;
+    padding:0 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+}
+
+.menu-toggle {
+    width:42px;
+    height:42px;
+    border:0;
+    background:none;
+    font-size:21px;
+    color:var(--dark);
+}
+
+.brand-logo {
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:var(--serif);
+    font-size:31px;
+    font-weight:500;
+    letter-spacing:5px;
+}
+
+.header-icons {
+    display:flex;
+    gap:22px;
+    align-items:center;
+}
+
+.header-icons button {
+    border:0;
+    background:none;
+    font-size:17px;
+    color:var(--dark);
+}
+
+/* VERTICAL SLIDE-OUT MENU */
+
+.nav-overlay {
+    position:fixed;
+    inset:76px 0 0;
+    background:rgba(0,0,0,.38);
+    opacity:0;
+    visibility:hidden;
+    transition:.35s;
+    z-index:1001;
+}
+
+.nav-overlay.active {
+    opacity:1;
+    visibility:visible;
+}
+
+.nav-menu {
+    position:fixed;
+    top:76px;
+    left:0;
+    width:340px;
+    max-width:88%;
+    height:calc(100vh - 76px);
+    padding:35px 38px;
+    background:#fff;
+    z-index:1002;
+    transform:translateX(-105%);
+    transition:transform .45s cubic-bezier(.77,0,.18,1);
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+}
+
+.nav-menu.active { transform:translateX(0); }
+
+.nav-menu-top {
+    margin-bottom:28px;
+}
+
+.nav-menu-top p {
+    font-size:9px;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+}
+
+.nav-menu a {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid #eee;
+    font-family:var(--serif);
+    font-size:22px;
+    transition:.3s;
+}
+
+.nav-menu a i {
+    font-size:11px;
+    color:#aaa;
+}
+
+.nav-menu a:hover {
+    color:var(--gold);
+    padding-left:8px;
+}
+
+.nav-menu-bottom {
+    margin-top:auto;
+    padding-top:35px;
+    font-size:9px;
+    color:#999;
+    letter-spacing:2px;
+    line-height:2;
+}
+
+/* HERO SLIDER */
+
+.offer-hero {
+    min-height:520px;
+    position:relative;
+    overflow:hidden;
+    background:#e9e3d9;
+}
+
+.hero-slide {
+    position:absolute;
+    inset:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:55px 9%;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .9s ease,visibility .9s ease;
+}
+
+.hero-slide.active {
+    opacity:1;
+    visibility:visible;
+}
+
+.hero-copy {
+    position:relative;
+    z-index:2;
+    padding-right:35px;
+    animation:heroText .8s ease both;
+}
+
+.hero-eyebrow {
+    font-size:9px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#9a8053;
+    margin-bottom:20px;
+}
+
+.hero-copy h1 {
+    font-family:var(--serif);
+    font-size:clamp(48px,6vw,78px);
+    line-height:.98;
+    font-weight:400;
+    margin-bottom:20px;
+}
+
+.hero-copy h1 em {
+    color:#a78a5b;
+    font-weight:300;
+}
+
+.hero-copy p {
+    max-width:370px;
+    color:#716b62;
+    font-size:11px;
+    line-height:2;
+    margin-bottom:27px;
+}
+
+.hero-button {
+    display:inline-flex;
+    align-items:center;
+    gap:13px;
+    padding:14px 23px;
+    background:var(--dark);
+    color:#fff;
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.hero-button:hover {
+    background:var(--gold);
+    transform:translateY(-3px);
+}
+
+.hero-image {
+    height:410px;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero-image img {
+    height:100%;
+    object-fit:cover;
+    animation:heroZoom 7s ease-in-out infinite alternate;
+}
+
+.hero-controls {
+    position:absolute;
+    bottom:28px;
+    left:9%;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    z-index:5;
+}
+
+.hero-arrow {
+    width:36px;
+    height:36px;
+    border:1px solid rgba(50,45,38,.35);
+    border-radius:50%;
+    background:transparent;
+    color:var(--dark);
+    transition:.3s;
+}
+
+.hero-arrow:hover {
+    background:var(--dark);
+    color:#fff;
+}
+
+.hero-dots {
+    display:flex;
+    gap:7px;
+    margin-left:8px;
+}
+
+.hero-dot {
+    width:7px;
+    height:7px;
+    border:0;
+    border-radius:50%;
+    background:#b7ad9e;
+    transition:.3s;
+}
+
+.hero-dot.active {
+    width:23px;
+    border-radius:10px;
+    background:var(--gold);
+}
+
+@keyframes heroZoom {
+    from { transform:scale(1); }
+    to { transform:scale(1.07); }
+}
+
+@keyframes heroText {
+    from { opacity:0; transform:translateY(22px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+/* OFFER HIGHLIGHT STRIP */
+
+.offer-strip {
+    background:#f8f6f1;
+    padding:19px 5%;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:35px;
+    border-bottom:1px solid #eee9df;
+}
+
+.strip-item {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:9px;
+    letter-spacing:1.5px;
+    color:#71695c;
+    text-transform:uppercase;
+}
+
+.strip-item i { color:var(--gold); }
+
+/* INTRO */
+
+.section-intro {
+    text-align:center;
+    padding:75px 20px 35px;
+}
+
+.eyebrow {
+    font-size:9px;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:13px;
+}
+
+.section-intro h2 {
+    font-family:var(--serif);
+    font-size:clamp(39px,5vw,58px);
+    font-weight:400;
+}
+
+.section-intro p {
+    max-width:460px;
+    margin:12px auto 0;
+    color:#89847c;
+    font-size:11px;
+    line-height:2;
+}
+
+.gold-rule {
+    width:45px;
+    height:1px;
+    background:var(--gold);
+    margin:23px auto 0;
+    animation:ruleMove 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes ruleMove {
+    from { width:25px; }
+    to { width:75px; }
+}
+
+/* PRODUCT FILTERS */
+
+.offer-products {
+    padding:35px 6% 95px;
+}
+
+.filter-row {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:38px;
+}
+
+.filter-btn {
+    padding:11px 21px;
+    border:1px solid #e3ded5;
+    background:#fff;
+    color:#777;
+    font-size:9px;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background:var(--dark);
+    color:#fff;
+    border-color:var(--dark);
+}
+
+.offer-count {
+    text-align:center;
+    font-size:10px;
+    color:#999;
+    margin-bottom:28px;
+}
+
+/* PRODUCT CARDS */
+
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:42px 20px;
+}
+
+.product-card {
+    min-width:0;
+    animation:cardEnter .65s ease both;
+}
+
+.product-card.hidden { display:none; }
+
+@keyframes cardEnter {
+    from { opacity:0; transform:translateY(22px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.product-image {
+    position:relative;
+    aspect-ratio:.82/1;
+    overflow:hidden;
+    background:#f3f0e9;
+}
+
+.product-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.product-card:hover .product-image img {
+    transform:scale(1.07);
+}
+
+.discount-badge {
+    position:absolute;
+    top:13px;
+    left:13px;
+    z-index:2;
+    background:#292929;
+    color:#fff;
+    padding:9px 11px;
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+.wishlist-btn {
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:3;
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.95);
+    color:#555;
+    transition:.3s;
+}
+
+.wishlist-btn:hover,
+.wishlist-btn.active {
+    color:#b66d75;
+}
+
+.product-info {
+    padding:16px 2px 0;
+}
+
+.product-category {
+    color:var(--gold);
+    font-size:8px;
+    letter-spacing:1.7px;
+    text-transform:uppercase;
+    margin-bottom:7px;
+}
+
+.product-info h3 {
+    font-family:var(--serif);
+    font-size:22px;
+    font-weight:500;
+    margin-bottom:8px;
+}
+
+.price-row {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:13px;
+}
+
+.old-price {
+    font-size:11px;
+    color:#999;
+    text-decoration:line-through;
+}
+
+.new-price {
+    font-size:14px;
+    font-weight:600;
+    color:#292929;
+}
+
+.saving-label {
+    font-size:9px;
+    color:#8c7959;
+    margin-bottom:13px;
+}
+
+.product-link {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding-bottom:6px;
+    border-bottom:1px solid #c9bda9;
+    font-size:8px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.product-link i { transition:.3s; }
+
+.product-link:hover {
+    color:var(--gold);
+    border-color:var(--gold);
+}
+
+.product-link:hover i {
+    transform:translateX(4px);
+}
+
+/* MID-PAGE EDITORIAL */
+
+.offer-editorial {
+    margin:0 6% 95px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:390px;
+    background:#f3f0e9;
+    overflow:hidden;
+}
+
+.editorial-image {
+    min-height:390px;
+    overflow:hidden;
+}
+
+.editorial-image img {
+    height:100%;
+    object-fit:cover;
+    transition:transform 1s ease;
+}
+
+.offer-editorial:hover .editorial-image img {
+    transform:scale(1.045);
+}
+
+.editorial-copy {
+    padding:50px 12%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.editorial-copy h2 {
+    font-family:var(--serif);
+    font-size:clamp(36px,4vw,55px);
+    line-height:1;
+    font-weight:400;
+    margin-bottom:18px;
+}
+
+.editorial-copy h2 em { color:var(--gold); }
+
+.editorial-copy p {
+    max-width:360px;
+    font-size:11px;
+    line-height:2;
+    color:#817b72;
+    margin-bottom:24px;
+}
+
+.editorial-link {
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding-bottom:7px;
+    border-bottom:1px solid var(--gold);
+}
+
+/* CLOSING MESSAGE */
+
+.closing-note {
+    text-align:center;
+    padding:0 20px 90px;
+}
+
+.closing-note h2 {
+    font-family:var(--serif);
+    font-size:clamp(36px,4vw,52px);
+    font-weight:400;
+    margin-bottom:13px;
+}
+
+.closing-note p {
+    max-width:480px;
+    margin:auto;
+    color:#89847c;
+    font-size:11px;
+    line-height:2;
+}
+
+/* FOOTER */
+
+.main-footer {
+    background:#252525;
+    color:#fff;
+    padding:65px 7% 25px;
+}
+
+.footer-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:45px;
+}
+
+.footer-logo {
+    font-family:var(--serif);
+    font-size:35px;
+    letter-spacing:4px;
+    margin-bottom:17px;
+}
+
+.footer-about {
+    max-width:290px;
+    color:#aaa;
+    font-size:11px;
+    line-height:2;
+}
+
+.footer-column h3 {
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.footer-column a {
+    display:block;
+    color:#aaa;
+    font-size:11px;
+    margin-bottom:14px;
+    transition:.3s;
+}
+
+.footer-column a:hover { color:var(--gold); }
+
+.footer-bottom {
+    border-top:1px solid #444;
+    padding-top:22px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    color:#999;
+    font-size:10px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px) {
+    .product-grid { grid-template-columns:repeat(3,1fr); }
+    .footer-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:767px) {
+    .main-header { height:65px; }
+
+    .brand-logo {
+        font-size:23px;
+        letter-spacing:3px;
+    }
+
+    .header-icons { gap:13px; }
+    .header-icons button { font-size:15px; }
+
+    .nav-menu {
+        top:65px;
+        height:calc(100vh - 65px);
+        padding:28px;
+    }
+
+    .nav-overlay { top:65px; }
+
+    .offer-hero { min-height:650px; }
+
+    .hero-slide {
+        grid-template-columns:1fr;
+        padding:35px 7% 80px;
+        align-content:center;
+        gap:25px;
+    }
+
+    .hero-copy { padding-right:0; }
+    .hero-copy h1 { font-size:53px; }
+
+    .hero-image { height:250px; }
+
+    .hero-controls {
+        left:7%;
+        bottom:20px;
+    }
+
+    .offer-strip { gap:15px 22px; }
+
+    .section-intro { padding:55px 20px 25px; }
+
+    .offer-products { padding:25px 5% 65px; }
+
+    .filter-row {
+        justify-content:flex-start;
+        gap:8px;
+        margin-bottom:25px;
+    }
+
+    .filter-btn {
+        padding:9px 13px;
+        font-size:8px;
+    }
+
+    .product-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:30px 13px;
+    }
+
+    .product-info h3 { font-size:19px; }
+    .discount-badge { top:8px; left:8px; padding:7px; font-size:8px; }
+
+    .offer-editorial {
+        grid-template-columns:1fr;
+        margin:0 5% 70px;
+    }
+
+    .editorial-image {
+        height:300px;
+        min-height:300px;
+    }
+
+    .editorial-copy { padding:40px 8%; }
+
+    .closing-note { padding-bottom:65px; }
+
+    .footer-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:30px 20px;
+    }
+
+    .footer-grid > div:first-child { grid-column:span 2; }
+
+    .footer-bottom { flex-direction:column; }
+}
+
+@media(max-width:380px) {
+    .brand-logo {
+        font-size:19px;
+        letter-spacing:2px;
+    }
+
+    .header-icons { gap:9px; }
+    .menu-toggle { width:30px; }
+    .hero-copy h1 { font-size:45px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+
+    .reveal {
+        opacity:1;
+        transform:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="main-header">
+    <div class="header-inner">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">ITALASI</a>
+
+        <div class="header-icons">
+            <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+            <button aria-label="Shopping bag"><i class="fa-solid fa-bag-shopping"></i></button>
+        </div>
+    </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav class="nav-menu" id="navMenu">
+    <div class="nav-menu-top"><p>Discover Italasi</p></div>
+
+    <a href="index.html">Home <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="collection.html">Collection <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="rings.html">Rings <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="necklaces.html">Necklaces <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="earrings.html">Earrings <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="bracelets.html">Bracelets <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="shop-by-occasion.html">Shop by Occasion <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="offer.html">Exclusive Offers <i class="fa-solid fa-arrow-right"></i></a>
+
+    <div class="nav-menu-bottom">
+        <p>TIMELESS BEAUTY. DISTINCTIVE YOU.</p>
+    </div>
+</nav>
+
+<!-- HERO SLIDER -->
+
+<section class="offer-hero">
+
+    <div class="hero-slide active">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">THE ITALASI OFFER EDIT</p>
+            <h1>Little Luxuries.<br><em>Lovely Offers.</em></h1>
+            <p>Discover exceptional jewellery designs with special prices, thoughtfully selected for moments worth celebrating.</p>
+            <a href="#offers" class="hero-button">Explore Offers <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://plus.unsplash.com/premium_photo-1740020242524-318435e4be6f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Elegant gold jewellery">
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">A TOUCH OF BRILLIANCE</p>
+            <h1>Celebrate<br><em>Every Detail.</em></h1>
+            <p>From delicate everyday pieces to unforgettable statement designs, find something beautiful at a special price.</p>
+            <a href="#offers" class="hero-button">Discover More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://plus.unsplash.com/premium_photo-1673758910678-e335643d0817?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Elegant gold earrings">
+        </div>
+    </div>
+
+    <div class="hero-slide">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">YOUR FAVOURITE DESIGNS</p>
+            <h1>Beauty Worth<br><em>Discovering.</em></h1>
+            <p>Explore selected ITALASI favourites and enjoy a little something special on your next jewellery purchase.</p>
+            <a href="#offers" class="hero-button">Shop the Edit <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://media.istockphoto.com/id/1180931397/photo/alluring-woman-dressed-in-a-posh-jewelry-set-of-necklace-ring-and-earrings-elegant-evening.webp?a=1&b=1&s=612x612&w=0&k=20&c=9NSEl3X5vUx2kPuw7j5tw4djstdDrkx5QLVIk-L5GMA=" alt="Fine jewellery collection">
+        </div>
+    </div>
+
+    <div class="hero-controls">
+        <button class="hero-arrow" id="heroPrev" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="hero-arrow" id="heroNext" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="hero-dots" id="heroDots">
+            <button class="hero-dot active" aria-label="Slide 1"></button>
+            <button class="hero-dot" aria-label="Slide 2"></button>
+            <button class="hero-dot" aria-label="Slide 3"></button>
+        </div>
+    </div>
+
+</section>
+
+<!-- HIGHLIGHT STRIP -->
+
+<section class="offer-strip">
+    <div class="strip-item"><i class="fa-regular fa-gem"></i> Carefully Curated Designs</div>
+    <div class="strip-item"><i class="fa-solid fa-tag"></i> Special Selected Prices</div>
+    <div class="strip-item"><i class="fa-solid fa-heart"></i> Made to Be Treasured</div>
+</section>
+
+<!-- INTRO -->
+
+<section class="section-intro reveal" id="offers">
+    <p class="eyebrow">A LITTLE SOMETHING SPECIAL</p>
+    <h2>The Offer Collection</h2>
+    <p>Explore selected ITALASI designs with individual offers across our jewellery collections.</p>
+    <div class="gold-rule"></div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="offer-products">
+
+    <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All Offers</button>
+        <button class="filter-btn" data-filter="rings">Rings</button>
+        <button class="filter-btn" data-filter="earrings">Earrings</button>
+        <button class="filter-btn" data-filter="necklaces">Necklaces</button>
+        <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+    </div>
+
+    <p class="offer-count" id="offerCount">Showing 16 selected designs</p>
+
+    <div class="product-grid" id="productGrid">
+
+        <!-- RINGS: SAMPLE PRICES - EDIT BEFORE PUBLISHING -->
+
+        <article class="product-card reveal" data-category="rings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&auto=format&fit=crop&q=85" alt="Celesta solitaire ring">
+                <span class="discount-badge">20% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Celesta to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Solitaire Collection</p>
+                <h3>Celesta</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 32,000</span>
+                    <span class="new-price">₹ 25,600</span>
+                </div>
+                <p class="saving-label">You save ₹ 6,400</p>
+                <a href="product.html?id=celesta" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="rings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700&auto=format&fit=crop&q=85" alt="Pink Aura diamond ring">
+                <span class="discount-badge">15% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Pink Aura to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Diamond Collection</p>
+                <h3>Pink Aura</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 28,500</span>
+                    <span class="new-price">₹ 24,225</span>
+                </div>
+                <p class="saving-label">You save ₹ 4,275</p>
+                <a href="product.html?id=pink-aura" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="rings">
+            <div class="product-image">
+                <img src="https://media.istockphoto.com/id/2198819526/photo/diamond-ring-in-gift-box.webp?a=1&b=1&s=612x612&w=0&k=20&c=a0fMPUNKhZh7c2_EleIWkSrTukgOETHMdwfMIbD1QWs=" alt="Etoile statement ring">
+                <span class="discount-badge">25% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Etoile to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Statement Collection</p>
+                <h3>Étoile</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 36,000</span>
+                    <span class="new-price">₹ 27,000</span>
+                </div>
+                <p class="saving-label">You save ₹ 9,000</p>
+                <a href="product.html?id=etoile" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="rings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1713950920412-97799efdf870?w=700&auto=format&fit=crop&q=85" alt="Essence everyday ring">
+                <span class="discount-badge">10% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Essence to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Everyday Collection</p>
+                <h3>Essence</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 22,000</span>
+                    <span class="new-price">₹ 19,800</span>
+                </div>
+                <p class="saving-label">You save ₹ 2,200</p>
+                <a href="product.html?id=essence" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <!-- EARRINGS: PRICES FROM THE EARRINGS PAGE -->
+
+        <article class="product-card reveal" data-category="earrings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1787520309842-6a8e4b7cdd7f?w=700&auto=format&fit=crop&q=85" alt="Celeste diamond stud earrings">
+                <span class="discount-badge">15% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Celeste Diamond Studs to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Studs</p>
+                <h3>Celeste Diamond Studs</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 18,500</span>
+                    <span class="new-price">₹ 15,725</span>
+                </div>
+                <p class="saving-label">You save ₹ 2,775</p>
+                <a href="product.html?id=celeste-diamond-studs" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="earrings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700&auto=format&fit=crop&q=85" alt="Aurelia gold hoop earrings">
+                <span class="discount-badge">20% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Aurelia Gold Hoops to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Hoops</p>
+                <h3>Aurelia Gold Hoops</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 22,800</span>
+                    <span class="new-price">₹ 18,240</span>
+                </div>
+                <p class="saving-label">You save ₹ 4,560</p>
+                <a href="product.html?id=aurelia-gold-hoops" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="earrings">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700&auto=format&fit=crop&q=85" alt="Serene pearl drop earrings">
+                <span class="discount-badge">10% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Serene Pearl Drops to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Drop Earrings</p>
+                <h3>Serene Pearl Drops</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 26,400</span>
+                    <span class="new-price">₹ 23,760</span>
+                </div>
+                <p class="saving-label">You save ₹ 2,640</p>
+                <a href="product.html?id=serene-pearl-drops" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="earrings">
+            <div class="product-image">
+                <img src="https://media.istockphoto.com/id/1275859113/photo/beautiful-golden-pair-of-earrings-on-white-background-luxury-female-jewelry-indian.jpg?s=612x612&w=0&k=20&c=rnYjKMveyz1EwsPceIMTYPzKxwg-_UzZnxJ-CWbDk2A=" alt="Amara statement earrings">
+                <span class="discount-badge">25% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Amara Statement Earrings to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Statement</p>
+                <h3>Amara Statement Earrings</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 32,500</span>
+                    <span class="new-price">₹ 24,375</span>
+                </div>
+                <p class="saving-label">You save ₹ 8,125</p>
+                <a href="product.html?id=amara-statement-earrings" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <!-- NECKLACES: SAMPLE PRICES - EDIT BEFORE PUBLISHING -->
+
+        <article class="product-card reveal" data-category="necklaces">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=700&auto=format&fit=crop&q=85" alt="The Lumiere pendant necklace">
+                <span class="discount-badge">20% OFF</span>
+                <button class="wishlist-btn" aria-label="Add The Lumiere to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Pendant Collection</p>
+                <h3>The Lumière</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 24,000</span>
+                    <span class="new-price">₹ 19,200</span>
+                </div>
+                <p class="saving-label">You save ₹ 4,800</p>
+                <a href="product.html?id=lumiere" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="necklaces">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1744822220368-c380740bfc7f?w=700&auto=format&fit=crop&q=85" alt="Celestia diamond necklace">
+                <span class="discount-badge">15% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Celestia necklace to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Diamond Collection</p>
+                <h3>Celestia</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 42,000</span>
+                    <span class="new-price">₹ 35,700</span>
+                </div>
+                <p class="saving-label">You save ₹ 6,300</p>
+                <a href="product.html?id=celestia-necklace" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="necklaces">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1716078226076-d6252a9627e2?w=700&auto=format&fit=crop&q=85" alt="The Eclat statement necklace">
+                <span class="discount-badge">25% OFF</span>
+                <button class="wishlist-btn" aria-label="Add The Eclat to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Statement Collection</p>
+                <h3>The Éclat</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 38,000</span>
+                    <span class="new-price">₹ 28,500</span>
+                </div>
+                <p class="saving-label">You save ₹ 9,500</p>
+                <a href="product.html?id=eclat" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="necklaces">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1780566759965-bac4359fd976?w=700&auto=format&fit=crop&q=85" alt="The Serene layered necklace">
+                <span class="discount-badge">10% OFF</span>
+                <button class="wishlist-btn" aria-label="Add The Serene to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Layered Collection</p>
+                <h3>The Serene</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 30,000</span>
+                    <span class="new-price">₹ 27,000</span>
+                </div>
+                <p class="saving-label">You save ₹ 3,000</p>
+                <a href="product.html?id=serene-necklace" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <!-- BRACELETS: PRICES FROM THE BRACELETS PAGE -->
+
+        <article class="product-card reveal" data-category="bracelets">
+            <div class="product-image">
+                <img src="https://media.istockphoto.com/id/1216732277/photo/gold-chain-in-the-hand-a-valuable-gift-from-your-beloved-on-valentines-day-valuable-jewelry.jpg?s=612x612&w=0&k=20&c=kcnd3jknkOj29YvgNgYUbAu2nwMr2xswNbBoNpXxSo4=" alt="Elara chain bracelet">
+                <span class="discount-badge">15% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Elara Chain Bracelet to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Chain Bracelets</p>
+                <h3>Elara Chain Bracelet</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 16,800</span>
+                    <span class="new-price">₹ 14,280</span>
+                </div>
+                <p class="saving-label">You save ₹ 2,520</p>
+                <a href="product.html?id=elara-chain-bracelet" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="bracelets">
+            <div class="product-image">
+                <img src="https://media.istockphoto.com/id/1369846156/photo/close-up-asian-chinese-teenage-girl-wearing-bracelet-with-jewelry.jpg?s=612x612&w=0&k=20&c=_LCdx3UTrPsEFBPi34q6YOgD5d4_mwMEEMLAFJdmO-8=" alt="Celeste diamond line bracelet">
+                <span class="discount-badge">20% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Celeste Diamond Line to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Diamond Bracelets</p>
+                <h3>Celeste Diamond Line</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 38,500</span>
+                    <span class="new-price">₹ 30,800</span>
+                </div>
+                <p class="saving-label">You save ₹ 7,700</p>
+                <a href="product.html?id=celeste-diamond-line" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="bracelets">
+            <div class="product-image">
+                <img src="https://media.istockphoto.com/id/2301498069/photo/gold-twisted-barbed-wire-bangle-bracelet-3d-render.jpg?s=612x612&w=0&k=20&c=3Vwpw7DCGOplaqW9io9JyVuvUposEWRLuaUKhAuYR0M=" alt="Aurelia gold bangle">
+                <span class="discount-badge">10% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Aurelia Gold Bangle to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Bangles</p>
+                <h3>Aurelia Gold Bangle</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 24,900</span>
+                    <span class="new-price">₹ 22,410</span>
+                </div>
+                <p class="saving-label">You save ₹ 2,490</p>
+                <a href="product.html?id=aurelia-gold-bangle" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="product-card reveal" data-category="bracelets">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&auto=format&fit=crop&q=85" alt="Amara sculpted cuff bracelet">
+                <span class="discount-badge">25% OFF</span>
+                <button class="wishlist-btn" aria-label="Add Amara Sculpted Cuff to wishlist"><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <div class="product-info">
+                <p class="product-category">Cuff Bracelets</p>
+                <h3>Amara Sculpted Cuff</h3>
+                <div class="price-row">
+                    <span class="old-price">₹ 29,600</span>
+                    <span class="new-price">₹ 22,200</span>
+                </div>
+                <p class="saving-label">You save ₹ 7,400</p>
+                <a href="product.html?id=amara-sculpted-cuff" class="product-link">View Product <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- EDITORIAL SECTION -->
+
+<section class="offer-editorial reveal">
+    <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=900&auto=format&fit=crop&q=85" alt="Fine jewellery details">
+    </div>
+
+    <div class="editorial-copy">
+        <p class="eyebrow">THE ITALASI EXPERIENCE</p>
+        <h2>Beauty in Every<br><em>Little Detail.</em></h2>
+        <p>Some pieces become part of your story. Discover jewellery that feels personal, meaningful and timeless.</p>
+        <a href="collection.html" class="editorial-link">Explore Collections <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing-note reveal">
+    <p class="eyebrow">A MOMENT TO TREASURE</p>
+    <h2>Find Something Beautiful.</h2>
+    <p>Explore the ITALASI collection and discover a piece that makes every moment feel special.</p>
+    <div class="gold-rule"></div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-logo">ITALASI</div>
+            <p class="footer-about">Jewellery that celebrates individuality, timeless beauty and the art of meaningful design.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE</h3>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="shop-by-occasion.html">Shop by Occasion</a>
+            <a href="offer.html">Exclusive Offers</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>COLLECTIONS</h3>
+            <a href="rings.html">Rings</a>
+            <a href="necklaces.html">Necklaces</a>
+            <a href="earrings.html">Earrings</a>
+            <a href="bracelets.html">Bracelets</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>DISCOVER</h3>
+            <a href="our-story.html">Our Story</a>
+            <a href="craftsmanship.html">Craftsmanship</a>
+            <a href="#">Contact Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 ITALASI. All Rights Reserved.</p>
+        <p>TIMELESS BEAUTY. DISTINCTIVE YOU.</p>
+    </div>
+</footer>
+
+<script>
+/* SLIDE-OUT MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const navOverlay = document.getElementById("navOverlay");
+
+function openMenu() {
+    navMenu.classList.add("active");
+    navOverlay.classList.add("active");
+    document.body.classList.add("menu-open");
+    menuToggle.setAttribute("aria-expanded","true");
+    menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+}
+
+function closeMenu() {
+    navMenu.classList.remove("active");
+    navOverlay.classList.remove("active");
+    document.body.classList.remove("menu-open");
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+}
+
+menuToggle.addEventListener("click", () => {
+    if(navMenu.classList.contains("active")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+navOverlay.addEventListener("click",closeMenu);
+
+document.querySelectorAll(".nav-menu a").forEach(link => {
+    link.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("keydown",event => {
+    if(event.key === "Escape") closeMenu();
+});
+
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".hero-dot");
+let currentSlide = 0;
+let sliderTimer;
+
+function showSlide(index) {
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+}
+
+function startSlider() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(() => {
+        showSlide(currentSlide + 1);
+    },5000);
+}
+
+document.getElementById("heroNext").addEventListener("click",() => {
+    showSlide(currentSlide + 1);
+    startSlider();
+});
+
+document.getElementById("heroPrev").addEventListener("click",() => {
+    showSlide(currentSlide - 1);
+    startSlider();
+});
+
+dots.forEach((dot,index) => {
+    dot.addEventListener("click",() => {
+        showSlide(index);
+        startSlider();
+    });
+});
+
+startSlider();
+
+
+/* CATEGORY FILTERS */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const productCards = document.querySelectorAll(".product-card");
+const offerCount = document.getElementById("offerCount");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click",() => {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        let visibleCount = 0;
+
+        productCards.forEach(card => {
+            const category = card.dataset.category;
+            const show = filter === "all" || category === filter;
+
+            card.classList.toggle("hidden",!show);
+
+            if(show) {
+                visibleCount++;
+                card.style.animation = "none";
+                void card.offsetWidth;
+                card.style.animation = "cardEnter .55s ease both";
+            }
+        });
+
+        offerCount.textContent = "Showing " + visibleCount + " selected designs";
+    });
+});
+
+
+/* WISHLIST HEARTS */
+
+document.querySelectorAll(".wishlist-btn").forEach(button => {
+    button.addEventListener("click",() => {
+        button.classList.toggle("active");
+
+        const icon = button.querySelector("i");
+
+        if(button.classList.contains("active")) {
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+        } else {
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+        }
+    });
+});
+
+
+/* SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+</script>
+
+</body>
+</html>
