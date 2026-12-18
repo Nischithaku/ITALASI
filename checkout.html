@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | ITALASI Fine Jewellery</title>
+<meta name="description" content="Complete your ITALASI jewellery order with a seamless luxury checkout experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #ad8950;
+    --dark-gold: #806239;
+    --cream: #f8f5ef;
+    --ink: #25221e;
+    --muted: #827c72;
+    --line: #e9e2d7;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* INTRO ANIMATION */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #f8f5ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: introExit 1s ease 2.1s forwards;
+}
+
+.intro-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    letter-spacing: 12px;
+    color: var(--dark-gold);
+    animation: logoReveal 1.3s ease both;
+}
+
+.intro-line {
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 15px;
+    animation: lineReveal 1.2s ease .4s forwards;
+}
+
+.intro p {
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeIn 1s ease .7s forwards;
+}
+
+@keyframes logoReveal {
+    from {opacity:0; transform:translateY(20px); letter-spacing:20px;}
+    to {opacity:1; transform:translateY(0); letter-spacing:12px;}
+}
+
+@keyframes lineReveal {
+    to {width:180px;}
+}
+
+@keyframes fadeIn {
+    to {opacity:1;}
+}
+
+@keyframes introExit {
+    to {opacity:0; visibility:hidden; pointer-events:none;}
+}
+
+/* HEADER */
+
+header {
+    height: 86px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    background: white;
+}
+
+.brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 7px;
+    color: var(--dark-gold);
+}
+
+.header-note {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.back-link {
+    font-size: 12px;
+    color: var(--dark-gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+}
+/*Hamburger menu*/
+.nav-overlay {
+        position: fixed;
+        inset: 76px 0 0;
+        background: rgba(0,0,0,.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: .35s;
+        z-index: 1001;
+    }
+
+    .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        width: 340px;
+        max-width: 88%;
+        height: calc(100vh - 76px);
+        background: #fff;
+        padding: 36px 38px;
+        overflow-y: auto;
+        z-index: 1002;
+
+        transform: translateX(-105%);
+        transition: transform .45s cubic-bezier(.77,0,.18,1);
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-menu-top {
+        margin-bottom: 30px;
+    }
+
+    .nav-menu-top p {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-transform: uppercase;
+    }
+
+    .nav-menu a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 17px 0;
+        border-bottom: 1px solid #eee;
+        font-family: var(--serif);
+        font-size: 22px;
+        transition: .3s;
+    }
+
+    .nav-menu a i {
+        font-size: 11px;
+        color: #aaa;
+        transition: .3s;
+    }
+
+    .nav-menu a:hover {
+        color: var(--gold);
+        padding-left: 8px;
+    }
+
+    .nav-menu a:hover i {
+        color: var(--gold);
+    }
+
+    .nav-menu-bottom {
+        margin-top: auto;
+        padding-top: 35px;
+    }
+
+    .nav-menu-bottom p {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #999;
+        line-height: 2;
+    }
+
+
+/* HERO */
+
+.hero {
+    background: var(--cream);
+    padding: 65px 20px 55px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✧";
+    position: absolute;
+    color: #c4a36f;
+    font-size: 65px;
+    opacity: .4;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero::before {
+    left: 13%;
+    top: 25%;
+}
+
+.hero::after {
+    right: 13%;
+    bottom: 15%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0) rotate(0deg);}
+    50% {transform:translateY(-13px) rotate(20deg);}
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 65px);
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 13px;
+    letter-spacing: .5px;
+}
+
+/* PROGRESS */
+
+.progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 10px;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.progress-step.active {
+    color: var(--dark-gold);
+}
+
+.step-circle {
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+}
+
+.active .step-circle {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+}
+
+.progress-line {
+    width: 45px;
+    height: 1px;
+    background: var(--line);
+}
+
+/* MAIN */
+
+.checkout-container {
+    max-width: 1180px;
+    margin: 30px auto 90px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1.3fr .8fr;
+    gap: 65px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.form-section {
+    margin-bottom: 37px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+    color: #655e54;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    border: 1px solid var(--line);
+    padding: 15px;
+    outline: none;
+    font-size: 12px;
+    background: white;
+    transition: .3s;
+    border-radius: 0;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(173,137,80,.08);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.delivery-card {
+    padding: 20px;
+    border: 1px solid var(--gold);
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.delivery-card strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.delivery-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.delivery-price {
+    font-size: 12px;
+    color: var(--dark-gold);
+    white-space: nowrap;
+}
+
+/* SUMMARY */
+
+.summary {
+    background: #faf8f4;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    border: 1px solid var(--line);
+}
+
+.summary-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.product-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 23px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--line);
+    animation: itemReveal .6s ease both;
+}
+
+@keyframes itemReveal {
+    from {opacity:0; transform:translateY(15px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.product-item img {
+    width: 95px;
+    height: 112px;
+    object-fit: cover;
+    background: #eee9e0;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.product-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.product-info strong {
+    font-size: 12px;
+}
+
+.quantity-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.price-row span:first-child {
+    color: var(--muted);
+}
+
+.price-total {
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.price-total span:last-child {
+    color: var(--dark-gold);
+}
+
+.place-order {
+    width: 100%;
+    margin-top: 25px;
+    padding: 18px 12px;
+    background: #29251f;
+    border: 1px solid #29251f;
+    color: white;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.place-order:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.place-order:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.secure-note {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 16px;
+}
+
+.secure-note span {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-cart a {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--dark-gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+.error-message {
+    color: #a13c32;
+    font-size: 12px;
+    margin-top: 12px;
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #29251f;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 7px;
+    font-size: 27px;
+    color: #d3b783;
+}
+
+footer p {
+    font-size: 10px;
+    color: #c4bcb0;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 10px;
+    }
+
+    .summary {
+        position: static;
+        order: 2;
+    }
+
+    .checkout-form {
+        order: 1;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .brand {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .header-note {
+        display: none;
+    }
+
+    .hero {
+        padding: 48px 15px;
+    }
+
+    .hero::before {left: 3%;}
+    .hero::after {right: 3%;}
+
+    .progress {
+        gap: 7px;
+    }
+
+    .progress-step {
+        gap: 5px;
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .progress-line {
+        width: 15px;
+    }
+
+    .checkout-container {
+        padding: 0 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .summary {
+        padding: 22px 17px;
+    }
+
+    .intro-logo {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LUXURY INTRO -->
+
+<div class="intro">
+    <div class="intro-logo">ITALASI</div>
+    <div class="intro-line"></div>
+    <p>THE ART OF FINE JEWELLERY</p>
+</div>
+
+<!-- HEADER -->
+
+<header>
+    <a href="index.html" class="brand">ITALASI</a>
+    <div class="header-note">A timeless expression of you</div>
+    <a href="product.html" class="back-link">Continue Shopping</a>
+</header>
+<nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+
+    <div class="nav-menu-top">
+        <p>Discover Italasi</p>
+    </div>
+
+    <a href="index.html">
+        Home
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="collection.html">
+        Collections
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="rings.html">
+        Rings
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="necklaces.html">
+        Necklaces
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="earrings.html">
+        Earrings
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="bracelets.html">
+        Bracelets
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="ShopbyOccassion.html">
+        Shop by Occassion
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="our-story.html">
+        Our Story
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    <a href="Offer.html">
+        Our Offer
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="#journal">
+        The Journal
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <a href="contact.html">
+        Contact
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <div class="nav-menu-bottom">
+        <p>THE ART OF FINE JEWELLERY</p>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+    <p class="eyebrow">A little closer to forever</p>
+    <h1>Complete Your <span>Purchase</span></h1>
+    <p class="hero-description">
+        Your chosen elegance, beautifully prepared for you.
+    </p>
+</section>
+
+<!-- PROGRESS -->
+
+<div class="progress">
+    <div class="progress-step">
+        <div class="step-circle">1</div>
+        Bag
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step active">
+        <div class="step-circle">2</div>
+        Checkout
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+        <div class="step-circle">3</div>
+        Confirmation
+    </div>
+</div>
+
+<!-- CHECKOUT -->
+
+<main class="checkout-container">
+
+    <form class="checkout-form" id="checkoutForm">
+
+        <section class="form-section">
+            <h2 class="section-title">Your Details</h2>
+            <p class="section-subtitle">
+                Let us know where to reach you.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="firstName">First Name *</label>
+                    <input id="firstName" name="firstName" required
+                           autocomplete="given-name" placeholder="First name">
+                </div>
+
+                <div class="field">
+                    <label for="lastName">Last Name *</label>
+                    <input id="lastName" name="lastName" required
+                           autocomplete="family-name" placeholder="Last name">
+                </div>
+
+                <div class="field full">
+                    <label for="email">Email Address *</label>
+                    <input id="email" name="email" type="email" required
+                           autocomplete="email" placeholder="your@email.com">
+                </div>
+
+                <div class="field full">
+                    <label for="phone">Mobile Number *</label>
+                    <input id="phone" name="phone" type="tel" required
+                           autocomplete="tel" pattern="[0-9+\-\s]{10,15}"
+                           placeholder="Enter mobile number">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title">Delivery Address</h2>
+            <p class="section-subtitle">
+                Where should we deliver your ITALASI treasure?
+            </p>
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="address">Street Address *</label>
+                    <textarea id="address" name="address" required
+                    autocomplete="street-address"
+                    placeholder="House number, street, area"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="city">City *</label>
+                    <input id="city" name="city" required
+                           autocomplete="address-level2" placeholder="City">
+                </div>
+
+                <div class="field">
+                    <label for="state">State *</label>
+                    <input id="state" name="state" required
+                           autocomplete="address-level1" placeholder="State">
+                </div>
+
+                <div class="field">
+                    <label for="pincode">PIN Code *</label>
+                    <input id="pincode" name="pincode" required
+                           autocomplete="postal-code" pattern="[0-9]{6}"
+                           maxlength="6" placeholder="6-digit PIN code">
+                </div>
+
+                <div class="field">
+                    <label for="country">Country</label>
+                    <input id="country" name="country" value="India" readonly>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title">Delivery Preference</h2>
+            <p class="section-subtitle">
+                Every ITALASI piece deserves a special arrival.
+            </p>
+
+            <div class="delivery-card">
+                <div>
+                    <strong>Standard Delivery</strong>
+                    <p>Complimentary delivery</p>
+                </div>
+                <div class="delivery-price">FREE</div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-title">Payment Method</h2>
+            <p class="section-subtitle">
+                Choose how you would like to pay.
+            </p>
+
+            <div class="field">
+                <label for="payment">Payment Option *</label>
+                <select id="payment" name="payment" required>
+                    <option value="">Select payment method</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="UPI">UPI (Payment integration required)</option>
+                    <option value="Card">Credit / Debit Card (Payment integration required)</option>
+                </select>
+            </div>
+        </section>
+
+        <p class="error-message" id="formError"></p>
+
+        <button class="place-order" type="submit" id="placeOrder">
+            Place Your Order &nbsp; →
+        </button>
+
+    </form>
+
+    <!-- ORDER SUMMARY -->
+
+    <aside class="summary">
+
+        <h2 class="summary-heading">Your Selection</h2>
+
+        <div id="cartItems"></div>
+
+        <div id="summaryTotals" style="display:none;">
+
+            <div class="price-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+
+            <div class="price-row">
+                <span>Delivery</span>
+                <span>FREE</span>
+            </div>
+
+            <div class="price-row price-total">
+                <span>Total Amount</span>
+                <span id="total">₹0</span>
+            </div>
+
+            <p class="secure-note">
+                <span>✧</span> Crafted with care. Delivered with love.
+            </p>
+
+        </div>
+
+    </aside>
+
+</main>
+
+<footer>
+    <div class="footer-logo">ITALASI</div>
+    <p>TIMELESS BEAUTY. ETERNAL ELEGANCE.</p>
+    <p>© 2026 ITALASI. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+const CART_KEY = "italasiCart";
+const ORDER_KEY = "italasiLastOrder";
+
+let cart = [];
+
+function getCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function formatPrice(value) {
+    return "₹" + Number(value).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function getPrice(item) {
+    const price = Number(
+        String(item.price || 0).replace(/[₹,\s]/g, "")
+    );
+    return Number.isFinite(price) ? price : 0;
+}
+
+function renderCart() {
+    cart = getCart();
+
+    const container = document.getElementById("cartItems");
+    const totals = document.getElementById("summaryTotals");
+
+    if (!cart.length) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <p>Your shopping bag is waiting for something beautiful.</p>
+                <a href="collection.html">Explore Collections →</a>
+            </div>
+        `;
+        totals.style.display = "none";
+        document.getElementById("placeOrder").disabled = true;
+        return;
+    }
+
+    document.getElementById("placeOrder").disabled = false;
+
+    let subtotal = 0;
+
+    container.innerHTML = cart.map((item, index) => {
+        const price = getPrice(item);
+        const quantity = Math.max(1, Number(item.quantity) || 1);
+        subtotal += price * quantity;
+
+        const image = item.image || "";
+
+        return `
+            <div class="product-item" style="animation-delay:${index * 0.12}s">
+                <img src="${escapeHTML(image)}"
+                     alt="${escapeHTML(item.name || "ITALASI jewellery")}"
+                     onerror="this.style.opacity='.2'">
+
+                <div class="product-info">
+                    <h4>${escapeHTML(item.name || "ITALASI Jewellery")}</h4>
+                    <p>${escapeHTML(item.category || "Fine Jewellery")}</p>
+                    <strong>${formatPrice(price)}</strong>
+                    <div class="quantity-label">Quantity: ${quantity}</div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("subtotal").textContent = formatPrice(subtotal);
+    document.getElementById("total").textContent = formatPrice(subtotal);
+
+    totals.style.display = "block";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    cart = getCart();
+
+    const error = document.getElementById("formError");
+    const button = document.getElementById("placeOrder");
+
+    error.style.display = "none";
+
+    if (!cart.length) {
+        error.textContent = "Your shopping bag is empty.";
+        error.style.display = "block";
+        return;
+    }
+
+    if (!this.reportValidity()) return;
+
+    const formData = new FormData(this);
+    const subtotal = cart.reduce((sum, item) => {
+        return sum + getPrice(item) * Math.max(1, Number(item.quantity) || 1);
+    }, 0);
+
+    const orderId = "ITA" + Date.now().toString().slice(-9);
+
+    const order = {
+        orderId: orderId,
+        date: new Date().toISOString(),
+        customer: {
+            firstName: formData.get("firstName"),
+            lastName: formData.get("lastName"),
+            email: formData.get("email"),
+            phone: formData.get("phone")
+        },
+        address: {
+            street: formData.get("address"),
+            city: formData.get("city"),
+            state: formData.get("state"),
+            pincode: formData.get("pincode"),
+            country: formData.get("country")
+        },
+        payment: formData.get("payment"),
+        items: cart,
+        subtotal: subtotal,
+        shipping: 0,
+        total: subtotal
+    };
+
+    try {
+        localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+    } catch (storageError) {
+        error.textContent = "Unable to save your order. Please try again.";
+        error.style.display = "block";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Preparing Your Order...";
+
+    localStorage.removeItem(CART_KEY);
+
+    // Move to the confirmation page.
+    window.location.href = "order-confirmation.html";
+});
+
+renderCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Confirmation | ITALASI Fine Jewellery</title>
+<meta name="description" content="Your ITALASI jewellery order confirmation.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #b18b53;
+    --gold-dark: #806139;
+    --cream: #f8f5ef;
+    --ink: #29251f;
+    --muted: #888176;
+    --line: #e9e2d7;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* INTRO SCREEN */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: introOut 1s ease 2s forwards;
+}
+
+.intro-logo {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-dark);
+    font-size: 48px;
+    letter-spacing: 12px;
+    animation: logoIn 1.3s ease both;
+}
+
+.intro-line {
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    margin-top: 15px;
+    animation: lineIn 1s ease .5s forwards;
+}
+
+.intro p {
+    margin-top: 17px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeIn 1s ease .8s forwards;
+}
+
+@keyframes logoIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineIn {
+    to { width: 170px; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes introOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* FLOATING PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    top: -20px;
+    color: var(--gold);
+    opacity: 0;
+    animation: sparkleFall linear infinite;
+}
+
+@keyframes sparkleFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .65; }
+    85% { opacity: .5; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+    background: white;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 7px;
+    color: var(--gold-dark);
+}
+
+.header-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.header-link {
+    font-size: 11px;
+    color: var(--gold-dark);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+/* HERO */
+
+.confirmation-hero {
+    position: relative;
+    background: var(--cream);
+    padding: 75px 20px 80px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-decoration {
+    position: absolute;
+    font-size: 100px;
+    color: #c8ad80;
+    opacity: .22;
+    font-family: serif;
+}
+
+.decoration-left {
+    left: 9%;
+    top: 35px;
+    animation: rotateSlow 12s linear infinite;
+}
+
+.decoration-right {
+    right: 9%;
+    bottom: 20px;
+    animation: rotateSlow 12s linear infinite reverse;
+}
+
+@keyframes rotateSlow {
+    to { transform: rotate(360deg); }
+}
+
+/* GOLDEN SEAL */
+
+.success-seal {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 28px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(255,255,255,.5);
+    animation: sealReveal 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.success-seal::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed var(--gold);
+    border-radius: 50%;
+    animation: rotateSlow 18s linear infinite;
+}
+
+.success-seal svg {
+    width: 42px;
+    height: 42px;
+    stroke: var(--gold-dark);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes sealReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.3) rotate(-35deg);
+    }
+    75% {
+        transform: scale(1.12) rotate(8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.eyebrow {
+    color: var(--gold-dark);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.confirmation-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(43px, 6vw, 69px);
+    font-weight: 500;
+    line-height: 1.05;
+    animation: textReveal .9s ease .3s both;
+}
+
+.confirmation-hero h1 span {
+    color: var(--gold-dark);
+    font-style: italic;
+}
+
+.hero-message {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 19px;
+    animation: textReveal 1s ease .5s both;
+}
+
+@keyframes textReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ORDER ID */
+
+.order-number {
+    display: inline-block;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 17px 35px;
+    margin-top: 30px;
+    animation: textReveal 1s ease .7s both;
+}
+
+.order-number small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.order-number strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--gold-dark);
+}
+
+/* MAIN CONTENT */
+
+.main-container {
+    max-width: 1080px;
+    margin: 75px auto 90px;
+    padding: 0 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+    border: 1px solid var(--line);
+    display: flex;
+    gap: 30px;
+    padding: 27px;
+    background: white;
+    margin-bottom: 55px;
+    animation: cardReveal .8s ease both;
+}
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.product-image {
+    width: 190px;
+    height: 205px;
+    object-fit: cover;
+    background: var(--cream);
+}
+
+.product-details {
+    flex: 1;
+    align-self: center;
+}
+
+.product-category {
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.product-meta {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.product-price {
+    color: var(--gold-dark);
+    font-size: 16px;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+.product-total {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* ORDER DETAILS */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.detail-box {
+    border: 1px solid var(--line);
+    padding: 28px;
+    background: #fff;
+}
+
+.detail-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--gold-dark);
+}
+
+.detail-box p {
+    font-size: 11px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.detail-box strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.total-row:last-child {
+    border: none;
+}
+
+.total-row span:first-child {
+    color: var(--muted);
+}
+
+.total-row.grand-total {
+    font-size: 15px;
+    font-weight: 600;
+    padding-top: 19px;
+}
+
+.total-row.grand-total span:last-child {
+    color: var(--gold-dark);
+}
+
+/* JOURNEY */
+
+.journey {
+    background: var(--cream);
+    padding: 45px 30px;
+    margin-bottom: 55px;
+}
+
+.journey h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 38px;
+}
+
+.journey-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.journey-step {
+    position: relative;
+}
+
+.journey-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 15px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold-dark);
+    font-size: 20px;
+    animation: iconPulse 3s ease-in-out infinite;
+}
+
+.journey-step:nth-child(2) .journey-icon {
+    animation-delay: .5s;
+}
+
+.journey-step:nth-child(3) .journey-icon {
+    animation-delay: 1s;
+}
+
+@keyframes iconPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(177,139,83,0); }
+    50% { box-shadow: 0 0 0 8px rgba(177,139,83,.10); }
+}
+
+.journey-step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.journey-step p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 17px 32px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.action-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.action-btn.secondary {
+    background: white;
+    color: var(--ink);
+}
+
+.action-btn.secondary:hover {
+    background: var(--cream);
+    border-color: var(--gold);
+}
+
+/* CLOSING MESSAGE */
+
+.closing-message {
+    text-align: center;
+    padding: 65px 20px 15px;
+}
+
+.closing-symbol {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.closing-message h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.closing-message p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #29251f;
+    color: white;
+    text-align: center;
+    padding: 43px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    letter-spacing: 7px;
+    color: #d4b783;
+}
+
+footer p {
+    color: #c8c0b5;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 13px;
+}
+
+/* EMPTY ORDER */
+
+.empty-order {
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.empty-order h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.empty-order p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+    header {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .header-caption {
+        display: none;
+    }
+
+    .confirmation-hero {
+        padding: 65px 18px;
+    }
+
+    .hero-decoration {
+        font-size: 60px;
+    }
+
+    .main-container {
+        padding: 0 17px;
+        margin-top: 50px;
+    }
+
+    .product-card {
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .product-image {
+        width: 115px;
+        height: 145px;
+    }
+
+    .product-name {
+        font-size: 23px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journey {
+        padding: 35px 15px;
+    }
+
+    .journey-steps {
+        gap: 8px;
+    }
+
+    .journey-step h4 {
+        font-size: 16px;
+    }
+
+    .journey-step p {
+        font-size: 9px;
+    }
+
+    .journey-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+@media(max-width:380px) {
+    .product-card {
+        flex-direction: column;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 210px;
+    }
+
+    .journey-steps {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div class="intro">
+    <div class="intro-logo">ITALASI</div>
+    <div class="intro-line"></div>
+    <p>EVERY PIECE TELLS A STORY</p>
+</div>
+
+<!-- PARTICLES -->
+
+<div class="particles" id="particles"></div>
+
+<!-- HEADER -->
+
+<header>
+    <a href="index.html" class="logo">ITALASI</a>
+    <div class="header-caption">Thank you for choosing us</div>
+    <a href="index.html" class="header-link">Home</a>
+</header>
+
+<!-- CONFIRMATION HERO -->
+
+<section class="confirmation-hero">
+
+    <div class="hero-decoration decoration-left">✧</div>
+    <div class="hero-decoration decoration-right">✧</div>
+
+    <div class="success-seal">
+        <svg viewBox="0 0 48 48">
+            <path d="M12 24 L21 33 L37 15"></path>
+        </svg>
+    </div>
+
+    <p class="eyebrow">A beautiful choice deserves a beautiful moment</p>
+
+    <h1>Your Order Is <span>Confirmed!</span></h1>
+
+    <p class="hero-message">
+        Thank you for making ITALASI a part of your story.<br>
+        Your chosen treasure is one step closer to you.
+    </p>
+
+    <div class="order-number">
+        <small>YOUR ORDER NUMBER</small>
+        <strong id="orderId">Loading...</strong>
+    </div>
+
+</section>
+
+<!-- MAIN -->
+
+<main class="main-container" id="orderContent">
+
+    <!-- PRODUCT -->
+
+    <section>
+        <h2 class="section-heading">Your Chosen Treasure</h2>
+        <p class="section-description">
+            A closer look at the jewellery you have selected.
+        </p>
+
+        <div id="productList"></div>
+    </section>
+
+    <!-- DETAILS -->
+
+    <section>
+        <h2 class="section-heading">Order Details</h2>
+        <p class="section-description">
+            Here is a summary of your purchase.
+        </p>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+                <h3>Delivery Information</h3>
+                <p id="deliveryDetails"></p>
+            </div>
+
+            <div class="detail-box">
+                <h3>Payment & Summary</h3>
+                <div id="paymentDetails"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JOURNEY -->
+
+    <section class="journey">
+
+        <h2>The Journey of Your Treasure</h2>
+
+        <div class="journey-steps">
+
+            <div class="journey-step">
+                <div class="journey-icon">✓</div>
+                <h4>Order Received</h4>
+                <p>Your order details have been recorded.</p>
+            </div>
+
+            <div class="journey-step">
+                <div class="journey-icon">✧</div>
+                <h4>Careful Preparation</h4>
+                <p>Your jewellery will be prepared with care.</p>
+            </div>
+
+            <div class="journey-step">
+                <div class="journey-icon">♡</div>
+                <h4>On Its Way</h4>
+                <p>We look forward to delivering your treasure.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BUTTONS -->
+
+    <div class="action-buttons">
+
+        <a href="index.html" class="action-btn">
+            Continue Shopping →
+        </a>
+
+        <button class="action-btn secondary" onclick="window.print()">
+            Print Order Details
+        </button>
+
+    </div>
+
+    <!-- CLOSING -->
+
+    <section class="closing-message">
+        <div class="closing-symbol">✧</div>
+        <h2>Elegance, Made Personal.</h2>
+        <p>
+            Thank you for choosing ITALASI.<br>
+            We hope your new treasure brings you endless joy.
+        </p>
+    </section>
+
+</main>
+
+<!-- EMPTY ORDER MESSAGE -->
+
+<div class="empty-order" id="emptyOrder" style="display:none;">
+    <h1>No Order Details Found</h1>
+    <p>
+        We couldn't find a recent order on this device.
+        Please complete checkout before viewing your confirmation.
+    </p>
+    <br>
+    <a href="product.html" class="action-btn">Explore Jewellery</a>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-logo">ITALASI</div>
+    <p>TIMELESS BEAUTY. ETERNAL ELEGANCE.</p>
+    <p>© 2026 ITALASI. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+const ORDER_KEY = "italasiLastOrder";
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatPrice(value) {
+    const amount = Number(value) || 0;
+
+    return "₹" + amount.toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function getPrice(item) {
+    const price = Number(
+        String(item.price || 0).replace(/[₹,\s]/g, "")
+    );
+
+    return Number.isFinite(price) ? price : 0;
+}
+
+function createParticles() {
+    const container = document.getElementById("particles");
+
+    for (let i = 0; i < 22; i++) {
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+        particle.textContent = i % 2 === 0 ? "✧" : "·";
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration =
+            (5 + Math.random() * 7) + "s";
+
+        particle.style.animationDelay =
+            (Math.random() * 8) + "s";
+
+        particle.style.fontSize =
+            (10 + Math.random() * 13) + "px";
+
+        container.appendChild(particle);
+    }
+}
+
+function loadOrder() {
+    let order;
+
+    try {
+        order = JSON.parse(
+            localStorage.getItem(ORDER_KEY) || "null"
+        );
+    } catch (error) {
+        order = null;
+    }
+
+    if (
+        !order ||
+        !Array.isArray(order.items) ||
+        order.items.length === 0
+    ) {
+        document.getElementById("orderContent").style.display = "none";
+        document.querySelector(".confirmation-hero").style.display = "none";
+        document.getElementById("emptyOrder").style.display = "block";
+        return;
+    }
+
+    document.getElementById("orderId").textContent =
+        order.orderId || "ITALASI ORDER";
+
+    renderProducts(order);
+    renderDelivery(order);
+    renderPayment(order);
+}
+
+function renderProducts(order) {
+    const container = document.getElementById("productList");
+
+    container.innerHTML = order.items.map(item => {
+
+        const quantity = Math.max(
+            1,
+            Number(item.quantity) || 1
+        );
+
+        const price = getPrice(item);
+        const image = escapeHTML(item.image || "");
+
+        return `
+            <div class="product-card">
+
+                <img
+                    src="${image}"
+                    alt="${escapeHTML(item.name || "ITALASI jewellery")}"
+                    class="product-image"
+                >
+
+                <div class="product-details">
+
+                    <p class="product-category">
+                        ${escapeHTML(item.category || "Fine Jewellery")}
+                    </p>
+
+                    <h3 class="product-name">
+                        ${escapeHTML(item.name || "ITALASI Jewellery")}
+                    </h3>
+
+                    <p class="product-meta">
+                        Quantity: ${quantity}<br>
+                        Product ID: ${escapeHTML(item.id || "N/A")}
+                    </p>
+
+                    <div class="product-price">
+                        ${formatPrice(price)}
+                    </div>
+
+                    <p class="product-total">
+                        Item total: ${formatPrice(price * quantity)}
+                    </p>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+function renderDelivery(order) {
+    const customer = order.customer || {};
+    const address = order.address || {};
+
+    document.getElementById("deliveryDetails").innerHTML = `
+        <strong>
+            ${escapeHTML(customer.firstName || "")}
+            ${escapeHTML(customer.lastName || "")}
+        </strong><br>
+
+        ${escapeHTML(customer.phone || "")}<br>
+        ${escapeHTML(customer.email || "")}<br><br>
+
+        <strong>Delivery Address</strong><br>
+
+        ${escapeHTML(address.street || "")}<br>
+        ${escapeHTML(address.city || "")},
+        ${escapeHTML(address.state || "")}<br>
+        ${escapeHTML(address.pincode || "")}<br>
+        ${escapeHTML(address.country || "India")}
+    `;
+}
+
+function renderPayment(order) {
+    const subtotal = Number(order.subtotal) || 0;
+    const shipping = Number(order.shipping) || 0;
+    const total = Number(order.total) || subtotal + shipping;
+
+    const date = order.date
+        ? new Date(order.date).toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        })
+        : "Not available";
+
+    document.getElementById("paymentDetails").innerHTML = `
+        <div class="total-row">
+            <span>Order Date</span>
+            <span>${escapeHTML(date)}</span>
+        </div>
+
+        <div class="total-row">
+            <span>Payment Method</span>
+            <span>${escapeHTML(order.payment || "Not specified")}</span>
+        </div>
+
+        <div class="total-row">
+            <span>Subtotal</span>
+            <span>${formatPrice(subtotal)}</span>
+        </div>
+
+        <div class="total-row">
+            <span>Delivery</span>
+            <span>${shipping === 0 ? "FREE" : formatPrice(shipping)}</span>
+        </div>
+
+        <div class="total-row grand-total">
+            <span>Total Amount</span>
+            <span>${formatPrice(total)}</span>
+        </div>
+    `;
+}
+
+createParticles();
+loadOrder();
+</script>
+
+</body>
+</html>

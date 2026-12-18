@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign In | ITALASI Fine Jewellery</title>
+
+<meta name="description" content="Sign in to your ITALASI account and discover timeless fine jewellery.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --gold: #b69a65;
+    --dark: #29251f;
+    --muted: #898176;
+    --ivory: #faf8f4;
+    --border: #e8e1d5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid #eee8dd;
+    position: relative;
+    z-index: 20;
+}
+
+.menu-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    width: 35px;
+    color: var(--dark);
+    font-size: 21px;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: 7px;
+    color: var(--dark);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.header-right a:hover {
+    color: var(--gold);
+}
+
+.back-link {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+/* SLIDE MENU */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    z-index: 29;
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 340px;
+    max-width: 85%;
+    height: 100vh;
+    background: #fff;
+    z-index: 30;
+    padding: 35px 35px;
+    transform: translateX(-100%);
+    transition: .5s cubic-bezier(.77,0,.18,1);
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    letter-spacing: 5px;
+}
+
+.close-menu {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.menu-caption {
+    margin: 35px 0 20px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-links a {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0ece5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    transition: .3s;
+}
+
+.menu-links a:hover {
+    color: var(--gold);
+    padding-left: 9px;
+}
+
+.menu-footer {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* MAIN SIGN IN */
+
+.signin-section {
+    min-height: calc(100vh - 85px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 55px 8%;
+    align-items: center;
+    gap: 8%;
+    overflow: hidden;
+}
+
+/* LEFT EDITORIAL PANEL */
+
+.editorial {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+    background:
+    linear-gradient(rgba(35,30,24,.34), rgba(35,30,24,.42)),
+    url('https://media.istockphoto.com/id/2116530221/photo/photo-of-attractive-pretty-business-lady-in-formalwear-isolated-white-background-stock-photo.jpg?s=612x612&w=0&k=20&c=6xrFYpZhBYgVWSRUJ705qhtHjgCCTYnEKF6a-xe-wz8=')
+    center/cover no-repeat;
+    color: white;
+    animation: revealLeft 1s ease both;
+}
+
+.editorial::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(255,255,255,.5);
+    pointer-events: none;
+}
+
+.editorial-content {
+    position: relative;
+    z-index: 1;
+}
+
+.editorial-small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #e7d3aa;
+}
+
+.editorial h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 75px);
+    line-height: .98;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.editorial p {
+    max-width: 350px;
+    font-size: 12px;
+    line-height: 2;
+    color: rgba(255,255,255,.85);
+}
+
+.editorial-line {
+    width: 50px;
+    height: 1px;
+    background: #d7bb83;
+    margin: 30px 0;
+}
+
+/* FORM */
+
+.form-area {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    animation: revealRight 1s ease both;
+}
+
+.form-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.form-area h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 51px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.input-group {
+    margin-bottom: 23px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px 42px 15px 14px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(182,154,101,.08);
+}
+
+.input-wrapper input::placeholder {
+    color: #b6b0a7;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #938a7d;
+    font-size: 13px;
+}
+
+/* OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 28px;
+    font-size: 11px;
+    color: var(--muted);
+    gap: 10px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember input {
+    accent-color: var(--gold);
+}
+
+.forgot-link {
+    color: #a18451;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+
+.signin-button {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid var(--dark);
+    background: var(--dark);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.signin-button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.signup-text {
+    margin-top: 27px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.signup-text a {
+    color: var(--gold);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+.secure-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+    color: #9a9285;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    border-top: 1px solid #eee8dd;
+    color: #9b9387;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes revealLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes revealRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .signin-section {
+        grid-template-columns: 1fr;
+        padding: 40px 7%;
+        gap: 50px;
+    }
+
+    .editorial {
+        min-height: 350px;
+    }
+
+    .form-area {
+        padding-bottom: 20px;
+    }
+}
+
+@media(max-width: 600px) {
+    .header {
+        height: 72px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+        letter-spacing: 5px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .back-link {
+        font-size: 9px;
+    }
+
+    .signin-section {
+        padding: 25px 6%;
+    }
+
+    .editorial {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .editorial h1 {
+        font-size: 48px;
+    }
+
+    .form-area h2 {
+        font-size: 43px;
+    }
+
+    .form-options {
+        font-size: 10px;
+    }
+}
+
+@media(max-width: 380px) {
+    .back-link {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <button class="menu-button" id="menuButton" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a href="index.html" class="logo">ITALASI</a>
+
+    <div class="header-right">
+        <a href="index.html" class="back-link">BACK TO HOME</a>
+    </div>
+
+</header>
+
+<!-- SLIDE OUT MENU -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu">
+
+    <div class="menu-top">
+        <div class="menu-logo">ITALASI</div>
+        <button class="close-menu" id="closeMenu" aria-label="Close menu">
+            &times;
+        </button>
+    </div>
+
+    <div class="menu-caption">DISCOVER ITALASI</div>
+
+    <nav class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html">All Collections</a>
+        <a href="rings.html">Rings</a>
+        <a href="necklaces.html">Necklaces</a>
+        <a href="earrings.html">Earrings</a>
+        <a href="bracelets.html">Bracelets</a>
+        <a href="ShopbyOccassion.html">Shop by Occasion</a>
+        <a href="Offer.html">Special Offers</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="order.html">My Orders</a>
+    </nav>
+
+    <div class="menu-footer">THE ART OF FINE JEWELLERY</div>
+
+</aside>
+
+<!-- SIGN IN CONTENT -->
+
+<main class="signin-section">
+
+    <section class="editorial">
+
+        <div class="editorial-content">
+
+            <div class="editorial-small">
+                THE ITALASI EXPERIENCE
+            </div>
+
+            <h1>
+                Your Story.<br>
+                Your Elegance.
+            </h1>
+
+            <div class="editorial-line"></div>
+
+            <p>
+                Welcome to the world of ITALASI.
+                A place where timeless elegance meets
+                the beauty of your individuality.
+                Your journey with us begins here.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="form-area">
+
+        <div class="form-eyebrow">WELCOME BACK</div>
+
+        <h2>Sign In</h2>
+
+        <p class="form-description">
+            Sign in to access your account, discover your
+            favourites and stay connected with ITALASI.
+        </p>
+
+        <form id="signinForm">
+
+            <div class="input-group">
+                <label for="email">EMAIL ADDRESS</label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
+            </div>
+
+            <div class="input-group">
+
+                <label for="password">PASSWORD</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                        minlength="6">
+
+                    <i class="fa-regular fa-eye password-toggle"
+                       id="togglePassword"
+                       aria-label="Show password"
+                       role="button"
+                       tabindex="0"></i>
+
+                </div>
+
+            </div>
+
+            <div class="form-options">
+
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+
+                <a href="forgot-password.html" class="forgot-link">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="signin-button">
+                SIGN IN <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="signup-text">
+            New to ITALASI?
+            <a href="signup.html">Create an Account</a>
+        </div>
+
+        <div class="secure-note">
+            <i class="fa-solid fa-lock"></i>
+            YOUR ACCOUNT DETAILS ARE IMPORTANT TO US
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 ITALASI · THE ART OF FINE JEWELLERY
+</footer>
+
+<script>
+
+/* MENU */
+
+const menuButton = document.getElementById("menuButton");
+const closeMenu = document.getElementById("closeMenu");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+function openMenu() {
+    sideMenu.classList.add("active");
+    menuOverlay.classList.add("active");
+}
+
+function hideMenu() {
+    sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
+}
+
+menuButton.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", hideMenu);
+menuOverlay.addEventListener("click", hideMenu);
+
+/* PASSWORD VISIBILITY */
+
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+function changePasswordVisibility() {
+
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+
+    togglePassword.classList.toggle("fa-eye", !isPassword);
+    togglePassword.classList.toggle("fa-eye-slash", isPassword);
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+    );
+}
+
+togglePassword.addEventListener("click", changePasswordVisibility);
+
+togglePassword.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        changePasswordVisibility();
+    }
+});
+
+/* SIGN IN FORM */
+
+document.getElementById("signinForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        alert("Please enter your email address and password.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    /*
+       Authentication is not connected yet.
+       This form currently validates input only.
+    */
+
+    alert("Your sign-in form is ready. Connect an authentication system to sign in securely.");
+
+});
+
+</script>
+<script src="auth-demo.js"></script>
+
+</body>
+</html>

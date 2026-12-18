@@ -551,6 +551,23 @@ button { font:inherit; cursor:pointer; }
     font-size:10px;
     letter-spacing:1px;
 }
+.checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    background: #29251f;
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.checkout-btn:hover {
+    background: #ad8950;
+}
 
 @media(max-width:850px) {
     .product-layout {
@@ -667,6 +684,9 @@ button { font:inherit; cursor:pointer; }
     <div class="cart-actions">
         <button id="continueShopping">Continue Shopping</button>
     </div>
+    <a href="checkout.html" class="checkout-btn">
+    PROCEED TO CHECKOUT →
+</a>
 </aside>
 
 <script>

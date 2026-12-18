@@ -382,6 +382,132 @@
         z-index: 2;
     }
 
+/* =================================
+   ITALASI THREE IMAGE HERO SLIDER
+================================= */
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hero-slider .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.08);
+    transition:
+        opacity 1.2s ease,
+        transform 6s ease,
+        visibility 1.2s ease;
+    animation: none !important;
+}
+
+.hero-slider .hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Keep overlay and text above images */
+
+.hero-section .hero-overlay {
+    z-index: 1;
+}
+
+.hero-section .hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Slider arrows */
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 5;
+    transition: .3s;
+}
+
+.hero-arrow:hover {
+    background: #b69a65;
+    border-color: #b69a65;
+}
+
+.hero-prev {
+    left: 25px;
+}
+
+.hero-next {
+    right: 25px;
+}
+
+/* Slider dots */
+
+.hero-dots {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 5;
+}
+
+.hero-dot {
+    width: 25px;
+    height: 3px;
+    border: none;
+    background: rgba(255,255,255,.5);
+    cursor: pointer;
+    transition: .4s;
+}
+
+.hero-dot.active {
+    width: 45px;
+    background: #d4b77f;
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .hero-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .hero-prev {
+        left: 10px;
+    }
+
+    .hero-next {
+        right: 10px;
+    }
+
+    .hero-dots {
+        bottom: 20px;
+    }
+}
+
+
     /* =====================================
        05. BRAND HIGHLIGHT MARQUEE
     ===================================== */
@@ -1334,6 +1460,93 @@
         }
     }
 
+/* =================================
+   ITALASI ACCOUNT OPTIONS
+================================= */
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-right: 5px;
+}
+
+.account-link {
+    text-decoration: none;
+    color: #29251f;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+    white-space: nowrap;
+}
+
+.account-link:hover {
+    color: #b69a65;
+}
+
+.account-divider {
+    width: 1px;
+    height: 16px;
+    background: #d9c9a9;
+}
+
+.account-register {
+    color: #a58a58;
+}
+#italasiAccountArea {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#italasiAccountArea a {
+    text-decoration: none;
+    color: #29251f;
+}
+
+#italasiAccountArea a:hover {
+    color: #b69a65;
+}
+
+.italasi-logout {
+    padding: 9px 14px;
+    background: #29251f;
+    color: white;
+    border: 1px solid #29251f;
+    cursor: pointer;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.italasi-logout:hover {
+    background: #b69a65;
+    border-color: #b69a65;
+}
+
+/* Mobile responsive */
+
+@media(max-width: 600px) {
+    .account-actions {
+        gap: 7px;
+        margin-right: 0;
+    }
+
+    .account-link {
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    .account-divider {
+        height: 12px;
+    }
+    }
+    
+
     </style>
 </head>
 
@@ -1361,10 +1574,13 @@
         </a>
 
         <div class="header-icons">
+            <div id="italasiAccountArea"></div>
 
-            <button aria-label="Search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
+            
+<!-- CUSTOMER ACCOUNT OPTIONS -->
+
+
+
 
             <button aria-label="Wishlist">
                 <i class="fa-regular fa-heart"></i>
@@ -1437,14 +1653,15 @@
     <a href="Offer.html">
         Our Offer
         <i class="fa-solid fa-arrow-right"></i>
-    </a>
 
-    <a href="#journal">
-        The Journal
+    </a>
+    <a href="order.html">
+        My Orders
         <i class="fa-solid fa-arrow-right"></i>
     </a>
 
-    <a href="contact.html">
+
+     <a href="contact.html">
         Contact
         <i class="fa-solid fa-arrow-right"></i>
     </a>
@@ -1462,11 +1679,29 @@
 
 <section class="hero-section">
 
+    
+<!-- THREE IMAGE HERO SLIDER -->
+
+<div class="hero-slider">
+
     <img
-        src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-        alt="Elegant Italasi fine jewellery"
-        class="hero-image"
+        src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?w=2000&q=85"
+        alt="Elegant fine jewellery"
+        class="hero-slide active"
         id="heroImage">
+
+    <img
+        src="https://plus.unsplash.com/premium_photo-1740020241476-be2394113f0c?w=900"
+        alt="Luxury jewellery collection"
+        class="hero-slide">
+
+    <img
+        src="https://images.unsplash.com/photo-1727784891995-e311b1b6ba18?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        alt="Timeless jewellery design"
+        class="hero-slide">
+
+</div>
+
 
     <div class="hero-overlay"></div>
 
@@ -1498,6 +1733,23 @@
     <div class="hero-number">
         01 / 04
     </div>
+
+<!-- HERO SLIDER CONTROLS -->
+
+<button class="hero-arrow hero-prev" aria-label="Previous image">
+    &#8249;
+</button>
+
+<button class="hero-arrow hero-next" aria-label="Next image">
+    &#8250;
+</button>
+
+<div class="hero-dots">
+    <button class="hero-dot active" aria-label="Slide 1"></button>
+    <button class="hero-dot" aria-label="Slide 2"></button>
+    <button class="hero-dot" aria-label="Slide 3"></button>
+</div>
+
 
 </section>
 
@@ -2352,10 +2604,8 @@ const navMenu = document.getElementById("navMenu");
 const navOverlay = document.getElementById("navOverlay");
 
 function openMenu() {
-
     navMenu.classList.add("active");
     navOverlay.classList.add("active");
-
     document.body.classList.add("menu-open");
 
     menuToggle.setAttribute("aria-expanded", "true");
@@ -2363,14 +2613,11 @@ function openMenu() {
 
     menuToggle.innerHTML =
         '<i class="fa-solid fa-xmark"></i>';
-
 }
 
 function closeMenu() {
-
     navMenu.classList.remove("active");
     navOverlay.classList.remove("active");
-
     document.body.classList.remove("menu-open");
 
     menuToggle.setAttribute("aria-expanded", "false");
@@ -2378,11 +2625,9 @@ function closeMenu() {
 
     menuToggle.innerHTML =
         '<i class="fa-solid fa-bars"></i>';
-
 }
 
 menuToggle.addEventListener("click", function() {
-
     const isOpen = navMenu.classList.contains("active");
 
     if (isOpen) {
@@ -2390,24 +2635,20 @@ menuToggle.addEventListener("click", function() {
     } else {
         openMenu();
     }
-
 });
 
 navOverlay.addEventListener("click", closeMenu);
 
 navMenu.querySelectorAll("a").forEach(link => {
-
     link.addEventListener("click", closeMenu);
-
 });
 
 document.addEventListener("keydown", function(event) {
-
     if (event.key === "Escape") {
         closeMenu();
     }
-
 });
+
 
 
 /* =====================================
@@ -2591,7 +2832,77 @@ document.querySelectorAll("img").forEach(img => {
 
 });
 
+/* =================================
+   ITALASI HERO SLIDER FUNCTIONALITY
+================================= */
+
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroDots = document.querySelectorAll(".hero-dot");
+const heroNext = document.querySelector(".hero-next");
+const heroPrev = document.querySelector(".hero-prev");
+
+let currentHeroSlide = 0;
+let heroTimer;
+
+function showHeroSlide(index) {
+
+    heroSlides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    heroDots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+
+    currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+
+    heroSlides[currentHeroSlide].classList.add("active");
+    heroDots[currentHeroSlide].classList.add("active");
+}
+
+function nextHeroSlide() {
+    showHeroSlide(currentHeroSlide + 1);
+}
+
+function previousHeroSlide() {
+    showHeroSlide(currentHeroSlide - 1);
+}
+
+function startHeroSlider() {
+    clearInterval(heroTimer);
+
+    heroTimer = setInterval(() => {
+        nextHeroSlide();
+    }, 5000);
+}
+
+heroNext.addEventListener("click", () => {
+    nextHeroSlide();
+    startHeroSlider();
+});
+
+heroPrev.addEventListener("click", () => {
+    previousHeroSlide();
+    startHeroSlider();
+});
+
+heroDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+        showHeroSlide(index);
+        startHeroSlider();
+    });
+});
+
+if (heroSlides.length === 3) {
+    showHeroSlide(0);
+    startHeroSlider();
+}
+
+
 </script>
+<link rel="stylesheet" href="chatbot.css">
+<script src="chatbot.js"></script>
+<script src="auth-demo.js"></script>
 
 </body>
 </html>

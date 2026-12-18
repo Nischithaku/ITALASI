@@ -1,0 +1,180 @@
+
+#italasi-chat-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 62px;
+    height: 62px;
+    border: none;
+    border-radius: 50%;
+    background: #b69a65;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 99999;
+    box-shadow: 0 5px 25px #0002;
+    transition: .3s;
+}
+
+#italasi-chat-button:hover {
+    transform: translateY(-5px);
+    background: #29251f;
+}
+
+#italasi-chat {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 350px;
+    max-width: calc(100vw - 30px);
+    height: 480px;
+    max-height: 70vh;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px #0002;
+    z-index: 99999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    border: 1px solid #eee6d8;
+}
+
+#italasi-chat.open {
+    display: flex;
+    animation: chatOpen .3s ease;
+}
+
+@keyframes chatOpen {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.italasi-chat-header {
+    background: #29251f;
+    color: white;
+    padding: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.italasi-chat-header strong {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: normal;
+}
+
+.italasi-chat-header small {
+    display: block;
+    color: #d4bd91;
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#italasi-chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#italasi-chat-messages {
+    flex: 1;
+    padding: 17px;
+    overflow-y: auto;
+    background: #faf9f6;
+}
+
+.italasi-message {
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    max-width: 85%;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.italasi-bot {
+    background: white;
+    color: #38332c;
+    border: 1px solid #eee8dd;
+}
+
+.italasi-user {
+    background: #b69a65;
+    color: white;
+    margin-left: auto;
+}
+
+.italasi-message a {
+    color: #9b7841;
+    font-weight: bold;
+}
+
+.italasi-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.italasi-quick button {
+    border: 1px solid #b69a65;
+    background: white;
+    color: #8b7044;
+    padding: 8px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.italasi-quick button:hover {
+    background: #b69a65;
+    color: white;
+}
+
+.italasi-chat-input {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #eee;
+    background: white;
+    gap: 8px;
+}
+
+#italasi-chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e5dfd4;
+    border-radius: 25px;
+    padding: 12px 14px;
+    outline: none;
+    font-size: 13px;
+}
+
+#italasi-chat-send {
+    border: none;
+    background: #b69a65;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+@media(max-width: 480px) {
+    #italasi-chat {
+        right: 15px;
+        bottom: 90px;
+        width: calc(100vw - 30px);
+    }
+
+    #italasi-chat-button {
+        right: 18px;
+        bottom: 18px;
+    }
+}

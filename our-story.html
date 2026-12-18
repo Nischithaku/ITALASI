@@ -1,0 +1,1385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Story | ITALASI Fine Jewellery</title>
+<meta name="description" content="Discover the philosophy, inspiration and artistry behind ITALASI fine jewellery.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --gold: #b69a65;
+    --gold-light: #d9c59a;
+    --ink: #29251f;
+    --cream: #f8f6f1;
+    --muted: #898176;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background: #fff;
+    color: var(--ink);
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--gold);
+    z-index: 2000;
+}
+
+/* NAVIGATION */
+
+.main-header {
+    height: 76px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #eeeae2;
+}
+
+.header-inner {
+    height: 100%;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.brand-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 31px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.header-icons a,
+.header-icons button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-size: 17px;
+    cursor: pointer;
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    font-size: 9px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+}
+
+/* SLIDE MENU */
+
+.menu-overlay {
+    position: fixed;
+    inset: 76px 0 0;
+    background: rgba(28,25,21,.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+    z-index: 1001;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 340px;
+    max-width: 88%;
+    height: calc(100vh - 76px);
+    background: #fff;
+    padding: 36px 38px;
+    transform: translateX(-105%);
+    transition: .45s cubic-bezier(.77,0,.18,1);
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.menu-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.menu-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-links a {
+    font-family: var(--serif);
+    font-size: 23px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeae4;
+    display: flex;
+    justify-content: space-between;
+    transition: .3s;
+}
+
+.menu-links a:hover {
+    color: var(--gold);
+    padding-left: 8px;
+}
+
+.menu-links a span {
+    font-size: 13px;
+    color: var(--gold);
+}
+
+.menu-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* HERO */
+
+.story-hero {
+    padding: 75px 8% 90px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 55px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 7%;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.hero-copy h1 {
+    font-family: var(--serif);
+    font-size: clamp(65px, 9vw, 125px);
+    font-weight: 300;
+    line-height: .82;
+    letter-spacing: -4px;
+}
+
+.hero-copy h1 em {
+    font-weight: 300;
+    color: var(--gold);
+    display: block;
+    margin-left: 65px;
+}
+
+.hero-description {
+    max-width: 390px;
+    font-size: 12px;
+    line-height: 2.1;
+    color: #746d63;
+    margin-top: 38px;
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 35px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.hero-link i {
+    color: var(--gold);
+    transition: .3s;
+}
+
+.hero-link:hover i {
+    transform: translateY(5px);
+}
+
+.hero-image-wrap {
+    position: relative;
+    padding: 15px 15px 35px 0;
+}
+
+.hero-image-wrap::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 70%;
+    height: 75%;
+    border: 1px solid var(--gold-light);
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.75);
+}
+
+.image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* WORDMARK */
+
+.wordmark-section {
+    padding: 65px 5% 75px;
+    text-align: center;
+    overflow: hidden;
+    background: white;
+}
+
+.wordmark-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.wordmark {
+    font-family: var(--serif);
+    font-size: clamp(55px, 13vw, 165px);
+    letter-spacing: .13em;
+    font-weight: 300;
+    color: #eee9df;
+    white-space: nowrap;
+}
+
+.wordmark span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(35px);
+    animation: letterReveal .7s forwards;
+}
+
+.wordmark span:nth-child(1) { animation-delay: .1s; }
+.wordmark span:nth-child(2) { animation-delay: .2s; }
+.wordmark span:nth-child(3) { animation-delay: .3s; }
+.wordmark span:nth-child(4) { animation-delay: .4s; }
+.wordmark span:nth-child(5) { animation-delay: .5s; }
+.wordmark span:nth-child(6) { animation-delay: .6s; }
+.wordmark span:nth-child(7) { animation-delay: .7s; }
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INTRO */
+
+.intro-section {
+    padding: 110px 10%;
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 12%;
+    background: #fff;
+}
+
+.section-index {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--gold);
+}
+
+.section-index span {
+    display: block;
+    height: 1px;
+    width: 55px;
+    background: var(--gold);
+    margin-top: 15px;
+}
+
+.intro-content h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(37px, 5vw, 65px);
+    line-height: 1.08;
+    max-width: 760px;
+}
+
+.intro-content h2 em {
+    color: var(--gold);
+}
+
+.intro-content p {
+    max-width: 570px;
+    font-size: 12px;
+    line-height: 2.2;
+    color: var(--muted);
+    margin-top: 30px;
+}
+
+/* GOLD THREAD */
+
+.thread-section {
+    position: relative;
+    padding: 100px 8%;
+    background: #f8f6f1;
+    overflow: hidden;
+}
+
+.thread-heading {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.thread-heading .eyebrow {
+    margin-bottom: 15px;
+}
+
+.thread-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+}
+
+.thread-heading h2 em {
+    color: var(--gold);
+}
+
+.thread-line {
+    position: absolute;
+    left: 50%;
+    top: 255px;
+    bottom: 100px;
+    width: 1px;
+    background: linear-gradient(transparent, var(--gold-light), var(--gold), transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 2s ease;
+}
+
+.thread-section.visible .thread-line {
+    transform: scaleY(1);
+}
+
+.story-points {
+    max-width: 950px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.story-point {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: center;
+    margin: 0 0 80px;
+}
+
+.story-point:last-child {
+    margin-bottom: 0;
+}
+
+.point-number {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #f8f6f1;
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    margin: auto;
+}
+
+.point-content {
+    padding: 20px 35px;
+}
+
+.point-content h3 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    margin-bottom: 13px;
+}
+
+.point-content p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2.1;
+}
+
+.point-content .point-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.story-point:nth-child(even) .point-content:first-child {
+    text-align: right;
+}
+
+/* MANIFESTO */
+
+.manifesto {
+    background: #29251f;
+    color: white;
+    padding: 125px 10%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.manifesto::before,
+.manifesto::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(182,154,101,.2);
+    border-radius: 50%;
+}
+
+.manifesto::before {
+    top: -170px;
+    left: -100px;
+}
+
+.manifesto::after {
+    bottom: -190px;
+    right: -100px;
+}
+
+.manifesto .eyebrow {
+    color: var(--gold-light);
+}
+
+.manifesto h2 {
+    max-width: 900px;
+    margin: auto;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(42px, 7vw, 85px);
+    line-height: 1.12;
+}
+
+.manifesto h2 em {
+    color: var(--gold-light);
+}
+
+.manifesto p {
+    max-width: 480px;
+    margin: 35px auto 0;
+    color: #c0b8aa;
+    font-size: 11px;
+    line-height: 2.1;
+}
+
+/* VALUES */
+
+.values-section {
+    padding: 115px 8%;
+    background: #fff;
+}
+
+.values-header {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.values-header h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 70px);
+}
+
+.values-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #eae5db;
+    border: 1px solid #eae5db;
+}
+
+.value-card {
+    background: white;
+    text-align: center;
+    padding: 55px 30px;
+    transition: .4s;
+}
+
+.value-card:hover {
+    background: #f9f7f2;
+}
+
+.value-icon {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.value-card h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.value-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* CLOSING */
+
+.closing-section {
+    background: var(--cream);
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.closing-symbol {
+    font-family: var(--serif);
+    font-size: 55px;
+    color: var(--gold);
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.closing-section h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.1;
+    margin: 20px auto;
+}
+
+.closing-section h2 em {
+    color: var(--gold);
+}
+
+.closing-section p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+    max-width: 430px;
+    margin: auto;
+}
+
+.closing-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 34px;
+    background: var(--ink);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.closing-button:hover {
+    background: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #24211d;
+    color: white;
+    padding: 55px 8% 25px;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.footer-logo {
+    font-family: var(--serif);
+    font-size: 37px;
+    letter-spacing: 5px;
+}
+
+.footer-tagline {
+    font-size: 9px;
+    color: #bdb4a6;
+    letter-spacing: 2px;
+    margin-top: 7px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer-links a {
+    font-size: 10px;
+    color: #c9c1b5;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    color: #9b9388;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .story-hero {
+        padding: 55px 7%;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(65px, 14vw, 105px);
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .intro-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 80px 8%;
+    }
+
+    .thread-line {
+        left: 29px;
+    }
+
+    .story-point {
+        grid-template-columns: 58px 1fr;
+        margin-bottom: 55px;
+    }
+
+    .story-point .point-content:first-child,
+    .story-point .point-spacer {
+        display: none;
+    }
+
+    .story-point .point-content:last-child {
+        text-align: left;
+        padding: 10px 20px;
+    }
+
+    .point-number {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    .header-inner {
+        padding: 0 5%;
+    }
+
+    .brand-logo {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+    .header-icons {
+        gap: 14px;
+    }
+
+    .header-icons a,
+    .header-icons button {
+        font-size: 15px;
+    }
+
+    .hero-topline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .hero-copy h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-copy h1 em {
+        margin-left: 25px;
+    }
+
+    .hero-image {
+        height: 290px;
+    }
+
+    .wordmark {
+        letter-spacing: .06em;
+    }
+
+    .thread-section {
+        padding: 80px 6%;
+    }
+
+    .thread-heading {
+        margin-bottom: 55px;
+    }
+
+    .manifesto {
+        padding: 90px 7%;
+    }
+
+    .values-section {
+        padding: 85px 6%;
+    }
+
+    .closing-section {
+        padding: 85px 7%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- HEADER -->
+
+<header class="main-header">
+    <div class="header-inner">
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">ITALASI</a>
+
+        <div class="header-icons">
+            <a href="collection.html" aria-label="Explore collection">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="collection.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="checkout.html" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- SIDE MENU -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu">
+
+    <div class="menu-top">
+        <span class="menu-label">Discover Italasi</span>
+        <button class="menu-close" id="menuClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <nav class="menu-links">
+        <a href="index.html">Home <span>↗</span></a>
+        <a href="collection.html">Collections <span>↗</span></a>
+        <a href="rings.html">Rings <span>↗</span></a>
+        <a href="necklaces.html">Necklaces <span>↗</span></a>
+        <a href="earrings.html">Earrings <span>↗</span></a>
+        <a href="bracelets.html">Bracelets <span>↗</span></a>
+        <a href="ShopbyOccassion.html">Shop by Occasion <span>↗</span></a>
+        <a href="our-story.html">Our Story <span>↗</span></a>
+        <a href="Offer.html">Offers <span>↗</span></a>
+        <a href="#journal">Journal <span>↗</span></a>
+        <a href="contact.html">Contact <span>↗</span></a>
+        <a href="order.html">My Orders <span>↗</span></a>
+    </nav>
+
+    <div class="menu-bottom">
+        THE ART OF FINE JEWELLERY
+    </div>
+
+</aside>
+
+<!-- HERO -->
+
+<section class="story-hero">
+
+    <div class="hero-topline">
+        <span>THE WORLD OF ITALASI</span>
+        <span>EST. WITH A VISION</span>
+    </div>
+
+    <div class="hero-layout">
+
+        <div class="hero-copy reveal">
+
+            <div class="eyebrow">A story beyond jewellery</div>
+
+            <h1>
+                More than
+                <em>adornment.</em>
+            </h1>
+
+            <p class="hero-description">
+                Some things are worn. Some things are remembered.
+                At ITALASI, we believe jewellery belongs to the moments,
+                emotions and stories that stay with us.
+            </p>
+
+            <a href="#our-philosophy" class="hero-link">
+                DISCOVER OUR STORY
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-image-wrap reveal">
+
+            <!-- Replace this single image with your preferred ITALASI jewellery image -->
+
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1727784891995-e311b1b6ba18?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Elegant fine jewellery detail"
+            >
+
+            <div class="image-caption">
+                Beauty in every detail.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BRAND WORDMARK -->
+
+<section class="wordmark-section">
+
+    <div class="wordmark-small">A NAME. A FEELING. A SIGNATURE.</div>
+
+    <div class="wordmark" aria-label="ITALASI">
+        <span>I</span><span>T</span><span>A</span><span>L</span><span>A</span><span>S</span><span>I</span>
+    </div>
+
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="intro-section" id="our-philosophy">
+
+    <div class="section-index reveal">
+        01 / THE PHILOSOPHY
+        <span></span>
+    </div>
+
+    <div class="intro-content reveal">
+
+        <h2>
+            Jewellery is not simply what you
+            <em>wear.</em><br>
+            It is what you carry.
+        </h2>
+
+        <p>
+            Every piece can become part of a personal story.
+            A celebration, a promise, a milestone or a quiet reminder
+            of who you are. ITALASI is built around this feeling —
+            the belief that beauty becomes meaningful when it connects
+            with something within us.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- THE GOLDEN THREAD STORY -->
+
+<section class="thread-section">
+
+    <div class="thread-heading reveal">
+        <div class="eyebrow">The essence of Italasi</div>
+        <h2>Woven with <em>meaning.</em></h2>
+    </div>
+
+    <div class="thread-line"></div>
+
+    <div class="story-points">
+
+        <div class="story-point reveal">
+
+            <div class="point-content">
+                <div class="point-label">01 / Inspiration</div>
+                <h3>Inspired by individuality.</h3>
+                <p>
+                    Every individual has a distinct way of expressing
+                    beauty. Our philosophy begins with celebrating
+                    that individuality through thoughtful design.
+                </p>
+            </div>
+
+            <div class="point-number">01</div>
+            <div class="point-spacer"></div>
+
+        </div>
+
+        <div class="story-point reveal">
+
+            <div class="point-spacer"></div>
+            <div class="point-number">02</div>
+
+            <div class="point-content">
+                <div class="point-label">02 / Design</div>
+                <h3>Beauty in the details.</h3>
+                <p>
+                    We are drawn to the little things — graceful forms,
+                    delicate details and timeless elegance. The kind
+                    of beauty that does not need to ask for attention.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="story-point reveal">
+
+            <div class="point-content">
+                <div class="point-label">03 / Emotion</div>
+                <h3>Made for meaningful moments.</h3>
+                <p>
+                    From everyday expressions to unforgettable
+                    celebrations, jewellery becomes special through
+                    the memories and emotions attached to it.
+                </p>
+            </div>
+
+            <div class="point-number">03</div>
+            <div class="point-spacer"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MANIFESTO -->
+
+<section class="manifesto">
+
+    <div class="eyebrow reveal">The Italasi belief</div>
+
+    <h2 class="reveal">
+        Elegance is not about being noticed.
+        It is about being <em>remembered.</em>
+    </h2>
+
+    <p class="reveal">
+        We believe the most beautiful things are those that feel
+        personal, timeless and entirely your own.
+    </p>
+
+</section>
+
+<!-- BRAND VALUES -->
+
+<section class="values-section" id="journal">
+
+    <div class="values-header reveal">
+
+        <div class="eyebrow">What defines us</div>
+
+        <h2>The Italasi perspective.</h2>
+
+        <p>A thoughtful approach to beauty, expression and timeless style.</p>
+
+    </div>
+
+    <div class="values-grid">
+
+        <article class="value-card reveal">
+
+            <div class="value-icon">
+                <i class="fa-regular fa-gem"></i>
+            </div>
+
+            <h3>Timelessness</h3>
+
+            <p>
+                Beyond passing trends, we celebrate designs
+                that feel beautiful today and meaningful tomorrow.
+            </p>
+
+        </article>
+
+        <article class="value-card reveal">
+
+            <div class="value-icon">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <h3>Individuality</h3>
+
+            <p>
+                Personal style has no single definition.
+                Every expression of elegance deserves its own space.
+            </p>
+
+        </article>
+
+        <article class="value-card reveal">
+
+            <div class="value-icon">
+                <i class="fa-regular fa-star"></i>
+            </div>
+
+            <h3>Thoughtful Design</h3>
+
+            <p>
+                A beautiful piece is found in the harmony
+                of its form, character and smallest details.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="closing-section">
+
+    <div class="closing-symbol">✧</div>
+
+    <div class="eyebrow">Your story. Your signature.</div>
+
+    <h2>
+        Find a piece that feels
+        <em>like you.</em>
+    </h2>
+
+    <p>
+        Discover the ITALASI collection and find jewellery
+        that becomes part of your own story.
+    </p>
+
+    <a href="collection.html" class="closing-button">
+        EXPLORE THE COLLECTION
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-main">
+
+        <div>
+            <div class="footer-logo">ITALASI</div>
+            <div class="footer-tagline">THE ART OF FINE JEWELLERY</div>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collections</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+            <a href="order.html">My Orders</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 ITALASI. ALL RIGHTS RESERVED.</span>
+        <span>CRAFTED FOR YOUR STORY.</span>
+    </div>
+
+</footer>
+
+<script>
+
+/* MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const menuClose = document.getElementById("menuClose");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+function openMenu() {
+    sideMenu.classList.add("active");
+    menuOverlay.classList.add("active");
+    document.body.classList.add("menu-open");
+}
+
+function closeMenu() {
+    sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
+    document.body.classList.remove("menu-open");
+}
+
+menuToggle.addEventListener("click", openMenu);
+menuClose.addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".menu-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
+
+/* SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal, .thread-section").forEach(element => {
+    revealObserver.observe(element);
+});
+
+/* SCROLL PROGRESS */
+
+window.addEventListener("scroll", () => {
+
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress =
+        scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+    document.getElementById("scrollProgress").style.width =
+        progress + "%";
+
+});
+
+/* CART COUNT */
+
+function updateCartCount() {
+
+    const cart = JSON.parse(localStorage.getItem("italasiCart")) || [];
+
+    const total = cart.reduce((sum, item) => {
+        return sum + (Number(item.quantity) || 1);
+    }, 0);
+
+    document.getElementById("cartCount").textContent = total;
+
+}
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>
